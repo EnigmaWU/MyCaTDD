@@ -9,7 +9,7 @@ set -eu
 # @[TestScope]: realSysRtm
 # @[Story]: US-specDeveloper-supportProductRequirementsInSpecFlow
 # @[StoryIdAlias]: US-261118.221254
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md
 # @[VerifyDesign]: README_DetailVerifyDesign.md
 # @[Template]: P0 functional comment skeleton; the POSIX shell target has no language-specific CaTDD implementation template
@@ -162,7 +162,7 @@ set -eu
 # @[Purpose]: Prove import preserves source intent and creates no downstream artifacts.
 # @[Brief]: Given a readable converted PRD, inspect the import command contract for source preservation and forbidden downstream side effects.
 # @[Expect]: The import MUST preserve source sections or traceable links and MUST NOT synthesize a story, AC, architecture decision, or living PRD.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_importProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -170,7 +170,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
     #===>>> SETUP <<<===
     repo_root=$1
     sut_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_importProductRequire.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
 
     if [ ! -r "$source_spec" ] || [ ! -r "$source_ut" ]; then
@@ -216,7 +216,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove verification-only architecture behavior is documented.
 # @[Brief]: Inspect architecture design and review commands for scope handling and product-scope fallback.
 # @[Expect]: verification_only MUST avoid product C4 requirements while product scope MUST retain the full architecture contract.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-08
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-08
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Architecture-and-Companion-Commands
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -231,7 +231,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the method layer owns Product Requirements semantics.
 # @[Brief]: Inspect methodPrompts for PRD, stable IDs, wave/delta, quarantine, and handoff semantics; inspect slash references for consistency.
 # @[Expect]: The method layer MUST define semantics and the command layer MUST reference it without contradictory ownership.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-10
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-10
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -246,7 +246,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the local test is a deterministic source oracle.
 # @[Brief]: Inspect this test for isolated filesystem use, no network, no runtime, no source mutation, and complete trace declarations.
 # @[Expect]: The test MUST be RED before implementation and GREEN afterward without external dependencies or source-tree writes.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-11
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-11
 # @[SourceUT]: README_DetailVerifyDesign.md#Test-Approach-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -261,7 +261,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove automatic import mode has a deterministic source-backed threshold.
 # @[Brief]: Given a short input, a multi-artifact input, and inputs over 120 lines or 8KB, inspect the documented auto-selection rule.
 # @[Expect]: auto MUST select subagent when the input is multi-artifact or either long-form threshold applies, and inline otherwise.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_importProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -276,7 +276,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove explicit living-PRD file configuration has highest precedence.
 # @[Brief]: Given both custom_prd_file and custom_prd_dir, inspect root-resolution precedence before mutation.
 # @[Expect]: The command MUST select custom_prd_file and MUST NOT fall through to the directory or project-root default.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -291,7 +291,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove a configured directory uses its conventional root index file.
 # @[Brief]: Given custom_prd_dir without custom_prd_file, inspect selected root and progressive-disclosure contract.
 # @[Expect]: The command MUST select custom_prd_dir/README_ProductRequirements.md and MUST link supporting files from that root.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -306,7 +306,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the unconfigured living-PRD root is predictable.
 # @[Brief]: Given no custom_prd_file or custom_prd_dir, inspect the documented default path.
 # @[Expect]: The command MUST select project-root README_ProductRequirements.md.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -321,7 +321,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the existing standalone feature workflow remains supported.
 # @[Brief]: Given only pending_feature, inspect input selection, story creation, registration, and trace behavior.
 # @[Expect]: The command MUST create and register one traceable story without requiring a PRD feature ID.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -336,7 +336,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove a selected living-PRD feature materializes exactly one traceable story.
 # @[Brief]: Given a current PRD-CAP-* ID, inspect story creation, registration, and feature/clause trace.
 # @[Expect]: The command MUST create and register one story with PRD feature, clause, and fit-criterion trace.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -351,7 +351,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove mixed input selection is deterministic and lossless.
 # @[Brief]: Given valid pending_feature and prd_feature_id together, inspect precedence and pending-file preservation.
 # @[Expect]: prd_feature_id MUST take precedence and the pending_feature file MUST remain untouched.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -366,7 +366,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent source-rule tail loss during PRD analysis.
 # @[Brief]: Given source clauses and fit criteria, inspect stable IDs and the 100 percent disposition ledger.
 # @[Expect]: Every source clause and fit criterion MUST have exactly one explicit MATERIALIZED, WAITING_ROOM, ARCH_DRIVER, or approved EXCLUDED disposition.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -381,7 +381,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve the audit chain from source intake to living model.
 # @[Brief]: Given a decompose or reconcile-delta operation, inspect analyzed-news archive metadata and mandatory history.
 # @[Expect]: The analyzed intake MUST be archived with source/root trace and a mandatory ## Chat History section.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -396,7 +396,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Enforce the analysis-to-story ownership boundary.
 # @[Brief]: Given decompose, next_wave, or reconcile_delta, inspect all story and registry side-effect guards.
 # @[Expect]: PRD analysis MUST NOT create todoUS stories or write README_UserStories.md.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -411,7 +411,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove story materialization does not mutate its upstream product source.
 # @[Brief]: Given a selected current PRD feature, inspect all writes and the living-PRD guard.
 # @[Expect]: Feature analysis MUST leave the living PRD root unchanged while creating its traceable story.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -426,7 +426,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve source provenance and the requirements-engineering inventory.
 # @[Brief]: Given a readable PRD with headings, actors, goals, metrics, and TBD markers, inspect the pending artifact contract.
 # @[Expect]: The pending artifact MUST record prd_maturity, prd_source_kind, headings, actors, goals/metrics, and explicit TBD markers.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_importProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -441,7 +441,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove supported source kinds/modes and the reported import result are explicit.
 # @[Brief]: Given PRD, BRD, SRS, RFP, or product-brief Markdown and a selected import mode, inspect output and handoff reporting.
 # @[Expect]: Import MUST support prd/brd/srs/rfp/product_brief, inline/subagent/auto, write pendingNews, report output path and mode, and return SPEC_analyzeProductRequire.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_importProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -456,7 +456,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent unresolved product intent from disappearing during story materialization.
 # @[Brief]: Given a selected PRD feature with blocking questions, inspect the generated story contract and readiness guard.
 # @[Expect]: The story MUST preserve the blocking questions and MUST NOT be marked Ready while they remain unresolved.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -471,7 +471,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep story source evidence relevant and bounded.
 # @[Brief]: Given a PRD feature linked to a subset of clauses and fit criteria, inspect story From/trace output.
 # @[Expect]: The story MUST trace the selected PRD-CAP and relevant PRD-CL/fit IDs and MUST NOT copy unrelated PRD content.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -486,7 +486,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove wave advancement uses current product context without creating stories.
 # @[Brief]: Given an existing living PRD and current brownfield context, inspect next_wave behavior.
 # @[Expect]: next_wave MUST read current context, update Waiting Room/wave state, and MUST NOT create or register a todoUS story.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -501,7 +501,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve delta meaning and permanent story identities.
 # @[Brief]: Given a revision against existing PRD clauses, inspect classification, identity handling, PRD update, and story effects.
 # @[Expect]: reconcile_delta MUST classify UNCHANGED/ADDED/MODIFIED/RETIRED, preserve StoryIdAlias and CreatedAt, update the PRD, and create no story.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -516,9 +516,9 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the required method and command source set is complete.
 # @[Brief]: Inspect the detailed-design artifact inventory for method prompt/guide files, Product Requirements commands, analyzeFeature, and their method references.
 # @[Expect]: methodPrompts/CaTDD_methodPrompt.md, workflow, testStructure, README_UserGuide.md/_ZH.md, the PRD template, SPEC_importProductRequire, SPEC_analyzeProductRequire, and SPEC_analyzeFeature MUST exist; command contracts MUST reference method-owned semantics.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
-# @[SourceScope]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#scope
-# @[SourcePlan]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory-Tasks.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceScope]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#scope
+# @[SourcePlan]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -533,9 +533,9 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Ensure the living-PRD template can preserve the complete requirements model.
 # @[Brief]: Inspect README_ProductRequirementsTemplate.md for PAM, boundary, glossary/CRUD, clause ledger, invariants, NFR, wave, issues, and solution-quarantine sections.
 # @[Expect]: The template MUST contain PAM goals; BUC/PUC and Brown Cow boundary; glossary/data dictionary plus Event-CRUD and Non-Event checks; clause/fit-criterion ledger; cross-story invariants; hidden NFR sweep; wave DAG/Waiting Room; open issues; and Candidate Solution Ideas & Brownfield Touchpoints.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
-# @[SourceScope]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#scope
-# @[SourcePlan]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory-Tasks.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceScope]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#scope
+# @[SourcePlan]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -550,8 +550,8 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep the canonical template understandable through a source example.
 # @[Brief]: Inspect README_ProductRequirementsTemplate.md for the required Usage Example source section.
 # @[Expect]: The template MUST contain a section headed exactly `## Usage Example`.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
-# @[SourceCompletion]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#story-completion-conditions-epic-e34
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceCompletion]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#story-completion-conditions-epic-e34
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -566,9 +566,9 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prove the new lifecycle is discoverable from the command catalog, flow, and guides.
 # @[Brief]: Inspect Px-SpecFlow.md/_ZH.md, the Px-SpecFlow command README, slash-command template, and changed slash-command EN/ZH guides for Product Requirements references.
 # @[Expect]: Both flow files, the command catalog, template, and changed EN/ZH guides MUST reference import/analyze/feature handoff; changed EN/ZH pairs MUST have matching heading structure.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
-# @[SourceScope]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#scope
-# @[SourcePlan]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory-Tasks.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceScope]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#scope
+# @[SourcePlan]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Architecture-and-Companion-Commands
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -583,9 +583,9 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep delivery inside the approved product surface and Markdown contract.
 # @[Brief]: Inspect changed slash surfaces for deferred product paths and inline table <br> usage.
 # @[Expect]: Deferred product surfaces MUST remain outside the implementation surface and Markdown tables MUST NOT contain inline <br>.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
-# @[SourceCompletion]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#story-completion-conditions-epic-e34
-# @[SourcePlan]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory-Tasks.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceCompletion]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#story-completion-conditions-epic-e34
+# @[SourcePlan]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -619,7 +619,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Avoid forcing PRD ceremony onto smaller or already-structured inputs.
 # @[Brief]: Given Rabbit and structured US inputs, inspect proportionality routing and Elephant-ceremony guards.
 # @[Expect]: Rabbit MUST route to feature/issue analysis, structured US to SPEC_importUserStory, and Elephant ceremony MUST NOT be forced.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -634,7 +634,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve source-backed BRAINSTORM choice structure.
 # @[Brief]: Given a multi-capability seed/draft input, inspect the option-tree elicitation contract.
 # @[Expect]: Elicitation MUST use five recursive modules, 3-to-5 ranked options, DontCare defaults, and blocking DontKnow Pink Questions.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -649,7 +649,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent implementation hints from bypassing the requirements boundary.
 # @[Brief]: Given business requirements mixed with HOW suggestions, inspect Brown Cow extraction and architecture/detail handoff.
 # @[Expect]: HOW hints MUST be quarantined as non-binding Candidate Solution Ideas and MUST NOT appear in story ACs.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -664,7 +664,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep README_UserStories-only projects working without a PRD.
 # @[Brief]: Given a non-PRD repository, inspect updateStory, reviewStory, and takeDetailDesign compatibility.
 # @[Expect]: Those flows MUST continue without requiring README_ProductRequirements.md and MUST preserve README_UserStories.md-only operation.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Architecture-and-Companion-Commands
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -698,7 +698,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Reject unknown or retired PRD feature IDs.
 # @[Brief]: Inspect feature-ID resolution and precondition checks.
 # @[Expect]: The command MUST report the invalid ID and stop before story, ledger, or lane writes.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -713,7 +713,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent aborted stories from entering Product Requirements intake or analysis.
 # @[Brief]: Given an abortUS artifact, inspect the boundary guard and replacement route.
 # @[Expect]: The command MUST stop before writes and route the input to SPEC_analyzeAbortedUserStory.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -728,7 +728,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent internal implementation chores from masquerading as user stories.
 # @[Brief]: Given create-table or DTO-only tasks, inspect story singularity and visible-outcome guards.
 # @[Expect]: The command MUST reject the item as a standalone todoUS story and route it to task/detail design work.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -743,7 +743,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve permanent story identities.
 # @[Brief]: Given a colliding Story ID or StoryIdAlias, inspect registry collision checks and write ordering.
 # @[Expect]: The command MUST stop before any write and request identity reconciliation without renumbering accepted IDs.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -758,7 +758,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent fabricated or ambiguous historical identity timestamps.
 # @[Brief]: Given a migrated story without verified CreatedAt, inspect precondition and write guards.
 # @[Expect]: The command MUST stop before migration writes and MUST ask for reconciliation rather than inventing CreatedAt.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -773,7 +773,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Enforce the repository and metaspec path boundary.
 # @[Brief]: Given a relative path escaping the repository or metaspec root, inspect path validation order.
 # @[Expect]: The command MUST reject the path before archiving, PRD-root writes, registry writes, or lane moves.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -788,7 +788,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep requirements decisions under explicit human review.
 # @[Brief]: Given execution_mode autonomousMode for import or analysis, inspect the orientation guard.
 # @[Expect]: The command MUST halt autonomy and require manualMode before Product Requirements intake or analysis.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -803,7 +803,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Separate command-level analysis autonomy from story lifecycle mode.
 # @[Brief]: Given analysis_mode AUTONOMOUS, inspect opt-in and story-lifecycle guards.
 # @[Expect]: Analysis autonomy MUST be explicit opt-in only and MUST NOT switch the story lifecycle to autonomousMode.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -837,7 +837,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Preserve PRD gaps without promoting affected work.
 # @[Brief]: Inspect blocked-question, fit-conflict, and incomplete-clause handling.
 # @[Expect]: PRD analysis MUST preserve gaps and create no story; feature analysis MUST NOT mark blocked work Ready.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -852,7 +852,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent divergent lifecycle writes across metaspec workspaces.
 # @[Brief]: Given multiple populated or conflicting roots, inspect workspace resolution and zero-write behavior.
 # @[Expect]: The command MUST stop without partial writes and route reconciliation to HARNESS_migrateMetaspec.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -867,7 +867,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent update operations from fabricating a missing product baseline.
 # @[Brief]: Given next_wave or reconcile_delta without the resolved living PRD, inspect precondition handling.
 # @[Expect]: The command MUST stop without partial writes and route to decompose or ASK.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -882,7 +882,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Stop safely when a configured living-PRD target is invalid.
 # @[Brief]: Given an invalid custom_prd_file or custom_prd_dir, inspect path validation and write ordering.
 # @[Expect]: The command MUST reject the configured target before any archive, root, registry, or lane mutation.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -897,7 +897,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Keep deterministic intake limited to readable text formats.
 # @[Brief]: Given an unconverted or unreadable PDF or DOCX, inspect source-type rejection and recovery guidance.
 # @[Expect]: The command MUST stop before writes and require conversion to readable Markdown before import.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_importProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -912,7 +912,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Stop safely when the existing product baseline cannot be read.
 # @[Brief]: Given an existing but unreadable living PRD root, inspect precondition and write ordering.
 # @[Expect]: The command MUST stop before archive, PRD, registry, and lane mutation and MUST NOT invent replacement content.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -927,7 +927,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Purpose]: Prevent silent tail-rule loss from being treated as a complete PRD.
 # @[Brief]: Given a clause or fit criterion without a disposition, inspect the completeness gate and recovery behavior.
 # @[Expect]: Below-100-percent conservation MUST block completion, preserve the gap, and ask the developer instead of inventing content.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -948,7 +948,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyAnalyzeProductRequire_byConfiguredRoot_expectLivingPrdOnly
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-020..022, TC-036..038
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-05
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -962,7 +962,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyAnalyzeFeature_byPrdFeatureId_expectTraceableStory
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-023..025, TC-039
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-06
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeFeature
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -976,7 +976,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyProductRequireCommands_byInvalidCallerContext_expectManualRejection
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-026..028
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -990,7 +990,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyAnalyzeProductRequire_byWaveAndDelta_expectPrdOnlyUpdate
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-044..045, TC-037
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-07
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1004,7 +1004,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifySourceDelivery_byApprovedPaths_expectNoDeferredWrites
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-046..050
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Typical-09
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1018,7 +1018,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyAnalyzeProductRequire_byRabbitInput_expectRouting
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-051..052
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1032,7 +1032,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyAnalyzeProductRequire_byMixedHowHints_expectQuarantine
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-053..054
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Edge-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1046,7 +1046,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyProductRequireCommands_byAutonomousStoryMode_expectManualHalt
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-055..056
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#SPEC_analyzeProductRequire
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1060,7 +1060,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyProductRequireIdentity_byCollisionOrPathEscape_expectZeroWrite
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-029..031
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Misuse-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 
@@ -1074,7 +1074,7 @@ tc_001_verify_import_product_require_by_valid_prd_expect_lossless_intake() {
 # @[Name]: verifyWorkspaceAndInputs_byInvalidPrerequisites_expectSafeStop
 # @[Lifecycle]: SUPERSEDED / INACTIVE
 # @[SupersededBy]: TC-032..035
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md#US-261118.221254-AC-Fault-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design
 # @[Status]: mockSysRtm ➖ N/A (historical aggregate, not active) | realSysRtm ➖ N/A (superseded; retained for lineage)
 

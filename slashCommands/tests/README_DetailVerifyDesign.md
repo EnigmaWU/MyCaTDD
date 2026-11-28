@@ -4,7 +4,7 @@
 
 - Story: `US-specDeveloper-supportProductRequirementsInSpecFlow`
 - StoryIdAlias: `US-261118.221254`
-- Active requirements: [PRD-Feature Story](../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md)
+- Completed requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
 - Detail design: [Product Requirements Detail Design](README_ProductRequirementsDetailDesign.md)
 - SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
 - Test level: `UnitTesting`

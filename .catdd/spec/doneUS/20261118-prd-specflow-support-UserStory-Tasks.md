@@ -9,7 +9,7 @@ Paired with [20261118-prd-specflow-support-UserStory.md](20261118-prd-specflow-s
 - **ID:** `US-specDeveloper-supportProductRequirementsInSpecFlow`
 - **StoryIdAlias:** `US-261118.221254`
 - **CreatedAt:** `2026-11-18T22:12:54+08:00`
-- **State:** `doing / OPEN`
+- **State:** `done / CLOSED`
 - **Priority:** `P0 Functional` / `Typical`
 - **Branch:** `main`
 - **Execution Mode:** `autonomousMode (active)`
@@ -42,7 +42,7 @@ behavior remain deferred.
 
 | Prerequisite | Status | Evidence or gap |
 | --- | --- | --- |
-| Lifecycle state | Satisfied | Active story is in `.catdd/spec/doingUS/`; `suspendUS/` is empty; branch is `main` |
+| Lifecycle state | Completed | Story and tasks moved to `.catdd/spec/doneUS/`; branch is `main` |
 | Intent alignment | Satisfied | Developer directed that only `slashCommands/` and `methodPrompts/` product/method changes are in scope |
 | Requirement surfaces | Reviewed `PASS` (advisory) | `SPEC_reviewUserStory = PASS`; 15 active and 4 superseded ACs, unique IDs, evidence/ledger parity verified; `AC-Typical-11` authorizes the local contract test; advisory `REQ-ADV-01` asks design to replace generic traces with exact source checks |
 | Architecture design | Skipped | `AC-Typical-08` defines future command behavior; this story changes no product module, runtime, dependency, deployment, or architecture boundary |
@@ -56,10 +56,9 @@ behavior remain deferred.
 
 - **Current Orientation:** `implementation-oriented`
 - **Autonomous Boundary Status:** implementation-oriented and explicitly unlocked by the developer for continuous execution through close
-- **Summary:** All 45 active source-contract TCs are GREEN against the implemented
-  Product Requirements source. Remaining work is the final product-code/test
-  review record, scoped commit, lifecycle closure, post-close commit, and merge
-  auto-skip.
+- **Summary:** All 45 active source-contract TCs are GREEN, the verified
+  pre-close commit is `f40a7df`, and the story is closed. Only the post-close
+  lifecycle commit and merge auto-skip remain.
 
 ---
 
@@ -114,6 +113,10 @@ behavior remain deferred.
 | 11 | 2026-11-28 | `SPEC_designTests` rework + `TEST_reviewFuncTestsSkeleton` + autonomous `TEST_tellMeNextImplTest`/`SPEC_implTests` | Skeleton reconciled to 45 active TCs and 10 historical TCs; skeleton review `PASS`; all 45 executable bodies produced meaningful RED with `passed=0 failed=45`; no commit | Recorded complete four-phase test bodies, companion test README, and P0-first RED evidence -> `SPEC_reviewImplTests` |
 | 12 | 2026-11-28 | `SPEC_reviewImplTests` (pre-code mechanics) + `SPEC_implProductCodes` | All 45 bodies preserve US/AC/TP/TC trace, `SETUP/BEHAVIOR/VERIFY/CLEANUP`, `VERIFY_KEYPOINT_*`, and test README gates; source contracts implemented only under `slashCommands/` and `methodPrompts/`; no commit | Added PRD template, intake/analysis commands, selected-feature handoff, method semantics, flow, guides, and companion integration -> `SPEC_reviewProductCodes` |
 | 13 | 2026-11-28 | `SPEC_reviewProductCodes` + `SPEC_reviewImplTests` (post-code) + validation suite | Product review `PASS`; `product_requirements_contract.sh` reports `passed=45 failed=0`; README mirror, documentation contract, slash-command completeness, and installer regression checks pass; no commit | All implementation gates are GREEN; route to scoped pre-close commit and closure -> `SPEC_commitStoryWorks` |
+| 14 | 2026-11-28 | `SPEC_commitStoryWorks` (`pre_close`) + `SPEC_updateMadePlan` | Pre-close story commit `f40a7df` contains only verified story-scope source, tests, method, flow, guide, and lifecycle artifacts; unrelated working-tree changes excluded | Recorded commit evidence and selected closure -> `SPEC_closeUserStory` |
+| 15 | 2026-11-28 | `SPEC_closeUserStory` | Story and tasks moved to `.catdd/spec/doneUS/`; story-specific links normalized; `README_UserStories.md` marked DONE with all active ACs satisfied; `commit_ref = f40a7df`; CI-equivalent verification GREEN | `close_commit_required = yes` -> `SPEC_commitStoryWorks` (`post_close`) |
+| 16 | 2026-11-28 | `SPEC_updateProjectContext` | Recorded the CORE living-PRD lifecycle rule, REFERENCE routes, and focused test command; lifecycle inventory contained the story in `doneUS` and no active `doingUS` story; `AGENTS.md` surface inventory unchanged; context 123 lines | Project-context close gate satisfied; post-close commit remains required -> `SPEC_commitStoryWorks` (`post_close`) |
+| 17 | 2026-11-28 | Final `SPEC_reviewImplTests` post-close trace audit | Test/source links normalized to `doneUS`; strengthened delivery assertions re-ran `passed=45 failed=0`; no active duplicate story remains in `doingUS/`; no unresolved review finding | Close-generated trace/test updates are ready for the post-close commit -> `SPEC_commitStoryWorks` (`post_close`) |
 
 ---
 
@@ -241,9 +244,10 @@ developer-approved source trees.
 
 ### Phase 4: Commit, Closure, and Merge
 
-- [ ] **SPEC_commitStoryWorks** (`pre_close`) — Commit only verified story-scope changes after review.
-- [ ] **SPEC_closeUserStory** — Verify truthful checklist/Trajectory and move the story and tasks to `doneUS/`.
-- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle artifacts when required.
+- [x] **SPEC_commitStoryWorks** (`pre_close`) — Commit `f40a7df` contains only verified story-scope changes; Trajectory row 14.
+- [x] **SPEC_closeUserStory** — Story/tasks moved to `doneUS`, links and project ledger synchronized, all close gates passed; Trajectory row 15.
+- [x] **SPEC_updateProjectContext** — Added the stable PRD lifecycle convention, canonical retrieval route, and focused validation command; 123-line budget; Trajectory row 16.
+- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes.
 - [x] **SPEC_mergeWorks** — `Auto-skipped` while work stays on `main`; Trajectory rows 1-10.
 
 ---
@@ -259,6 +263,8 @@ developer-approved source trees.
 | `SPEC_designTests` | `optional` | Skeleton review passed; no intermediate commit selected in this autonomous span | `skipped` |
 | `SPEC_implTests` | `optional` | Valid RED evidence captured; no intermediate commit selected | `skipped` |
 | `SPEC_implProductCodes` | `optional` | GREEN verified; no intermediate commit selected | `skipped` |
+| `SPEC_commitStoryWorks` (`pre_close`) | `yes` | All review and validation gates GREEN; only explicit story-scope files staged | `f40a7df` |
+| `SPEC_commitStoryWorks` (`post_close`) | `yes` | Close generated `doingUS -> doneUS` and ledger/status changes | `pending` |
 | `SPEC_refactTests` | `no` | No refactor checkpoint is scheduled in the current `manualMode` plan | `deferred` |
 
 No commit boundary is planned for requirement review, architecture review,
@@ -271,7 +277,9 @@ the implementation slices being committed.
 
 | Candidate | Decision | Rationale |
 | --- | --- | --- |
-| `SPEC_commitStoryWorks` (`pre_close`) | Selected | All 45 TCs are GREEN, product/test reviews pass, and required repository checks pass |
+| `SPEC_commitStoryWorks` (`post_close`) | Selected | Close generated lifecycle and ledger changes require commit |
+| `SPEC_closeUserStory` | Completed | Story closed under Trajectory row 15 |
+| `SPEC_commitStoryWorks` (`pre_close`) | Completed | Verified story-scope commit `f40a7df` |
 | `SPEC_designTests` | Completed | 45 active TCs and 10 historical TCs are reconciled and reviewed |
 | `SPEC_updateMadePlan` | Completed | RED/GREEN implementation and review evidence is synchronized through Trajectory row 13 |
 | `SPEC_takeDetailDesign` / `SPEC_updateDetailDesign` | Completed | Source-level detail design passed review |
@@ -288,33 +296,32 @@ the implementation slices being committed.
 | `SPEC_takeArchDesign` | Not applicable to a source-only contract change; selecting it created `PF-01` plan drift |
 | `SPEC_implTests` | Completed; no additional test bodies remain |
 | `SPEC_implProductCodes` | Completed; no implementation work remains |
-| `SPEC_closeUserStory` | Must wait for the scoped pre-close commit |
+| `SPEC_commitStoryWorks` (`pre_close`) | Completed as `f40a7df` |
 
 ## Selected Next Command
 
-### `/SPEC_commitStoryWorks` (`pre_close`)
+### `/SPEC_commitStoryWorks` (`post_close`)
 
-Commit only the verified story-scope source, test, method, template, flow,
-guide, companion-command, and lifecycle artifacts. Do not stage unrelated
-working-tree changes.
+Commit only the close-generated `doneUS` lifecycle move, trace normalization,
+task evidence, and synchronized `README_UserStories.md`.
 
 Suggested inputs:
 
 ```text
-/SPEC_designTests
-doing_user_story: .catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md
-detail_design: slashCommands/tests/README_ProductRequirementsDetailDesign.md
-verify_design: slashCommands/tests/README_DetailVerifyDesign.md
-target_test_files: slashCommands/tests/product_requirements_contract.sh
-category_scope: P0 Typical, Edge, Misuse, Fault
-execution_mode: manualMode
+/SPEC_commitStoryWorks
+commit_checkpoint: post_close
+closed_user_story: .catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md
+tasks_file: .catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md
+verification_summary: 45/45 source-contract TCs GREEN; required repository checks PASS
+branch_context: main
+execution_mode: autonomousMode
 ```
 
 ## Blockers and Open Questions
 
 - No blocking design question remains.
-- The working tree contains unrelated existing changes; the pre-close commit
-  must stage only the explicit story-scope paths.
+- The working tree contains unrelated existing changes; the post-close commit
+  must stage only close-generated story-scope paths.
 - Ten superseded TP/TC identities remain intentionally inactive lineage.
 - SysTesting and product-runtime behavior remain deferred.
-- No commit has yet been taken for this story span.
+- Close-generated changes remain uncommitted until the post-close checkpoint.

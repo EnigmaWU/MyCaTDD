@@ -1,6 +1,6 @@
 # Support Living Product Requirements and PRD-Feature Story Handoff in `Px-SpecFlow`
 
-> **Story ID:** US-specDeveloper-supportProductRequirementsInSpecFlow | **State:** doing | **Priority:** P0
+> **Story ID:** US-specDeveloper-supportProductRequirementsInSpecFlow | **State:** done | **Priority:** P0
 > **StoryIdAlias:** US-261118.221254
 > **CreatedAt:** 2026-11-18T22:12:54+08:00
 > **Source:** `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`
@@ -11,12 +11,12 @@
 
 ## Active Work Status
 
-- **Status:** OPEN (`doing`).
+- **Status:** CLOSED (`done`).
 - **Opened by:** `/SPEC_openUserStory` on `2026-11-19` (`execution_mode: manualMode`).
-- **Lifecycle transition:** `.catdd/spec/todoUS/` -> `.catdd/spec/doingUS/`.
+- **Lifecycle transition:** `.catdd/spec/todoUS/` -> `.catdd/spec/doingUS/` -> `.catdd/spec/doneUS/`.
 - **Branch:** `main` (developer chose to stay on the current branch on `2026-11-28`).
 - **Scope boundary:** Product and method changes are limited to `slashCommands/**` and `methodPrompts/**`, including a local executable contract test under `slashCommands/tests/`. Installers, generated adapters, `agentSkills/`, `codeAgents/`, VS Code extensions, product project-root README SPEC docs, and scripts outside `slashCommands/tests/` are deferred. SpecCoding lifecycle artifacts written by `SPEC_*` commands, including the active story, task plan, and `README_UserStories.md`, are lifecycle state and remain allowed.
-- **Next recommended command:** `/SPEC_reviewUserStory` after this requirement update.
+- **Closure evidence:** Pre-close commit `f40a7df`; local contract suite `45/45 GREEN`; all required repository checks passed.
 
 ---
 

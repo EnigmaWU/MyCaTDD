@@ -7,8 +7,8 @@ restricted to source changes under `slashCommands/` and `methodPrompts/`.
 
 ## Story Context
 
-- Authoritative requirements: [PRD-Feature Story](../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md)
-- Active task plan: [PRD-Feature Story Tasks](../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory-Tasks.md)
+- Completed requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
+- Completed task plan: [PRD-Feature Story Tasks](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md)
 - Authoritative verification design: [Product Requirements Verification Design](README_DetailVerifyDesign.md)
 - SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
 - Test level and scope: `UnitTesting` / `realSysRtm`

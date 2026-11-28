@@ -52,6 +52,10 @@ After self-install with `scripts/installCaTDD.sh --targetDir "$PWD" --targetCode
 - `SPEC_clearStoryIntent` is the early mutual-intent gate after `SPEC_openUserStory`; it records developer intent and CodeAgent intent before design begins. It does not replace the final `SPEC_reviewUserStory` readiness gate after detail design.
 - `specCodeAgentCLI` is the single active CLI layer under `codeAgents/` and has no dependency on `utCodeAgentCLI`; LLM/backend provider settings live in its config file rather than CLI flags.
 - `utCodeAgentCLI` is deprecated (historical context at [projectContext-utCodeAgentCLI](projectContext-utCodeAgentCLI.md)); keep its existing files intact only for repository mirror/contract regression tests.
+- Living Product Requirements are macro `youWantR`: `SPEC_importProductRequire`
+  preserves intake, `SPEC_analyzeProductRequire` evolves the configured PRD
+  through `decompose`/`next_wave`/`reconcile_delta`, and only a selected
+  `PRD-CAP-*` feature passed to `SPEC_analyzeFeature` creates a story.
 
 ## Constitutional Invariants (K)
 
@@ -83,6 +87,7 @@ The boundary treated as one **Unit** for CaTDD unit tests in this project:
 | SpecFlow lifecycle, command ownership, and artifact policy | [Px-SpecFlow](../../slashCommands/flows/Px-SpecFlow.md) and `slashCommands/commands/` | Read for `SPEC_*` orchestration and `TEST_*` handoff rules. |
 | `specCodeAgentCLI` overview, execution-mode boundary, and CLI usage contract | [specCodeAgentCLI README](../../codeAgents/specCodeAgentCLI/README.md) and `codeAgents/specCodeAgentCLI/README_UsageDesign.md` | Read before changing unified CLI inputs, modes, output contracts, exit codes, or lifecycle orchestration. |
 | Deprecated `utCodeAgentCLI` historical artifacts and policy | [projectContext-utCodeAgentCLI](projectContext-utCodeAgentCLI.md) and [utCodeAgentCLI README](../../codeAgents/utCodeAgentCLI/README.md) | Historical reference only; do not add new features or active stories to `utCodeAgentCLI`. |
+| Living Product Requirements and PRD-feature handoff | [Product Requirements template](../../slashCommands/templates/README_ProductRequirementsTemplate.md), `SPEC_importProductRequire`, `SPEC_analyzeProductRequire`, and the method Product Requirements section | Read before changing PRD intake, wave/delta evolution, clause conservation, or selected-feature story creation. |
 | Verification design and traceability | [README_VerifyDesign](../../README_VerifyDesign.md) routing index; `README_ArchVerifyDesign.md` for `SysTesting`/`UserTesting` and `README_DetailVerifyDesign.md` for `UnitTesting` once instantiated; module `README_*VerifyDesign.md` files | Read the project or module scope relevant to the active story. Live status belongs in `README_VerifyStatusTraces.md` when present, otherwise in story TASKs or test-file comments. |
 
 ## Validation Commands
@@ -94,6 +99,7 @@ bash scripts/check_readme_mirror.sh
 bash scripts/test_documentation_contract.sh
 bash scripts/test_slashcommands_complete.sh
 bash scripts/test_installCaTDD.sh
+sh slashCommands/tests/product_requirements_contract.sh
 ```
 
 Use focused checks such as `git diff --check -- <files>` for edited Markdown or shell files before committing.
