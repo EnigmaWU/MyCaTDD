@@ -130,6 +130,26 @@ Use the category's source artifact to decide whether a test point is valid.
 | P2 Quality | Performance / Robust / Compatibility / Configuration / Diagnosis / Security | PerfDesign, ResourceDesign, CompatDesign, ErrorDesign, DiagnosisDesign, SecurityDesign, threat model, VerifyDesign | Ask for measurable constraints, compatibility rules, diagnostic evidence, security policy, or config matrix |
 | P3 Addons | Demo/Example | UserGuide, README examples, demo scripts | Ask for executable example intent or mark `@[NoTestPoints]` |
 
+## Product Requirements
+
+The living Product Requirements root is the macro `youWantR` surface. It
+preserves product intent above the Brown Cow line while quarantining premature
+`HOW` suggestions as non-binding inputs to later design.
+
+- `PRD-CAP-*` identifies a stable feature capability.
+- `PRD-CL-*` identifies an atomic source clause with an explicit disposition.
+- Fit criteria, open issues, wave state, and the Waiting Room remain in the
+  living PRD.
+- `decompose`, `next_wave`, and `reconcile_delta` evolve the PRD only; they never
+  create user stories directly.
+- Story handoff is explicit: a selected `PRD-CAP-*` feature is passed to
+  `SPEC_analyzeFeature`, which creates one traceable story.
+- `StoryIdAlias` and `CreatedAt` remain stable across revision reconciliation.
+
+This semantic contract is owned by the method layer. Slash commands define
+procedure, inputs, outputs, and conflict guards, and reference this contract
+rather than defining a competing Product Requirements model.
+
 ## Workflow Summary
 
 1. Inventory behavior from source artifacts and capture Stage-0 drafts using the discovery sweep.

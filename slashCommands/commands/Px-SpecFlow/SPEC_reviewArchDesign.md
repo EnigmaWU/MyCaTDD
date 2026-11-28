@@ -46,6 +46,8 @@ Expected result — two passes:
 
 - `doing_user_story`: active story under `<metaspec_root>/doingUS/` that creates or changes architecture decisions, architecture boundaries, deployment/runtime strategy, or architecture-oriented SPEC surfaces.
 - `projectContext_file`: current project context.
+- `architecture_scope`: optional `product | verification_only`, default
+  `product`.
 - `readme_arch_design`: project-root or module-scoped `README_ArchDesign.md`.
 - `readme_arch_design_zh`: optional matching `README_ArchDesign_ZH.md` mirror.
 - `readme_ubilang`: optional project-root `README_UbiLang.md` (architecture-owned ubiquitous language and normative vocabulary surface) to check against architecture boundaries and views.
@@ -127,6 +129,11 @@ Expected result — two passes:
 On `REVISE`, route to `SPEC_updateArchDesign` and record structured findings. The `SPEC_updateArchDesign -> SPEC_reviewArchDesign` rework cycle is bounded by `max_rework_attempts` (default `3`) and the `Px-SpecFlow` Loop Guard stop conditions: after repeated no-progress or exhausted attempts, route to `SPEC_abortUserStory` or `ASK`, never a third silent retry. Do not claim architecture review progress without changed evidence between passes.
 
 ## Conflict Guard
+
+For `architecture_scope: verification_only`, review
+`README_ArchVerifyDesign.md` without requiring product C4 views or a product
+architecture document. The default `product` scope requires the full product
+architecture review.
 
 Resolve StoryIdAlias and promoted TP references through the registry and detailed verification-design ledger. Architecture strategy must preserve those identities and must not redefine TP obligations or AC ownership in a second ledger.
 

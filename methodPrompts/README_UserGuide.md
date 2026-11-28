@@ -127,6 +127,14 @@ CaTDD primarily serves **Embedded Linux**, secondarily **Microservices**, and th
 - Record `verification_method` (automated, manual, or hybrid), execution environment, expected observation, and evidence capture. Exact policies/fields and documented manual observations are valid oracles; only numeric budgets require numeric thresholds.
 - Keep routing separate from disposition. An unresolved in-scope handoff stays GAP/QUESTION with a destination and owner; REFERRED is for accepted out-of-scope handoffs, not covered behavior. Scope changes require explicit approval.
 
+## Product Requirements
+
+The living Product Requirements root is the method-level macro `youWantR`
+surface. It retains stable `PRD-CAP-*` features and `PRD-CL-*` clauses, fit
+criteria, waves, open issues, and non-binding solution hints. Commands evolve
+the PRD through `decompose`, `next_wave`, and `reconcile_delta`; they do not
+create stories. A selected PRD feature is handed to `SPEC_analyzeFeature`.
+
 ## Usage Example
 
 Run these commands from a target project that contains `methodPrompts/`:

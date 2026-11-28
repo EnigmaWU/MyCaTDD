@@ -6,7 +6,10 @@ Before reading or writing any SpecCoding artifact, follow [Metaspec Workspace Re
 
 ## Purpose
 
-Analyze a pending feature request, enhancement, or imported structured user-story source, generate a user story artifact under `<metaspec_root>/todoUS/`, and archive the raw input under `<metaspec_root>/analyzedNews/`.
+Analyze a pending feature request, enhancement, or imported structured user-story
+source, or a selected living-PRD `PRD-CAP-*` feature. Generate one user story
+artifact under `<metaspec_root>/todoUS/` and archive a selected standalone raw
+input under `<metaspec_root>/analyzedNews/`.
 
 ## CoT Pattern
 
@@ -51,6 +54,9 @@ Expected result:
 ## Inputs
 
 - `pending_feature`: feature or imported user-story file under `<metaspec_root>/pendingNews/`.
+- `prd_feature_id`: selected current `PRD-CAP-*` feature in the living PRD.
+- Both inputs may be supplied. `prd_feature_id` takes precedence over
+  `pending_feature`, and the unused pending_feature file MUST remain unchanged.
 - `projectContext_file`: current project context.
 - `related_docs`: optional architecture, README, API, design, product, or test docs.
 - `SpecTodoUserStoryTemplate`: output template at `../../templates/SpecTodoUserStoryTemplate.md`.
@@ -67,6 +73,9 @@ Expected result:
 ## Output Contract
 
 - A `<metaspec_root>/todoUS/*-UserStory.md` team-shared persistent user story artifact.
+- Exactly one independently testable user story from the selected source. The
+  command creates exactly one user story and registers it in
+  `README_UserStories.md`.
 - A project-wide Story ID registered in `README_UserStories.md` and category-qualified Story alias AC IDs in the story.
 - The source feature or imported user-story input moved from `<metaspec_root>/pendingNews/` to `<metaspec_root>/analyzedNews/` as a team-shared raw input archive.
 - The archived raw feature metadata is normalized to analyzed state:
@@ -79,6 +88,13 @@ Expected result:
   - In `AUTONOMOUS` mode: chronological autonomous reasoning/prompt trace across Steps 1-9, recorded assumptions, and open `ONE-MORE-THING` / Initial Acceptance Questions surfaced.
 - A value-focused, independently testable user story slice with user value, priority, acceptance scenarios, edge cases, scope, non-goals, risks, assumptions, and initial acceptance questions.
 - Source trace from the user story back to the archived raw input artifact, and forward trace (`generated_todo_story`, `project_story_ledger`) in the archived raw feature.
+- For a PRD-backed source, link the selected `PRD-CAP-*`, relevant `PRD-CL-*`,
+  fit criteria, and living PRD revision. The `From` trace MUST include PRD-CAP,
+  PRD-CL, and fit-criterion IDs and MUST NOT copy unrelated PRD content.
+- Preserve selected-feature blocking questions in the generated story. A story
+  with unresolved blocking questions MUST NOT be marked Ready.
+- Feature analysis MUST leave the living PRD root unchanged and MUST NOT move or
+  rewrite it.
 - The story follows `SpecTodoUserStoryTemplate.md` structure, with each section tracing to its source analysis technique.
 
 ## Analysis Pipeline
@@ -147,5 +163,24 @@ If the feature or imported user-story source lacks user value, actor, or outcome
 - If Step 4 finds unhandled model gaps: list them as questions, don't invent paths.
 - If Step 5 finds implied but unspecified business rules: flag them, don't guess values.
 - If Step 7 finds Ambiguity Smells or vague terms: flag them, don't silently substitute thresholds or fabricate branches.
+
+### Living-PRD Feature Source
+
+When `prd_feature_id` is supplied:
+
+1. Resolve the configured living PRD.
+2. Reject an unknown or retired feature ID with a request for a current
+   PRD-CAP identifier. Stop before todoUS, `README_UserStories.md`, or lifecycle
+   lane writes.
+3. Resolve the selected feature, its relevant PRD-CL clauses, and fit criteria.
+4. Preserve blocking questions from the selected feature.
+5. Create exactly one independently testable user story and register it in
+   README_UserStories.md.
+6. Leave the living PRD unchanged.
+
+A StoryIdAlias collision MUST stop before mutation. A technical plumbing item,
+such as creating a table or DTO without an observable user or caller outcome,
+MUST NOT become a standalone todoUS story; route technical work to `doingUS/`
+task artifacts and `README_DetailDesign.md`.
 
 ONE-MORE-THING: ask developer if something not sure (Universal Stop Rule: MUST halt and ask developer in both manualMode and autonomousMode)

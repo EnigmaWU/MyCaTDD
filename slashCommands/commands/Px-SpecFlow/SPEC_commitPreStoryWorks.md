@@ -95,6 +95,10 @@ WHY
 
 ## Conflict Guard
 
+When a configured living Product Requirements root exists, include its
+synchronized pre-story state in the span. Importing or analyzing a PRD alone
+does not create a `todoUS` story; only a later selected-feature handoff does.
+
 Do not run after the story moved to `<metaspec_root>/doingUS/`; route to `SPEC_commitStoryWorks` instead.
 Do not commit story-span work such as opened-story artifacts, test skeletons, product code, or review results.
 Do not commit unrelated files; ask the developer before including ambiguous files.

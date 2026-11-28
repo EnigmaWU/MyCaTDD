@@ -87,6 +87,11 @@ Expected result — two passes:
 
 ## Conflict Guard
 
+When a configured living Product Requirements root is present, consume its
+`PRD-CAP-*` and `PRD-CL-*` trace as design input. In non-PRD repositories,
+`README_ProductRequirements.md` is optional and `README_UserStories.md`-only
+flows MUST continue to work.
+
 Resolve StoryIdAlias through the registry. Define authoritative TP rows in `README_DetailVerifyDesign.md`, including explicit owning AC, oracle, and covering TC reference or visible draft gap. Do not put a second TP ledger in test files. TCs are defined in the later test skeletons; an unassigned draft TP must not be reported as completed coverage.
 
 Do not start coding from this command. Route to `SPEC_reviewDetailDesign` first.

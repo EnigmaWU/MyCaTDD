@@ -127,6 +127,13 @@ CaTDD 首先面向 **Embedded Linux（嵌入式 Linux）**，其次是 **Microse
 - 记录 `verification_method`（自动、人工或混合）、执行环境、预期观察与证据采集方式。精确的策略/字段谓词和有明确步骤的人工观察都是合法 oracle；只有数值预算才必须提供数值阈值。
 - 路由与处置状态分开记录。范围内未解决的转交仍是 GAP/QUESTION，并保留目的地与负责人；REFERRED 只用于已接受的范围外转交，不代表已覆盖。范围变更必须明确批准。
 
+## 产品需求
+
+常驻产品需求根文档是方法层的宏观 `youWantR` 表面。它保留稳定的
+`PRD-CAP-*` 特性与 `PRD-CL-*` 条款、适合度标准、波次、开放问题及非约束性
+方案提示。命令通过 `decompose`、`next_wave` 与 `reconcile_delta` 演进 PRD，
+但不直接创建用户故事。选定的 PRD 特性随后交给 `SPEC_analyzeFeature`。
+
 ## Usage Example
 
 在包含 `methodPrompts/` 的目标项目中运行：

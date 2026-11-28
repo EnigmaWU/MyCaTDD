@@ -73,6 +73,11 @@ This update runs inside the `SPEC_updateUserStory -> SPEC_reviewUserStory` rewor
 
 ## Conflict Guard
 
+When a configured living Product Requirements root is present, consume its
+stable `PRD-CAP-*` and `PRD-CL-*` trace. In non-PRD repositories,
+`README_ProductRequirements.md` remains optional and `README_UserStories.md`-only
+flows MUST continue to work.
+
 Resolve and preserve StoryIdAlias and CreatedAt through the project registry. New AC IDs use the alias and current CaTDD category as their prefix; materially revised ACs need new stable child tokens and explicit supersession. Do not rename accepted IDs or TP ownership merely because the story text, title, or file moved.
 
 Do not invent new product scope outside the active story intent.

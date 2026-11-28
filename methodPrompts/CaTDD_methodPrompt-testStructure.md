@@ -196,6 +196,21 @@ Each TP has exactly one owning AC. Unknown ownership is a QUESTION, not a fabric
 
 ## Project-Wide Traceability IDs
 
+### Product Requirements Trace
+
+The living PRD trace enters CaTDD through a selected `PRD-CAP-*` feature:
+
+```text
+PRD-CAP-* -> relevant PRD-CL-* and fit criteria
+          -> todoUS Story / CaTDD-AC
+          -> TP / TC
+```
+
+The story `From` evidence MUST preserve the selected feature and relevant
+clauses. Unrelated PRD content remains in the living PRD and MUST NOT be copied
+into the story. PRD evolution preserves registered `StoryIdAlias` and
+`CreatedAt`; these identities are never regenerated during `reconcile_delta`.
+
 This contract applies to each project using CaTDD, whether invoked through SpecFlow or independently. A project's registered Story ID is the stable identity for its requirements and verification evidence; a filename, test-local `US-1`, or role label is not a project-wide identity by itself.
 
 - Maintain one committed project-wide story registry. In SpecFlow, use the Story Ledger in `README_UserStories.md`; standalone CaTDD projects use their agreed committed requirements ledger. The registry identifies each Story ID and its current authoritative story/AC source. Story text and acceptance outcomes remain authoritative in that source, not in duplicated registry summaries.

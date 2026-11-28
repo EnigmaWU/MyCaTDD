@@ -44,6 +44,24 @@ CaTDD uses two design stages before implementation.
 - Missing source evidence should stop design or become `@[NoTestPoints]: <reason>`.
 - A missing-source `@[NoTestPoints]` is BLOCKED, not evidence that coverage is unnecessary. Report discovery dispositions and residual risk separately from linkage counts.
 
+## Product Requirements Workflow
+
+Product Requirements follows a source-first, wave-gated lifecycle:
+
+1. `SPEC_importProductRequire` preserves source material in
+   `<metaspec_root>/pendingNews/` without synthesis.
+2. `SPEC_analyzeProductRequire` creates or evolves the living PRD through
+   `decompose`, `next_wave`, or `reconcile_delta`.
+3. The living PRD preserves stable `PRD-CAP-*` and `PRD-CL-*` identities,
+   fit-criterion dispositions, waves, open issues, and quarantined `HOW` hints.
+4. PRD operations MUST NOT create user stories directly.
+5. `SPEC_analyzeFeature` consumes an explicitly selected `PRD-CAP-*` feature and
+   creates one traceable story.
+
+Wave 1 is the current delivery focus. Later waves remain in the Waiting Room
+until an explicit `next_wave` operation. A delta revision preserves accepted
+story identity and is materialized only through the selected-feature handoff.
+
 ## Phase 3: TDD Red-Green Cycle
 
 For each selected TC:

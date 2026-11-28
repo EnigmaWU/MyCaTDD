@@ -53,6 +53,8 @@ Expected result — two passes:
 
 - `doing_user_story`: active story under `<metaspec_root>/doingUS/` that creates or changes architecture decisions, architecture boundaries, deployment/runtime strategy, or architecture-oriented SPEC surfaces.
 - `projectContext_file`: current project context.
+- `architecture_scope`: optional `product | verification_only`, default
+  `product`.
 - `readme_arch_design`: project-root `README_ArchDesign.md` to create or update.
 - `readme_arch_template`: matching template under `slashCommands/templates/README_ArchDesignTemplate.md`.
 - `readme_ubilang`: optional project-root `README_UbiLang.md` (seeded from `slashCommands/templates/README_UbiLangTemplate.md`) to create or update when the architecture defines or changes bounded-context ubiquitous language (`EPIC I2.1`) or normative domain terms (`EPIC E1.4`).
@@ -101,6 +103,12 @@ Expected result — two passes:
 - Explicit technical trade-offs and rationale recorded under Key Decisions.
 
 ## Conflict Guard
+
+For `architecture_scope: verification_only`, update only
+`README_ArchVerifyDesign.md` with the SUT boundary, TestLevel/runtime matrix,
+peer credibility, quality scenarios, and evidence ownership. This scope MUST NOT
+require product C4 views or create/update `README_ArchDesign.md`. The default
+`product` scope retains the complete product architecture contract.
 
 Preserve the registered StoryIdAlias when referencing requirements. Architecture verification defines strategy and may reference promoted TP IDs from detailed verification design; it does not allocate duplicate TP definitions. Initial strategy may record future TP-design work without fabricating IDs or completed coverage.
 

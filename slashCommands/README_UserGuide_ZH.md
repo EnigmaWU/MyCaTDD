@@ -94,6 +94,10 @@ slashCommands/
 - **通用暂停规则（ONE-MORE-THING）**：在所有模式下，只要遇到 `ONE-MORE-THING: ask developer if something not sure`，智能体**必须立即暂停**并提问。自主模式绝非猜测缺失需求、未确认决策或模糊边界的借口；在自主模式下遇到 `ONE-MORE-THING` 立即暂停并请求开发者指示。
 - **纪律模式（SpecCoding 与 VibeCoding）**：故事开启后通常遵循 SpecCoding，由流程决定下一步 `SPEC_doXYZ`。当确实存在问题、但没有任何门禁或归属命令能说清时，[SPEC_whatsWrong](commands/Px-SpecFlow/SPEC_whatsWrong.md) 会冻结流程，并在 `manualMode` 下把会话切换到 VibeCoding 进行自由但受方法引导的探索。泳道移动与团队制品写入均被冻结，`ONE-MORE-THING` 始终生效，探索性修改在某个 `SPEC_*` 步骤重新采纳前保持未采纳状态。之后，发现按归属命令路由，`HARNESS_evolveHarness` 以 `evolution_mode=auto` 沉淀可复用战术，再用任意 `SPEC_doXYZ`（包括 `SPEC_whatsNextTask`）恢复 SpecCoding。`autonomousMode` 下绝不提供 VibeCoding。
 
+### 基于 PRD 的功能工作
+
+对于多能力 PRD，使用 `SPEC_importProductRequire` 捕获原始来源，再用 `SPEC_analyzeProductRequire` 创建或演进常驻 PRD 根文档。默认位置是项目根目录的 `README_ProductRequirements.md`；`projectContext.md` 可配置 `custom_prd_file`（优先）或 `custom_prd_dir`，后者以其中的 `README_ProductRequirements.md` 为根文件，并可链接支持文件与子目录以渐进式披露。PRD 分析只更新该常驻文档，不创建 `todoUS` 用户故事。`SPEC_analyzeFeature` 继续支持由 `SPEC_importFeature` 导入的独立功能 `pending_feature`，也支持通过 `prd_feature_id` 选择 PRD 功能；两者同时提供时以 `prd_feature_id` 为准，未选中的 pending 文件保持不变。未知或已退役的 PRD ID 会在写入前被拒绝。`next_wave` 与 `reconcile_delta` 只更新 PRD 状态。之后由 `SPEC_makePlan` 判定该故事的工作导向与下一道生命周期关卡。
+
 ## Usage Example
 
 在 MyCaTDD 仓库根目录运行以下命令，将 slash-command 资产安装到一个临时 Copilot 风格目标项目：

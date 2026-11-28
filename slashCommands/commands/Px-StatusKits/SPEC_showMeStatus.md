@@ -168,6 +168,11 @@ note: team-shared artifacts only unless include_local_work_state=yes
 
 ## Conflict Guard
 
+When a configured living Product Requirements root exists, report its current
+wave, open issues, and selected-feature state alongside story status. In non-PRD
+repositories, `README_ProductRequirements.md` is optional and
+`README_UserStories.md`-only status remains valid.
+
 - This command never moves lifecycle state. It reports lane placement; it does not change it.
 - Never rewrite, rename, or relocate a story, tasks file, or dashboard from here.
 - Never treat `<metaspec_root>/WorkingProcessLog.md` as team-shared truth; it is local work state and stays gitignored.

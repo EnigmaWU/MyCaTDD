@@ -63,6 +63,11 @@ Expected result:
 
 ## Conflict Guard
 
+When a configured living Product Requirements root exists, include PRD open
+issues, waiting waves, and selected-feature state when deriving the next task.
+In non-PRD repositories, `README_ProductRequirements.md` remains optional and
+`README_UserStories.md`-only workflows continue to work.
+
 Do not invent missing story or design state. If required artifacts are missing or inconsistent, stop and ask the developer before selecting a destructive or closing step.
 
 ONE-MORE-THING: ask developer if something not sure

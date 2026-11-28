@@ -15,8 +15,10 @@ Persist team-shared artifacts such as `.catdd/metaspec/projectContext.md`, `.cat
 | [SPEC_importIssue](SPEC_importIssue.md) | Import issue, bug, defect, or support problem into pending work. |
 | [SPEC_importFeature](SPEC_importFeature.md) | Import feature request, enhancement, or product idea into pending work. |
 | [SPEC_importUserStory](SPEC_importUserStory.md) | Import existing structured user story or AC slices directly into todo stories. |
+| [SPEC_importProductRequire](SPEC_importProductRequire.md) | Import a PRD, BRD, SRS, RFP, or product brief into pending Product Requirements intake without analysis. |
 | [SPEC_analyzeIssue](SPEC_analyzeIssue.md) | Analyze pending issue input, archive raw input, and generate a repair-oriented user story. |
 | [SPEC_analyzeFeature](SPEC_analyzeFeature.md) | Analyze pending feature input, archive raw input, and generate a value-oriented user story. |
+| [SPEC_analyzeProductRequire](SPEC_analyzeProductRequire.md) | Decompose, advance waves, or reconcile revisions in the living Product Requirements root. |
 | [SPEC_analyzeAbortedUserStory](SPEC_analyzeAbortedUserStory.md) | Re-analyze aborted story evidence into a later todo story. |
 | [SPEC_whatsNextTask](SPEC_whatsNextTask.md) | Recommend the next SpecCoding task from current lifecycle state. |
 | [SPEC_whatsWrong](SPEC_whatsWrong.md) | Switch a `manualMode` session from SpecCoding into VibeCoding when the Flow cannot name what is wrong, then reconcile findings back into the Flow. |
@@ -59,5 +61,30 @@ Px-SpecFlow runs in `manualMode` by default. When an entry command is invoked wi
 Commits are split by span, not by file set. `SPEC_makePlan` records the commit plan in the paired `*-UserStory-Tasks.md`: `SPEC_commitPreStoryWorks` covers the intake/analysis span before the story opens, `SPEC_commitStepWorks` covers planned step boundaries inside the story span, `SPEC_commitStoryWorks` covers the whole `openUserStory -> closeUserStory` span including terminal lifecycle/meta changes (`post_close` after close, `span_end` after partial close, abort, or suspend), and `SPEC_commitWorks` stays the general story-agnostic commit command. In `manualMode` the span commands are options the developer chooses; in `autonomousMode` they are the defaults.
 
 Each command should declare its CoT pattern (`ReACT`, `ToT`, or `Linear`) as described in the template.
+
+## Product Requirements Source Contract Design
+
+The active `US-261118.221254` source-contract story uses two design artifacts
+inside the approved `slashCommands/` tree:
+
+- [Product Requirements Detail Design](../../tests/README_ProductRequirementsDetailDesign.md)
+  defines command ownership, inputs, outputs, transitions, failure behavior,
+  and implementation order.
+- [Product Requirements Verification Design](../../tests/README_DetailVerifyDesign.md)
+  owns the authoritative `UnitTesting` TP/TC mapping for the 15 active ACs.
+
+The implementation remains source-only:
+
+- `methodPrompts/` owns Product Requirements semantics.
+- The two new Product Requirements `SPEC_*` commands own intake and analysis procedure.
+- `SPEC_analyzeFeature` owns selected-PRD-feature story materialization.
+- `slashCommands/flows/` and companion commands own lifecycle integration.
+- `slashCommands/tests/product_requirements_contract.sh` owns executable
+  source-contract verification.
+
+Project-root architecture, detail-design, PRD-instance files, generated
+adapters, installers, skills, CLI code, and extension code are outside this
+story's implementation boundary. Target projects may still create their own
+PRD and design artifacts when invoking the implemented commands.
 
 ONE-MORE-THING: ask developer if something not sure

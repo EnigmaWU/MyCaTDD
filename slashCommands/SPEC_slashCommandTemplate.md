@@ -151,6 +151,10 @@ Omit this section for commands that must run synchronously or whose output is im
 
 ## Input Contract
 
+Product Requirements commands define their PRD source/root and
+`prd_operation` inputs explicitly, then reference the method-owned Product
+Requirements semantics in `methodPrompts/` instead of restating them here.
+
 List command parameters using portable placeholders:
 
 - `{{doing_user_story}}`: active user story file under `<metaspec_root>/doingUS/`

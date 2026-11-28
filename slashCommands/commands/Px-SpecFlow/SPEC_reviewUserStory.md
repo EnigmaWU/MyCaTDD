@@ -90,6 +90,11 @@ On revise findings, route to `SPEC_updateUserStory` and record structured findin
 
 ## Conflict Guard
 
+When a configured living Product Requirements root is present, review its
+`PRD-CAP-*` / `PRD-CL-*` trace against the story. In non-PRD repositories,
+`README_ProductRequirements.md` is optional and `README_UserStories.md`-only
+flows MUST continue to work.
+
 Do not approve a story when acceptance criteria cannot be tested through CaTDD skeletons.
 Do not approve a CaTDD-AC whose `From` has neither a source-backed Example nor a Rule; ask why and preserve the human answer before continuing.
 Do not approve requirement updates when `README_UserStories.md` TODO/DONE state or AC trace/status is inconsistent with story lifecycle artifacts.

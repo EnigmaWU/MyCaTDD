@@ -1,0 +1,172 @@
+# Product Requirements Detail-Level Verification Design
+
+## Story and Design Inputs
+
+- Story: `US-specDeveloper-supportProductRequirementsInSpecFlow`
+- StoryIdAlias: `US-261118.221254`
+- Active requirements: [PRD-Feature Story](../../.catdd/spec/doingUS/20261118-prd-specflow-support-UserStory.md)
+- Detail design: [Product Requirements Detail Design](README_ProductRequirementsDetailDesign.md)
+- SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
+- Test level: `UnitTesting`
+- Test scope: `realSysRtm`
+- Test file: `slashCommands/tests/product_requirements_contract.sh`
+- Architecture verification: not applicable; source-only story
+
+## Verification Constraints and Goals
+
+| Constraint / Goal | Source | Why It Matters | Observable Evidence |
+| --- | --- | --- | --- |
+| Required source files and headings exist | `US-261118.221254-AC-Typical-01`, `US-261118.221254-AC-Typical-05`, `US-261118.221254-AC-Typical-06`, `US-261118.221254-AC-Typical-07`, `US-261118.221254-AC-Typical-08`, `US-261118.221254-AC-Typical-09`, `US-261118.221254-AC-Typical-10`, `US-261118.221254-AC-Typical-11` | Prevents documentation references without a canonical implementation | Shell assertions |
+| Canonical source delivery and mirror parity are complete | Story `## Scope` and `## Story Completion Conditions` | A command contract without its template, flow, catalog, or changed EN/ZH mirrors is incomplete | Exact file, heading, and reference assertions |
+| Import metadata and reporting are explicit | `US-261118.221254-AC-Typical-01` | Source loss, mode ambiguity, and missing provenance are otherwise undetectable | Field, path, mode, and next-command assertions |
+| PRD operations never create stories directly | `US-261118.221254-AC-Typical-05`, `US-261118.221254-AC-Typical-06`, `US-261118.221254-AC-Typical-07`, `US-261118.221254-AC-Fault-03` | Enforces the selected-feature handoff boundary | Command-text assertions |
+| Wave, delta, and handoff semantics are atomic and observable | `US-261118.221254-AC-Typical-06`, `US-261118.221254-AC-Typical-07` | Aggregated oracles can pass while identity, blockers, or delta classifications are absent | Classification, preservation, trace, and non-copy assertions |
+| Feature ID takes precedence and preserves trace | `US-261118.221254-AC-Typical-06`, `US-261118.221254-AC-Misuse-03` | Prevents artifact loss and untraceable stories | Command-text assertions |
+| Product exclusions and local test boundary hold | `US-261118.221254-AC-Typical-09`, `US-261118.221254-AC-Typical-10`, `US-261118.221254-AC-Typical-11` | Keeps scope and verification inside approved directories | Repository-path and command-text assertions |
+| P0 edge/misuse/fault branches are explicit | `US-261118.221254-AC-Edge-01`, `US-261118.221254-AC-Edge-02`, `US-261118.221254-AC-Misuse-01`, `US-261118.221254-AC-Misuse-02`, `US-261118.221254-AC-Misuse-03`, `US-261118.221254-AC-Fault-02`, `US-261118.221254-AC-Fault-03` | Prevents omission of invalid inputs and failure behavior | Command-text assertions |
+
+## Behavior Inventory
+
+| Source reference | Operation / rule / invariant | In-scope variants and dimensions | Questions raised |
+| --- | --- | --- | --- |
+| `US-261118.221254-AC-Typical-01` / `RULE-01` | Preserve PRD intake without synthesizing downstream artifacts | Markdown/converted Markdown; inline/subagent/auto; maturity/source-kind values | None |
+| Story `## Scope` / `## Story Completion Conditions` | Deliver the complete canonical source surface and changed mirror surfaces | Method files; template; command catalog; flow; guides; EN/ZH parity; required Markdown checks | None |
+| `US-261118.221254-AC-Typical-05` / `RULE-03`, `RULE-04`, `RULE-10` | Create and evolve the configured living PRD root | Default/custom file/custom directory; decompose/next-wave/delta; valid/blocked input | None |
+| `US-261118.221254-AC-Typical-06` / `RULE-04`, `RULE-11` | Materialize one traceable story while preserving blockers and excluding unrelated PRD content | Pending feature only; PRD feature only; both; blocked feature; relevant versus unrelated PRD content | None |
+| `US-261118.221254-AC-Typical-07` / `RULE-04`, `RULE-05` | Advance waves and reconcile revisions without creating stories | Brownfield context; all four delta classifications; `StoryIdAlias` / `CreatedAt`; archive | None |
+| `US-261118.221254-AC-Typical-08` / `US-261118.221254-AC-Typical-09` / `US-261118.221254-AC-Typical-10` / `RULE-12`, `RULE-13`, `RULE-14` | Keep architecture scope, source ownership, and method semantics explicit | Verification-only/product architecture; method versus slash ownership | None |
+| `US-261118.221254-AC-Typical-11` / `RULE-15` | Prove source contracts with a local non-mutating test | Test present/absent; RED/GREEN; prohibited dependency/path | None |
+| `US-261118.221254-AC-Edge-01` / `US-261118.221254-AC-Edge-02` / `RULE-02`, `RULE-03`, `RULE-07`, `RULE-08` | Route proportionate inputs and quarantine premature implementation hints | Rabbit/Horse/Elephant; structured US; PRD/non-PRD repository | None |
+| `US-261118.221254-AC-Misuse-01` / `US-261118.221254-AC-Misuse-02` / `US-261118.221254-AC-Misuse-03` / `RULE-01`, `RULE-05`, `RULE-07`, `RULE-08`, `RULE-09`, `RULE-11` | Reject invalid source, identity, path, mode, and feature-ID conditions | Abort input; autonomous requirements; collision/path escape; unknown/retired ID | None |
+| `US-261118.221254-AC-Fault-02` / `US-261118.221254-AC-Fault-03` / `RULE-03`, `RULE-04`, `RULE-05`, `RULE-09`, `RULE-10` | Stop safely on workspace, PRD-root, input, and completeness failures | Workspace drift; missing/invalid root; binary input; blocking questions; incomplete conservation | None |
+
+## Test-Level Assignment and Routing
+
+| TP range | Category | `TestLevel` | `TestScope` | Peer reality | Owning design | Promotion reference |
+| --- | --- | --- | --- | --- | --- | --- |
+| `TP-001`, `TP-005`, `TP-007..008`, `TP-016..022`, `TP-033..047` | Typical | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-048..051` | Edge | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-013`, `TP-023`, `TP-025..028`, `TP-052..053` | Misuse | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-015`, `TP-029..032`, `TP-054..055` | Fault | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+
+All TPs use `UnitTesting` with `realSysRtm`. The SUT is the local Markdown
+source contract; the test does not execute product runtime behavior.
+
+## CaTDD x Agile Testing Quadrants Coverage
+
+| CaTDD method axis | Agile quadrant axis | Verification meaning | Required Now | Evidence |
+| --- | --- | --- | --- | --- |
+| Typical | Q1/Q2 Support | Required artifacts, intake metadata, evolution, and handoff contracts exist | Yes | TC-001, TC-008, TC-010..011, TC-019..025, TC-036..050 |
+| Edge | Q1/Q2/Q3 | Proportionality, option-tree elicitation, and solution quarantine are explicit | Yes | TC-051..054 |
+| Misuse | Q1/Q3 | Invalid caller, orientation, identity, and ID paths are explicit | Yes | TC-016, TC-026, TC-028..031, TC-055..056 |
+| Fault | Q1/Q4 | Workspace, readability, and PRD-completeness failures are explicit | Yes | TC-018, TC-032..035, TC-057..058 |
+
+## Test-Point Discovery Ledger
+
+| TP ID | Owning AC | Covering TC | Source / rule | Observable oracle | Category | TestLevel | TestScope | Disposition | TC Declaration |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `US-261118.221254-TP-001` | `US-261118.221254-AC-Typical-01` | `US-261118.221254-TC-001` | `EX-01`, `RULE-01` | Import preserves source sections or traceable links and creates no story, AC, architecture, or living-PRD side effect | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-001` |
+| `US-261118.221254-TP-002` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-005` | `EX-08`, `RULE-03`, `RULE-04`, `RULE-10` | Historical aggregate root-precedence/conservation/archive/no-story obligation | Typical | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-017..019 and TP-033..035 |
+| `US-261118.221254-TP-003` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-006` | `EX-09`, `EX-11`, `RULE-11` | Historical aggregate input-mode/trace/immutability obligation | Typical | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-020..022 and TP-036 |
+| `US-261118.221254-TP-004` | `US-261118.221254-AC-Typical-07` | `US-261118.221254-TC-007` | `EX-10`, `RULE-04`, `RULE-05` | Historical aggregate wave/delta obligation | Typical | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-041..042 and TP-034; TC-007 to retire |
+| `US-261118.221254-TP-005` | `US-261118.221254-AC-Typical-08` | `US-261118.221254-TC-008` | `EX-12`, `RULE-12` | Architecture commands disclose `verification_only` and product-scope fallback | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-008` |
+| `US-261118.221254-TP-006` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-009` | `EX-13`, `RULE-13` | Historical aggregate source-delivery obligation | Typical | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-043..047; TC-009 to retire |
+| `US-261118.221254-TP-007` | `US-261118.221254-AC-Typical-10` | `US-261118.221254-TC-010` | `EX-14`, `RULE-14` | Method layer owns semantics and slash layer references it | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-010` |
+| `US-261118.221254-TP-008` | `US-261118.221254-AC-Typical-11` | `US-261118.221254-TC-011` | `EX-15`, `RULE-15` | Test is local, dependency-free, non-mutating, and contains declared AC/TP/TC trace | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-011` |
+| `US-261118.221254-TP-009` | `US-261118.221254-AC-Edge-01` | `US-261118.221254-TC-012` | `EX-06`, `RULE-02`, `RULE-07` | Historical aggregate proportionality/option-tree obligation | Edge | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-048..049; TC-012 to retire |
+| `US-261118.221254-TP-010` | `US-261118.221254-AC-Edge-02` | `US-261118.221254-TC-013` | `EX-07`, `RULE-03`, `RULE-08` | Historical aggregate quarantine/coexistence obligation | Edge | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-050..051; TC-013 to retire |
+| `US-261118.221254-TP-011` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-014` | `CEX-01`, `RULE-01`, `RULE-07`, `RULE-08` | Historical aggregate misuse obligation | Misuse | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-023..025 |
+| `US-261118.221254-TP-012` | `US-261118.221254-AC-Misuse-02` | `US-261118.221254-TC-015` | `CEX-02`, `RULE-05`, `RULE-09` | Historical aggregate identity/path obligation | Misuse | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-026..028 |
+| `US-261118.221254-TP-013` | `US-261118.221254-AC-Misuse-03` | `US-261118.221254-TC-016` | `CEX-06`, `RULE-11` | Unknown/retired PRD feature ID is rejected without writes | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-016` |
+| `US-261118.221254-TP-014` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-017` | `CEX-04`, `RULE-05`, `RULE-09` | Historical aggregate workspace/input fault obligation | Fault | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-029..032 |
+| `US-261118.221254-TP-015` | `US-261118.221254-AC-Fault-03` | `US-261118.221254-TC-018` | `CEX-05`, `RULE-03`, `RULE-04`, `RULE-10` | Blocking PRD gaps preserve evidence and prevent Ready stories | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-018` |
+| `US-261118.221254-TP-016` | `US-261118.221254-AC-Typical-01` | `US-261118.221254-TC-019` | `RULE-01` | `auto` selects `subagent` for multi-artifact input or above 120 lines / 8KB and `inline` otherwise | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-019` |
+| `US-261118.221254-TP-017` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-020` | `EX-08`, `RULE-10` | `custom_prd_file` takes precedence for the living PRD root | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-020` |
+| `US-261118.221254-TP-018` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-021` | `EX-08`, `RULE-10` | `custom_prd_dir/README_ProductRequirements.md` is selected when no explicit file is configured | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-021` |
+| `US-261118.221254-TP-019` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-022` | `EX-08`, `RULE-10` | Project-root `README_ProductRequirements.md` is selected when no override is configured | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-022` |
+| `US-261118.221254-TP-020` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-023` | `EX-09`, `RULE-11` | `pending_feature` alone preserves the existing feature-analysis workflow | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-023` |
+| `US-261118.221254-TP-021` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-024` | `EX-09`, `RULE-11` | `prd_feature_id` alone creates one story with feature and clause trace | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-024` |
+| `US-261118.221254-TP-022` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-025` | `EX-11`, `RULE-11` | Supplying both inputs selects `prd_feature_id` and leaves the pending file untouched | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-025` |
+| `US-261118.221254-TP-023` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-026` | `CEX-01`, `RULE-07` | `abortUS/*` input is rejected and routed to `SPEC_analyzeAbortedUserStory` | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-026` |
+| `US-261118.221254-TP-024` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-027` | `CEX-01`, `RULE-07` | Historical aggregate orientation-mode obligation | Misuse | `UnitTesting` | `realSysRtm` | EXCLUDED | Superseded by TP-052..053; TC-027 to retire |
+| `US-261118.221254-TP-025` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-028` | `RULE-08` | Technical-plumbing-only "Faux Agile" items are rejected as standalone user stories | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-028` |
+| `US-261118.221254-TP-026` | `US-261118.221254-AC-Misuse-02` | `US-261118.221254-TC-029` | `CEX-02`, `RULE-09` | A colliding Story ID or StoryIdAlias stops before writes | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-029` |
+| `US-261118.221254-TP-027` | `US-261118.221254-AC-Misuse-02` | `US-261118.221254-TC-030` | `CEX-02`, `RULE-09` | A missing historical CreatedAt stops before migration writes | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-030` |
+| `US-261118.221254-TP-028` | `US-261118.221254-AC-Misuse-02` | `US-261118.221254-TC-031` | `CEX-02`, `RULE-09` | A path escaping the repository or `metaspec_root` is rejected before mutation | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-031` |
+| `US-261118.221254-TP-029` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-032` | `CEX-04`, `RULE-09` | Multiple populated metaspec workspaces stop and route to `HARNESS_migrateMetaspec` | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-032` |
+| `US-261118.221254-TP-030` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-033` | `CEX-04`, `RULE-04` | Missing living PRD on an update operation routes to `decompose` or ASK | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-033` |
+| `US-261118.221254-TP-031` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-034` | `CEX-04`, `RULE-10` | An invalid custom PRD file or directory is rejected before mutation | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-034` |
+| `US-261118.221254-TP-032` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-035` | `CEX-04`, `RULE-09` | An unconverted or unreadable binary source is rejected with Markdown-conversion guidance | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-035` |
+| `US-261118.221254-TP-033` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-036` | `EX-08`, `RULE-03` | The living PRD preserves every source clause and fit criterion with explicit disposition | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-036` |
+| `US-261118.221254-TP-034` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-037` | `EX-08`, `RULE-04` | The analyzed intake is archived with mandatory chat history | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-037` |
+| `US-261118.221254-TP-035` | `US-261118.221254-AC-Typical-05` | `US-261118.221254-TC-038` | `EX-08`, `RULE-04` | PRD analysis creates no `todoUS` story or story-registry write | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-038` |
+| `US-261118.221254-TP-036` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-039` | `EX-09`, `RULE-04` | Feature analysis leaves the living PRD unchanged | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-039` |
+| `US-261118.221254-TP-037` | `US-261118.221254-AC-Typical-01` | `US-261118.221254-TC-040` | `EX-01`, `RULE-01` | Pending intake records `prd_maturity`, `prd_source_kind`, and literal headings, actors, goals/metrics, and TBD inventory | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-040` |
+| `US-261118.221254-TP-038` | `US-261118.221254-AC-Typical-01` | `US-261118.221254-TC-041` | `EX-01`, `RULE-01` | Import supports the stated source kinds and modes, writes the pending artifact, and reports output path, mode, and next command | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-041` |
+| `US-261118.221254-TP-039` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-042` | `EX-09`, `RULE-11` | PRD-backed feature analysis preserves blocking questions in the materialized story | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-042` |
+| `US-261118.221254-TP-040` | `US-261118.221254-AC-Typical-06` | `US-261118.221254-TC-043` | `EX-09`, `RULE-11` | Materialized stories trace relevant feature, clause, and fit IDs without copying unrelated PRD content | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-043` |
+| `US-261118.221254-TP-041` | `US-261118.221254-AC-Typical-07` | `US-261118.221254-TC-044` | `EX-10`, `RULE-04` | `next_wave` reads current brownfield context, updates Waiting Room/wave state, and creates no story | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-044` |
+| `US-261118.221254-TP-042` | `US-261118.221254-AC-Typical-07` | `US-261118.221254-TC-045` | `EX-10`, `RULE-05` | `reconcile_delta` classifies `UNCHANGED` / `ADDED` / `MODIFIED` / `RETIRED`, preserves `StoryIdAlias` and `CreatedAt`, updates the PRD, and creates no story | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-045` |
+| `US-261118.221254-TP-043` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-046` | `EX-13`, `RULE-13`, `RULE-14` | Required method, Product Requirements command, and `SPEC_analyzeFeature` source files exist and cross-reference the method contract | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-046` |
+| `US-261118.221254-TP-044` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-047` | `EX-13`, `RULE-13` | The PRD template exposes all required requirements-engineering sections | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-047` |
+| `US-261118.221254-TP-045` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-048` | `EX-13`, `RULE-13` | The PRD template contains a working `## Usage Example` | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-048` |
+| `US-261118.221254-TP-046` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-049` | `EX-13`, `RULE-13` | Flow, command catalog, guide, and changed EN/ZH surfaces reference the Product Requirements lifecycle with heading parity | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-049` |
+| `US-261118.221254-TP-047` | `US-261118.221254-AC-Typical-09` | `US-261118.221254-TC-050` | `EX-13`, `RULE-13` | The implementation surface excludes deferred product paths and prohibited inline table `<br>` usage | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-050` |
+| `US-261118.221254-TP-048` | `US-261118.221254-AC-Edge-01` | `US-261118.221254-TC-051` | `EX-06`, `RULE-02` | Rabbit input routes to feature/issue analysis, structured US input routes to `SPEC_importUserStory`, and Elephant ceremony is not forced | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-051` |
+| `US-261118.221254-TP-049` | `US-261118.221254-AC-Edge-01` | `US-261118.221254-TC-052` | `EX-06`, `RULE-02`, `RULE-07` | Seed/draft elicitation uses five recursive modules, three-to-five ranked options, `DontCare` defaults, and blocking `DontKnow` Pink Questions | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-052` |
+| `US-261118.221254-TP-050` | `US-261118.221254-AC-Edge-02` | `US-261118.221254-TC-053` | `EX-07`, `RULE-03` | Premature HOW hints are quarantined as non-binding inputs for architecture/detail work and never copied into story ACs | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-053` |
+| `US-261118.221254-TP-051` | `US-261118.221254-AC-Edge-02` | `US-261118.221254-TC-054` | `EX-07`, `RULE-08` | Non-PRD update/review/detail flows continue to work without requiring a living PRD | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-054` |
+| `US-261118.221254-TP-052` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-055` | `CEX-01`, `RULE-07` | PRD intake and analysis halt `execution_mode: autonomousMode` and require `manualMode` | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-055` |
+| `US-261118.221254-TP-053` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-056` | `CEX-01`, `RULE-07` | `analysis_mode: AUTONOMOUS` is explicit opt-in only and MUST NOT switch the story lifecycle to `autonomousMode` | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-056` |
+| `US-261118.221254-TP-054` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-057` | `CEX-04`, `RULE-09` | An existing but unreadable resolved living PRD root stops without partial writes or lane moves | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-057` |
+| `US-261118.221254-TP-055` | `US-261118.221254-AC-Fault-03` | `US-261118.221254-TC-058` | `CEX-05`, `RULE-03`, `RULE-04` | Clause conservation below 100 percent blocks completion and asks the developer instead of inventing content | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-058` |
+
+### Discovery Gate Report
+
+```text
+Disposition counts: DESIGNED 45 / QUESTION 0 / EXCLUDED 10 / REFERRED 0 / GAP 0
+Verification design routing: detail design only (UnitTesting)
+discovery_status: PASS
+ready_for_implementation: yes
+Residual risk: source-text assertions prove contract presence, not LLM execution
+Review evidence: SKEL-REV-07..14 resolved; function skeleton, RED/GREEN tests, product code, and post-code test alignment reviewed
+Next action: GREEN source-contract evidence complete; close the story after review and commit gates
+```
+
+## Submodule Verification Strategy
+
+| Unit | SUT boundary | Fixture | Oracle | Owned TPs |
+| --- | --- | --- | --- | --- |
+| Method contract | `methodPrompts/` source files | Repository files | Required semantic ownership and handoff statements | TP-007, TP-043 |
+| Command contracts | `slashCommands/commands/Px-SpecFlow/` | Repository files | Required interface, precedence, failure, and output statements | TP-001, TP-005, TP-007..008, TP-013, TP-015..023, TP-025..043, TP-046..055 |
+| Template | `slashCommands/templates/README_ProductRequirementsTemplate.md` | Repository file | Required requirements-engineering sections and `## Usage Example` | TP-044..045 |
+| Local test contract | `slashCommands/tests/product_requirements_contract.sh` | Its own source plus repository files | Allowed path, no-network, non-mutating self-check | TP-008 |
+
+## Test Approach Design
+
+| Approach Area | Decision | Why This Fits | Review Signal |
+| --- | --- | --- | --- |
+| SUT declaration | Markdown/source contract surface | The implemented product is prompt/source text | Test overview names the SUT |
+| Fixture data | Existing repository source files | The deliverable is the source itself | No generated product state |
+| Mocking | None | No runtime dependency is under test | No network or product process |
+| Assertions | File existence plus literal contract markers | Proves required prompt content is present | Each TC has focused assertions |
+| Execution | POSIX shell, `set -eu`, read-only repository access | Dependency-free and portable | Exit `0` only after all checks |
+
+## Lightweight Evidence Handoff
+
+| Verification Area | AC Scope | Evidence Owner | Evidence Location | Status |
+| --- | --- | --- | --- | --- |
+| Source contract | 15 active ACs / 45 active TPs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: 45 passed, 0 failed; 10 historical TC declarations retained |
+| Review | story/ledger/design consistency | SpecCoding reviews | `.catdd/spec/doingUS/` | Detail design, function skeleton, test implementation, product code, and post-code test alignment passed |
+
+## Risks and Deferred Coverage
+
+| Risk / Deferred Area | Reason | Owner / Trigger | Required Evidence Before Close |
+| --- | --- | --- | --- |
+| LLM execution behavior | Prompt source may be interpreted differently by a CodeAgent | Future SysTesting story | Runtime transcript or fixture-driven execution |
+| Installer and adapter propagation | Explicitly outside this story | Future installation story | Generated adapters and install tests |
+| Product project-root PRD files | Target-project runtime artifacts, not source-repository implementation | Future target-project use | Target-project integration evidence |
+
+## Open Questions
+
+- None.
