@@ -35,7 +35,7 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 
 | Story ID | Title | Closed On | Evidence | Trace Link |
 | --- | --- | --- | --- | --- |
-| `US-specDeveloper-supportProductRequirementsInSpecFlow` (`US-261118.221254`) | Living Product Requirements commands, template, and selected-feature handoff | `2026-11-28` | `commit_ref = f40a7df`, `product_requirements_contract.sh = 45/45 GREEN`, required repository checks `PASS` | [.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md](.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md) |
+| `US-specDeveloper-supportProductRequirementsInSpecFlow` (`US-261118.221254`) | Living Product Requirements commands, template, and selected-feature handoff | `2026-11-28` | `commit_ref = f40a7df`, `close_commit_ref = 56c3d93`, `product_requirements_contract.sh = 45/45 GREEN`, required repository checks `PASS` | [.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md](.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md) |
 | `US-specDeveloper-defineSpecCodeAgentCliUsageContract` (`US-261111.220010`) | Define unified `specCodeAgentCLI` CLI UsageDesign contract | `2026-11-13` | `step_commit_ref = 5862e55`, `commit_ref = be10406`, `SPEC_reviewUserStory = PASS`, `SPEC_reviewDetailDesign = PASS`, `scripts/test_codeAgents_structure.sh` `PASS` | [.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md](.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md) |
 | Historical `utCodeAgentCLI` & `methodPrompts` / `slashCommands` stories | Closed prior to root ledger initialization | `2026-05-30` .. `2026-06-28` | Archived in `.catdd/spec/doneUS/` | [.catdd/spec/doneUS](.catdd/spec/doneUS) |
 
