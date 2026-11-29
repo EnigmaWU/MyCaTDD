@@ -19,7 +19,7 @@ set -eu
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md
 # @[VerifyDesign]: README_DetailVerifyDesign.md
 # @[Template]: P0 functional comment skeleton; the POSIX shell target has no language-specific CaTDD implementation template
-# @[Status]: mockSysRtm 🟢 GREEN/PASSED (64 existing TCs) + 30 reviewed FEAT/EXP skeleton TCs | realSysRtm ➖ N/A (no external runtime)
+# @[Status]: mockSysRtm 66 🟢 GREEN/PASSED + 28 🔴 RED (64 baseline/refinement + 30 FEAT/EXP) | realSysRtm ➖ N/A (no external runtime)
 #
 # OVERVIEW:
 #   This skeleton proves that the implemented slash-command and method-prompt
@@ -48,7 +48,7 @@ set -eu
 # DESIGN GATE SUMMARY:
 #   baseline_active_tcs=45
 #   refinement_green_tcs=19
-#   terminology_skeleton_tcs=30
+#   terminology_active_tcs=30
 #   historical_superseded_tcs=10
 #   refinement_routing=Typical 11 | Edge 4 | Misuse 2 | Fault 2
 #   baseline_routing=Typical 26 | Edge 4 | Misuse 8 | Fault 7
@@ -60,7 +60,16 @@ set -eu
 #   All 45 baseline TCs have executable four-phase bodies and pass against the
 #   implemented Product Requirements source contracts.
 #   TC-059..077 have four-phase implementations that pass the source contracts.
-#   TC-089..118 exist as comment-only FEAT/EXP skeletons.
+#   TC-089..118 have four-phase executable bodies.
+#
+# IMPLEMENTATION RED EVIDENCE:
+#   validation=sh slashCommands/tests/product_requirements_contract.sh
+#   result=SUMMARY: passed=66 failed=28
+#   FEAT/EXP_RED=TC-089..099, TC-101, TC-103..118
+#   FEAT/EXP_pre_green=TC-100, TC-102
+#   interpretation=valid RED for missing FEAT/EXP source implementation;
+#                  the two green checks cover already-present PRD
+#                  non-mutation and unrelated-content exclusion
 #
 # SKELETON REVIEW:
 #   verdict=PASS
@@ -2848,7 +2857,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove FEAT is the total-feature identity.
 # @[Brief]: Inspect the method and PRD template for one stable PRD-FEAT record per total feature.
 # @[Expect]: A total product feature MUST use one stable PRD-FEAT-* identity.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-090
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2861,7 +2870,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove each EXP has one owning FEAT.
 # @[Brief]: Inspect the expectation schema and relation rule for one-to-many FEAT ownership.
 # @[Expect]: Each PRD-EXP-* MUST name exactly one owning PRD-FEAT-*; one FEAT MAY own many EXPs.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-091
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2874,7 +2883,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove the EXP schema exposes relevant 5W1H dimensions.
 # @[Brief]: Read the expectation-record fields for WHO, WHEN, WHERE, WHAT, WHY, and product HOW.
 # @[Expect]: The EXP contract MUST expose all six 5W1H dimensions.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-092
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2887,7 +2896,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent silent omission of inapplicable dimensions.
 # @[Brief]: Inspect the N/A rule for EXP fields.
 # @[Expect]: An irrelevant dimension MUST be recorded as N/A with rationale rather than omitted.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-093
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2900,7 +2909,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Keep implementation HOW out of product expectations.
 # @[Brief]: Inspect the product-HOW rule and candidate-solution quarantine.
 # @[Expect]: Internal design MUST remain a non-binding candidate and MUST NOT populate product HOW.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-094
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2913,7 +2922,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove Feature records are complete enough for downstream selection.
 # @[Brief]: Inspect required Feature fields in the detailed design and template.
 # @[Expect]: Feature records MUST include identity, intent, context, evidence, delivery state, and legacy aliases.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-095
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2926,7 +2935,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove Expectation records are complete and owned.
 # @[Brief]: Inspect required Expectation fields and ownership in the design/template.
 # @[Expect]: Expectation records MUST include owner, type, 5W1H, source, fit criterion, disposition, and aliases.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-096
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2939,7 +2948,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Make source conservation structurally testable.
 # @[Brief]: Inspect PRD-TAIL fields and all allowed disposition tokens.
 # @[Expect]: Every source row MUST expose identity, evidence, disposition, required reference, and conservation count fields.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-097
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2952,7 +2961,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve the 100% source-obligation invariant.
 # @[Brief]: Inspect exact-total and disposition-specific reference rules.
 # @[Expect]: The source count MUST equal the declared total and every required target/reference MUST resolve.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-098
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2965,7 +2974,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prove FEAT is the story-selection unit.
 # @[Brief]: Inspect SPEC_analyzeFeature input and output contract for one-FEAT/one-story behavior.
 # @[Expect]: One current PRD-FEAT-* input MUST produce exactly one independently testable User Story.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-099
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2978,7 +2987,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Bound PRD extraction to the selected feature.
 # @[Brief]: Inspect the handoff trace fields for relevant expectations and evidence.
 # @[Expect]: The story MUST trace only relevant EXPs, fit criteria, invariants, evidence, and verification obligations.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-102
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -2991,7 +3000,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent unrelated PRD copying.
 # @[Brief]: Inspect the relevance-scoped extraction rule.
 # @[Expect]: PRD content unrelated to the selected FEAT and its EXPs MUST be excluded.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A
 
 # TC-103
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3004,7 +3013,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent cross-layer terminology drift.
 # @[Brief]: Inspect all authorized command, method, template, flow, guide, and verification surfaces.
 # @[Expect]: Applicable surfaces MUST use the same FEAT/EXP and 5W1H semantics.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-104
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3017,7 +3026,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve bilingual lifecycle guidance.
 # @[Brief]: Compare heading shape and FEAT/EXP references in EN/ZH flows and guides.
 # @[Expect]: English and Chinese mirrors MUST have matching structure and lifecycle references.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-105
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3030,7 +3039,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Keep the local contract test synchronized with its source inventory.
 # @[Brief]: Inspect the test overview and TC declarations for all required surfaces.
 # @[Expect]: The contract test MUST declare assertions for every required authorized source surface.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 #=================================================================================================
 # FEAT/EXP Contract / P0 Functional / ValidFunc / Edge
@@ -3064,7 +3073,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve non-functional expectations under the EXP model.
 # @[Brief]: Inspect quality, constraint, architecture-driver, and operational EXP types.
 # @[Expect]: Resolved non-functional obligations MUST become their typed PRD-EXP variants.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-107
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3077,7 +3086,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve boundary, exclusion, and interface expectations.
 # @[Brief]: Inspect boundary, exclusion, and interface EXP types.
 # @[Expect]: Resolved boundary obligations MUST become their typed PRD-EXP variants.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-108
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3090,7 +3099,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Keep unresolved intent separate from approved EXPs.
 # @[Brief]: Inspect the Open Issues and source-ledger OPEN_QUESTION rules.
 # @[Expect]: An unresolved question MUST remain an open decision and MUST NOT become an approved EXP.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-109
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3103,7 +3112,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent implementation leakage into product expectations.
 # @[Brief]: Inspect the candidate-solution quarantine and product-HOW rule.
 # @[Expect]: Internal design MUST remain non-binding and MUST NOT populate product HOW.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-110
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3116,7 +3125,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve historical identities without canonical drift.
 # @[Brief]: Inspect the revisioned Legacy Identity Mapping schema and rules.
 # @[Expect]: A historical CAP/CL identity MUST appear only through a normalized mapping row with provenance.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 #=================================================================================================
 # FEAT/EXP Contract / P0 Functional / InvalidFunc / Misuse
@@ -3150,7 +3159,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent story creation from an unknown or retired feature.
 # @[Brief]: Inspect the input rejection and no-write rules for SPEC_analyzeFeature.
 # @[Expect]: An unknown or retired FEAT MUST fail before story, ledger, lane, or PRD writes.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-111
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3163,7 +3172,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent CAP/CL from remaining canonical.
 # @[Brief]: Inspect rejection rules for canonical CAP/CL proposals.
 # @[Expect]: A proposal that presents CAP/CL as canonical MUST be rejected.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-112
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3176,7 +3185,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Preserve the two-level product identity model.
 # @[Brief]: Inspect rejection rules for PRD-REQ and PRD-BEH product keys.
 # @[Expect]: A competing PRD-REQ-* or PRD-BEH-* product key MUST be rejected.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-113
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3189,7 +3198,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent invented product commitments.
 # @[Brief]: Inspect rejection rules for unresolved-question promotion.
 # @[Expect]: Converting an unresolved question into an approved EXP MUST be rejected.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-114
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3202,7 +3211,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Keep one FEAT as the story-selection unit.
 # @[Brief]: Inspect rejection rules for per-EXP story generation.
 # @[Expect]: One story per EXP or EXP-based story selection MUST be rejected.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 #=================================================================================================
 # FEAT/EXP Contract / P0 Functional / InvalidFunc / Fault
@@ -3236,7 +3245,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent feature analysis from mutating the living PRD.
 # @[Brief]: Inspect the no-side-effect invariant for SPEC_analyzeFeature.
 # @[Expect]: Feature analysis MUST leave the living PRD byte-for-byte unchanged.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A
 
 # TC-115
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3249,7 +3258,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Make missing source surfaces fail observably.
 # @[Brief]: Inspect the diagnostic rule for missing or contradictory FEAT/EXP surfaces.
 # @[Expect]: A missing or contradictory required surface MUST fail and name the surface.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-116
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3262,7 +3271,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Make source loss fail observably.
 # @[Brief]: Inspect the source-row conservation failure rule.
 # @[Expect]: An unaccounted source obligation or broken total MUST fail and name the source row.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-117
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3275,7 +3284,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent loss or corruption of historical identities.
 # @[Brief]: Inspect alias collision and no-silent-rewrite failure rules.
 # @[Expect]: Alias collision or silent rewrite MUST fail and preserve the prior mapping.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
 
 # TC-118
 # @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
@@ -3288,7 +3297,606 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
 # @[Purpose]: Prevent failed contract verification from reporting success.
 # @[Brief]: Inspect the failed-contract completion-blocking rule.
 # @[Expect]: A failed required contract assertion MUST block completion.
-# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+# @[Status]: mockSysRtm 🔴 RED | realSysRtm ➖ N/A
+
+feat_exp_require_files() {
+    source_root=$1
+    shift
+    if ! files_readable_all "$@"; then
+        printf '%s\n' 'BROKEN_TEST: required FEAT/EXP source fixture is unreadable' >&2
+        exit 2
+    fi
+}
+
+assert_feat_exp_case() {
+    assertion_group=$1
+    source_root=$2
+    shift 2
+    assertion_index=0
+    for specification do
+        assertion_index=$((assertion_index + 1))
+        target_file=${specification%%::*}
+        required_pattern=${specification#*::}
+        VERIFY_KEYPOINT "${assertion_group}_${assertion_index}" \
+            "expected pattern '$required_pattern' in $target_file" \
+            file_matches_all "$source_root/$target_file" "$required_pattern"
+    done
+}
+
+tc_089_verify_feat_registry_by_total_feature_expect_stable_feature_key() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$method_file" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='stable total-feature identity'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc089 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-FEAT-\\*" \
+        "methodPrompts/CaTDD_methodPrompt.md::total product feature" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Total Feature"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_090_verify_exp_ownership_by_child_expectation_expect_single_feature_owner() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$method_file" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='FEAT-to-EXP one-to-many ownership'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc090 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-EXP-\\*" \
+        "methodPrompts/CaTDD_methodPrompt.md::one Feature contains many Expectations" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Owning FEAT"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_091_verify_exp_schema_by_5w1h_expect_all_dimensions_exposed() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='5W1H schema fields'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc091 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::WHO" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::WHEN" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::WHERE" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::WHAT" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::WHY" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Product HOW"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_092_verify_exp_dimension_by_irrelevant_context_expect_na_rationale() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$method_file" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='explicit N/A rationale for irrelevant dimensions'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc092 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::N/A.*rationale" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::N/A.*rationale"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_093_verify_product_how_by_internal_design_expect_quarantine() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$method_file" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='product-binding HOW and internal-design quarantine'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc093 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::HOW.*product-binding" \
+        "methodPrompts/CaTDD_methodPrompt.md::internal.*candidate" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Product HOW"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_094_verify_feature_record_by_required_fields_expect_complete_schema() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='complete Feature record schema'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc094 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Feature ID" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Intent" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Shared.*WHO" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Shared.*WHERE" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Shared.*WHY" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Source Evidence"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_095_verify_expectation_record_by_required_fields_expect_complete_schema() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='complete Expectation record schema'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc095 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Expectation ID" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Expectation Type" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Fit Criterion" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Disposition"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_096_verify_source_ledger_by_required_schema_expect_disposition_fields() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='source-obligation ledger schema'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc096 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Source Obligation ID" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::MATERIALIZED_EXP" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::OPEN_QUESTION" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::NON_BINDING" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::ALTERNATE_OWNER" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Conservation Count"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_097_verify_source_ledger_by_conservation_expect_exact_total() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$method_file" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='exact 100 percent source conservation'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc097 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::100%.*source" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Conservation Count.*1" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::exactly 100%"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_098_verify_analyze_feature_by_current_feat_expect_one_story() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='one current FEAT creates one story'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc098 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::PRD-FEAT-\\*" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::exactly one user story"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_099_verify_story_trace_by_selected_feat_expect_relevant_exp_evidence() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='relevance-scoped EXP evidence'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc099 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::relevant.*PRD-EXP-\\*" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::fit criteria" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::evidence spans"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_102_verify_story_generation_by_unrelated_prd_expect_excluded() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='unrelated PRD content exclusion'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc102 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::unrelated PRD content" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::MUST NOT copy"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_103_verify_authorized_surfaces_by_feat_exp_contract_expect_synchronized() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    feat_exp_require_files "$repo_root" \
+        "$repo_root/methodPrompts/CaTDD_methodPrompt.md" \
+        "$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md" \
+        "$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='synchronized FEAT/EXP contract surfaces'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc103 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-FEAT-\\*" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::PRD-EXP-\\*" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::PRD-FEAT-\\*"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_104_verify_flow_guides_by_english_chinese_mirrors_expect_parity() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    flow_en="$repo_root/slashCommands/flows/Px-SpecFlow.md"
+    flow_zh="$repo_root/slashCommands/flows/Px-SpecFlow_ZH.md"
+    feat_exp_require_files "$repo_root" "$flow_en" "$flow_zh"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='bilingual FEAT/EXP flow parity'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc104 "$repo_root" \
+        "slashCommands/flows/Px-SpecFlow.md::PRD-FEAT-\\*" \
+        "slashCommands/flows/Px-SpecFlow_ZH.md::PRD-FEAT-\\*"
+    VERIFY_KEYPOINT tc104_heading_parity \
+        'English and Chinese flow headings match' \
+        files_have_heading_parity "$flow_en" "$flow_zh"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_105_verify_contract_inventory_by_required_surfaces_expect_complete_assertions() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    test_file="$repo_root/slashCommands/tests/product_requirements_contract.sh"
+    feat_exp_require_files "$repo_root" "$test_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='complete FEAT/EXP source inventory'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc105 "$repo_root" \
+        "slashCommands/tests/product_requirements_contract.sh::@\\[RequiredFEATExpSurface\\]: methodPrompts/CaTDD_methodPrompt.md" \
+        "slashCommands/tests/product_requirements_contract.sh::@\\[RequiredFEATExpSurface\\]: slashCommands/templates/README_ProductRequirementsTemplate.md" \
+        "slashCommands/tests/product_requirements_contract.sh::@\\[RequiredFEATExpSurface\\]: slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_106_verify_non_functional_obligations_by_resolved_source_expect_typed_exp() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='typed non-functional expectations'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc106 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Quality" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Constraint" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::ArchitectureDriver" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Operational"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_107_verify_boundary_obligations_by_resolved_source_expect_typed_exp() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='typed boundary expectations'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc107 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Boundary" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Exclusion" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Interface"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_108_verify_unresolved_question_by_open_decision_expect_no_exp_promotion() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='unresolved question remains open'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc108 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::OPEN_QUESTION" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::MUST NOT.*EXP"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_109_verify_internal_solution_by_candidate_idea_expect_no_product_how() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='internal implementation remains non-binding'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc109 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::NON_BINDING" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Candidate Solution" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Product HOW"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_110_verify_legacy_identity_by_migration_reference_expect_normalized_alias() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
+    feat_exp_require_files "$repo_root" "$template_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='normalized legacy identity mapping'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc110 "$repo_root" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Legacy Identity Mapping" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::Alias Revision" \
+        "slashCommands/templates/README_ProductRequirementsTemplate.md::ACTIVE_ALIAS"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_101_verify_analyze_feature_by_unknown_feat_expect_no_writes() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='unknown or retired FEAT rejected before writes'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc101 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::unknown or retired PRD-FEAT" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::before.*writes"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_111_verify_canonical_model_by_cap_or_cl_expect_rejection() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    feat_exp_require_files "$repo_root" "$method_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='CAP/CL canonical proposals rejected'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc111 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-CAP-\\*.*MUST NOT remain canonical" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-CL-\\*.*MUST NOT remain canonical"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_112_verify_product_keys_by_competing_req_or_beh_expect_rejection() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    feat_exp_require_files "$repo_root" "$method_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='competing product keys rejected'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc112 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-REQ-\\*" \
+        "methodPrompts/CaTDD_methodPrompt.md::PRD-BEH-\\*" \
+        "methodPrompts/CaTDD_methodPrompt.md::MUST NOT.*product key"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_113_verify_unresolved_question_by_exp_conversion_expect_rejection() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='unresolved question cannot become EXP'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc113 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::unresolved.*MUST NOT.*EXP"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_114_verify_story_unit_by_exp_selection_expect_rejection() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='EXP is not the story-selection unit'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc114 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::one.*PRD-EXP-\\*.*MUST NOT.*story"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_100_verify_analyze_feature_by_living_prd_expect_byte_stable_input() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='living PRD remains unchanged'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc100 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md::living PRD.*unchanged"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_115_verify_required_surface_by_missing_contract_expect_diagnostic() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='missing FEAT/EXP surface diagnostic'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc115 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::FEAT/EXP contract failure:" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::missing or contradictory requirement"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_116_verify_conservation_by_lost_source_obligation_expect_diagnostic() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
+    feat_exp_require_files "$repo_root" "$method_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='source obligation loss diagnostic'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc116 "$repo_root" \
+        "methodPrompts/CaTDD_methodPrompt.md::unaccounted source obligation" \
+        "methodPrompts/CaTDD_methodPrompt.md::conservation total"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_117_verify_legacy_alias_by_collision_or_rewrite_expect_failure_preservation() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='legacy alias collision and rewrite failure'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc117 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::alias collision" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::silent.*rewrite"
+
+    #===>>> CLEANUP <<<===
+    :
+}
+
+tc_118_verify_contract_check_by_failure_expect_completion_blocked() {
+    #===>>> SETUP <<<===
+    repo_root=$1
+    command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
+    feat_exp_require_files "$repo_root" "$command_file"
+
+    #===>>> BEHAVIOR <<<===
+    observed_contract='failed contract blocks completion'
+
+    #===>>> VERIFY <<<===
+    assert_feat_exp_case tc118 "$repo_root" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::failed required FEAT/EXP contract assertion" \
+        "slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md::completion is blocked"
+
+    #===>>> CLEANUP <<<===
+    :
+}
 
 #=================================================================================================
 # SELECTED TEST EXECUTION
@@ -3441,6 +4049,36 @@ run_case TC-074 tc_074_verify_prd_analysis_by_premature_interface_detail_expect_
 run_case TC-075 tc_075_verify_adversarial_candidates_by_grounding_and_sut_expect_owned_or_excluded
 run_case TC-076 tc_076_verify_prd_completion_by_unresolved_quality_state_expect_blocked_and_preserved
 run_case TC-077 tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_diagnostic
+run_case TC-089 tc_089_verify_feat_registry_by_total_feature_expect_stable_feature_key
+run_case TC-090 tc_090_verify_exp_ownership_by_child_expectation_expect_single_feature_owner
+run_case TC-091 tc_091_verify_exp_schema_by_5w1h_expect_all_dimensions_exposed
+run_case TC-092 tc_092_verify_exp_dimension_by_irrelevant_context_expect_na_rationale
+run_case TC-093 tc_093_verify_product_how_by_internal_design_expect_quarantine
+run_case TC-094 tc_094_verify_feature_record_by_required_fields_expect_complete_schema
+run_case TC-095 tc_095_verify_expectation_record_by_required_fields_expect_complete_schema
+run_case TC-096 tc_096_verify_source_ledger_by_required_schema_expect_disposition_fields
+run_case TC-097 tc_097_verify_source_ledger_by_conservation_expect_exact_total
+run_case TC-098 tc_098_verify_analyze_feature_by_current_feat_expect_one_story
+run_case TC-099 tc_099_verify_story_trace_by_selected_feat_expect_relevant_exp_evidence
+run_case TC-100 tc_100_verify_analyze_feature_by_living_prd_expect_byte_stable_input
+run_case TC-101 tc_101_verify_analyze_feature_by_unknown_feat_expect_no_writes
+run_case TC-102 tc_102_verify_story_generation_by_unrelated_prd_expect_excluded
+run_case TC-103 tc_103_verify_authorized_surfaces_by_feat_exp_contract_expect_synchronized
+run_case TC-104 tc_104_verify_flow_guides_by_english_chinese_mirrors_expect_parity
+run_case TC-105 tc_105_verify_contract_inventory_by_required_surfaces_expect_complete_assertions
+run_case TC-106 tc_106_verify_non_functional_obligations_by_resolved_source_expect_typed_exp
+run_case TC-107 tc_107_verify_boundary_obligations_by_resolved_source_expect_typed_exp
+run_case TC-108 tc_108_verify_unresolved_question_by_open_decision_expect_no_exp_promotion
+run_case TC-109 tc_109_verify_internal_solution_by_candidate_idea_expect_no_product_how
+run_case TC-110 tc_110_verify_legacy_identity_by_migration_reference_expect_normalized_alias
+run_case TC-111 tc_111_verify_canonical_model_by_cap_or_cl_expect_rejection
+run_case TC-112 tc_112_verify_product_keys_by_competing_req_or_beh_expect_rejection
+run_case TC-113 tc_113_verify_unresolved_question_by_exp_conversion_expect_rejection
+run_case TC-114 tc_114_verify_story_unit_by_exp_selection_expect_rejection
+run_case TC-115 tc_115_verify_required_surface_by_missing_contract_expect_diagnostic
+run_case TC-116 tc_116_verify_conservation_by_lost_source_obligation_expect_diagnostic
+run_case TC-117 tc_117_verify_legacy_alias_by_collision_or_rewrite_expect_failure_preservation
+run_case TC-118 tc_118_verify_contract_check_by_failure_expect_completion_blocked
 
 printf 'SUMMARY: passed=%s failed=%s\n' "$passed_count" "$failed_count"
 [ "$failed_count" -eq 0 ]
