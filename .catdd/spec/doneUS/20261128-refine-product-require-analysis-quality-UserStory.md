@@ -24,7 +24,7 @@
 - **Verification:** `product_requirements_contract.sh = 64/64 GREEN`; README mirror, documentation, slash-command, and installer checks pass.
 - **Pre-close commit:** `c5de285`.
 - **Closure verification:** all 11 ACs verified; `product_requirements_contract.sh = 64/64 GREEN`; required repository checks pass.
-- **Closure commit checkpoint:** pending `SPEC_commitStoryWorks` with `commit_checkpoint: post_close`.
+- **Post-close commit:** `17fce4a`; closure is complete.
 
 ---
 

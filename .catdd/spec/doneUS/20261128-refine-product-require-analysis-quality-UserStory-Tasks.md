@@ -112,6 +112,7 @@ locked; test-skeleton design is the next deterministic implementation step.
 | 11 | 2026-11-29 | `SPEC_commitStoryWorks` (`pre_close`) | Story-scope commit `c5de285`; unrelated working-tree changes excluded; all verification evidence recorded | Pre-close gate satisfied -> `SPEC_closeUserStory` |
 | 12 | 2026-11-29 | `SPEC_closeUserStory` | Story and tasks moved to `doneUS`; all 11 ACs marked done; ledger/path/status synchronized; `commit_ref = c5de285`; `ci_summary = 64/64 GREEN` | `close_commit_required = yes` -> `SPEC_commitStoryWorks` (`post_close`) |
 | 13 | 2026-11-29 | `SPEC_updateProjectContext` | Added CORE PRD-analysis quality/ownership invariants, updated the canonical Product Requirements route, and verified lifecycle inventory; context 130 lines; no AGENTS surface drift | Post-close context sync complete -> `SPEC_commitStoryWorks` (`post_close`) |
+| 14 | 2026-11-29 | `SPEC_commitStoryWorks` (`post_close`) + closure evidence sync | `close_commit_ref = 17fce4a`; story/tasks moved, ledger and all 11 ACs verified, project context synchronized, no active story, no dedicated branch merge | Story span complete; merge auto-skipped -> `SPEC_whatsNextTask` |
 
 ---
 
@@ -174,8 +175,8 @@ locked; test-skeleton design is the next deterministic implementation step.
 
 - [x] **SPEC_commitStoryWorks** (`pre_close`) — Commit `c5de285` contains only verified story-scope files; Trajectory row 11.
 - [x] **SPEC_closeUserStory** — Moved story/tasks to `doneUS`, synchronized all AC statuses, and verified close evidence; Trajectory row 12.
-- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes when required.
-- [ ] **SPEC_mergeWorks** — Merge a dedicated branch if one is later selected, otherwise mark auto-skipped.
+- [x] **SPEC_commitStoryWorks** (`post_close`) — Close-generated lifecycle/meta changes committed as `17fce4a`; Trajectory row 14.
+- [x] **SPEC_mergeWorks** — `Auto-skipped`: no dedicated story branch was created.
 
 ---
 
@@ -192,7 +193,7 @@ locked; test-skeleton design is the next deterministic implementation step.
 | `SPEC_implProductCodes` | `optional` | Product review `PASS` and post-code test review GREEN | `absorbed into pre-close story commit` |
 | `SPEC_refactTests` | `optional` | Post-refactor test review GREEN | `skipped` |
 | `SPEC_commitStoryWorks` (`pre_close`) | `yes` | All source-contract checks GREEN, all reviews PASS, only explicit story-scope files staged | `c5de285` |
-| `SPEC_commitStoryWorks` (`post_close`) | `yes` when files changed | Close moved story/tasks and synchronized ledger | `pending` |
+| `SPEC_commitStoryWorks` (`post_close`) | `yes` when files changed | Close moved story/tasks and synchronized ledger | `17fce4a` |
 
 No commit boundary is planned for planning or review gates that change no file.
 
