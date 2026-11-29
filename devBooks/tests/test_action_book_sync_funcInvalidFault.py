@@ -3,7 +3,7 @@
 SUT: planned renderActionBooks renderer, inspector, and output transaction
 TestLevel: UnitTesting
 TestScope: realSysRtm
-SourceSPEC: .catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md
+SourceSPEC: .catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md
 DiscoveryLedger: devBooks/README_DetailVerifyDesign.md
 Template: methodPrompts/CaTDD_designAndImplTemplate.py
 CategorySource: methodPrompts/CaTDD_methodPrompt4Cat-Fault.md

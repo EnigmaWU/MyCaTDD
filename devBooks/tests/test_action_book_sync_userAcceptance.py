@@ -3,7 +3,7 @@
 SUT: final bilingual Markdown and PDF publication artifacts
 TestLevel: UserTesting
 TestScope: realSysRtm
-SourceSPEC: .catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md
+SourceSPEC: .catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md
 PromotionDesign: devBooks/README_ArchVerifyDesign.md
 DiscoveryLedger: devBooks/README_DetailVerifyDesign.md
 CommandSource: SPEC_designTests

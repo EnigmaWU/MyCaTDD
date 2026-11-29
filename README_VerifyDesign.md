@@ -7,9 +7,9 @@ This is the routing index for current SpecCoding verification artifacts.
 - Story: `US-catddMaintainer-syncBilingualActionBookAndPdfs`
 - StoryIdAlias: `US-261129.110338`
 - Active story:
-  [.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
+  [.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
 - Task plan:
-  [.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md](.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md)
+  [.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md](.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md)
 - Detail design: [devBooks/README_DetailDesign.md](devBooks/README_DetailDesign.md)
 - Authoritative TP ledger and discovery report:
   [devBooks/README_DetailVerifyDesign.md](devBooks/README_DetailVerifyDesign.md)
@@ -94,7 +94,11 @@ These commands are planned at detail-design time and become executable during
 - Product implementation: complete; product review `PASS`
 - Final verification: 20/20 tests GREEN; PDF digests and full-page visual review pass
 - Post-code test review: `PASS`
-- Immediate next action: `SPEC_commitStoryWorks` (`pre_close`)
+- Pre-close commit: `e07c802`
+- Lifecycle: `DONE`; story/tasks moved to `doneUS`
+- Post-close commit: complete
+- Merge: auto-skipped; no dedicated story branch
+- Immediate next action: none
 
 ---
 

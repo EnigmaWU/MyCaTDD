@@ -11,18 +11,22 @@
 
 ## Active Work Status
 
-- **Status:** OPEN on 2026-11-29 through `/SPEC_openUserStory`.
+- **Status:** DONE on 2026-11-29 through `/SPEC_closeUserStory`.
 - **Execution mode:** `autonomousMode (active)` by explicit developer request on 2026-11-29.
 - **Branch strategy:** pending developer decision; no branch was created or switched automatically.
 - **Traceability:** Story ID, StoryIdAlias, CreatedAt, source archive, and all 10 CaTDD-AC identities are preserved from `todoUS/`.
-- **Task plan:** `.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md`.
+- **Task plan:** `.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md`.
 - **Requirement review:** `PASS` with advisory severity; 10/10 story/ledger AC parity verified.
 - **Detailed design:** `PASS` on the second review with advisory severity. Findings `DD-REV-01..04` are resolved; 10/10 ACs and 20 TP/TC design links are complete, with 20 TCs explicitly pending materialization.
 - **Architecture verification:** `PASS (verification-only)` with advisory severity. [devBooks/README_ArchVerifyDesign.md](../../../devBooks/README_ArchVerifyDesign.md) owns the same-ID `UserTesting` promotion for `TP-017..020`; no architecture or runtime-topology change is claimed.
 - **Product implementation:** renderer and bilingual five-chapter books are complete; both PDFs regenerate and verify against source digests.
 - **Product review:** `PASS`; all 20 tests GREEN and the full-page visual review found no remaining clipping, missing CJK glyphs, or black-box artifacts.
 - **Post-code test review:** `PASS`; all 20 tests remain GREEN with current trace rows and companion READMEs.
-- **Next lifecycle action:** run `/SPEC_commitStoryWorks` (`pre_close`). Branch choice remains pending and does not block the required story-span commit.
+- **Pre-close commit:** `e07c802` contains the verified story span; mirror check passed.
+- **Closure:** Story and paired tasks moved to `doneUS`; all 10 ACs are marked done.
+- **Post-close commit:** Closure-generated lifecycle/meta changes are committed.
+- **Merge:** Auto-skipped; no dedicated story branch was created.
+- **Next lifecycle action:** None; story lifecycle complete.
 - **Implementation status:** not started.
 
 ---

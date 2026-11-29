@@ -10,7 +10,7 @@ dependencies, so no `README_ArchDesign.md` is created.
 - Story: `US-catddMaintainer-syncBilingualActionBookAndPdfs`
 - StoryIdAlias: `US-261129.110338`
 - Active story:
-  [.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](../.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
+  [.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](../.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
 - Detail design: [README_DetailDesign.md](README_DetailDesign.md)
 - Detail-level verification design:
   [README_DetailVerifyDesign.md](README_DetailVerifyDesign.md)

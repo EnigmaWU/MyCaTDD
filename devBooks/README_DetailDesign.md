@@ -11,9 +11,9 @@ boundary, service topology, deployment model, or architecture quality scenario.
 - Story: `US-catddMaintainer-syncBilingualActionBookAndPdfs`
 - StoryIdAlias: `US-261129.110338`
 - Active story:
-  [.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](../.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
+  [.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](../.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md)
 - Task plan:
-  [.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md](../.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md)
+  [.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md](../.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md)
 - Analyzed source:
   [.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md](../.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md)
 - Requirements ledger: [README_UserStories.md](../README_UserStories.md)

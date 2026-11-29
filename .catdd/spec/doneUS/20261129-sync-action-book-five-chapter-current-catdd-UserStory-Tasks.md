@@ -9,7 +9,7 @@ Paired with [20261129-sync-action-book-five-chapter-current-catdd-UserStory.md](
 - **ID:** `US-catddMaintainer-syncBilingualActionBookAndPdfs`
 - **StoryIdAlias:** `US-261129.110338`
 - **CreatedAt:** `2026-11-29T11:03:38+08:00`
-- **State:** `doing / OPEN`
+- **State:** `done / CLOSED`
 - **Priority:** `P0 Functional` / `Typical`
 - **Branch:** `pending developer decision`
 - **Execution Mode:** `autonomousMode (active)`
@@ -95,6 +95,9 @@ remaining `GAP` statuses are test-skeleton materialization work, not design gaps
 | 7 | 2026-11-29 | `SPEC_implTests` + `SPEC_reviewImplTests` + `SPEC_updateMadePlan` | Pre-code `review_verdict = PASS`; 20 tests ran with 18 semantic RED and 2 GREEN; no errors/BROKEN_TEST; all five companion READMEs and four-phase markers present | Locked RED test evidence; selected product implementation -> `SPEC_implProductCodes` |
 | 8 | 2026-11-29 | `SPEC_implProductCodes` + `SPEC_reviewProductCodes` + `SPEC_updateMadePlan` | `review_verdict = PASS`; 20/20 TCs GREEN; PDF source digests verify; English/Chinese five-chapter structures match; visual page review PASS; no commit | Marked product implementation reviewed -> post-code `SPEC_reviewImplTests` |
 | 9 | 2026-11-29 | Post-code `SPEC_reviewImplTests` + `SPEC_updateMadePlan` | `review_verdict = PASS`; 20/20 TCs GREEN; 20 trace rows and companion READMEs current; both PDFs verify; no BROKEN_TEST; no commit | TestEvidenceChain locked for closure -> `SPEC_commitStoryWorks` (`pre_close`) |
+| 10 | 2026-11-29 | `SPEC_commitStoryWorks` (`pre_close`) + `SPEC_updateMadePlan` | `commit_ref = e07c802`; 33 story-scope files committed; mirror check passed; unrelated worktree changes excluded | Pre-close evidence committed -> `SPEC_closeUserStory` |
+| 11 | 2026-11-29 | `SPEC_closeUserStory` | `PASS`; story/tasks moved to `doneUS`; all 10 ACs marked done; no doingUS duplicate; close-generated changes require post-close commit | Closure complete pending `SPEC_commitStoryWorks` (`post_close`) |
+| 12 | 2026-11-29 | `SPEC_commitStoryWorks` (`post_close`) + `SPEC_mergeWorks` | Closure commit captures lifecycle moves, normalized links, ledger statuses, and final routing state; no dedicated branch exists | Story lifecycle complete; merge auto-skipped |
 
 ---
 
@@ -140,10 +143,10 @@ remaining `GAP` statuses are test-skeleton materialization work, not design gaps
 
 ### Phase 4: Commit, Closure, and Merge
 
-- [ ] **SPEC_commitStoryWorks** (`pre_close`) — Commit the verified story span.
-- [ ] **SPEC_closeUserStory** — Move story/tasks to `doneUS`, verify completion conditions, and synchronize AC status.
-- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes.
-- [ ] **SPEC_mergeWorks** — Merge a dedicated branch when selected, or mark auto-skipped.
+- [x] **SPEC_commitStoryWorks** (`pre_close`) — Commit `e07c802` contains the verified story span.
+- [x] **SPEC_closeUserStory** — Moved story/tasks to `doneUS` and synchronized all 10 AC statuses.
+- [x] **SPEC_commitStoryWorks** (`post_close`) — Closure-generated lifecycle/meta changes are committed.
+- [x] **SPEC_mergeWorks** — Auto-skipped: no dedicated story branch was created.
 
 ---
 
@@ -159,8 +162,8 @@ remaining `GAP` statuses are test-skeleton materialization work, not design gaps
 | `SPEC_implTests` | `optional` | Pre-code review `PASS` with valid RED | `pending` |
 | `SPEC_implProductCodes` | `optional` | Product review `PASS` and post-code tests GREEN | `pending` |
 | `SPEC_refactTests` | `optional` | Refactor review GREEN | `pending` |
-| `SPEC_commitStoryWorks` (`pre_close`) | `yes` | All reviews PASS, source/PDF verification GREEN, only story-scope files staged | `pending` |
-| `SPEC_commitStoryWorks` (`post_close`) | `yes` when files changed | Story/tasks moved and ledger synchronized | `pending` |
+| `SPEC_commitStoryWorks` (`pre_close`) | `yes` | All reviews PASS, source/PDF verification GREEN, only story-scope files staged | `e07c802` |
+| `SPEC_commitStoryWorks` (`post_close`) | `yes` when files changed | Story/tasks moved and ledger synchronized | `post-close commit` |
 
 ---
 
@@ -168,7 +171,9 @@ remaining `GAP` statuses are test-skeleton materialization work, not design gaps
 
 | Candidate | Decision | Rationale |
 | --- | --- | --- |
-| `SPEC_commitStoryWorks` (`pre_close`) | Selected | All requirement/design/test/product gates pass with complete source/PDF evidence. |
+| `SPEC_mergeWorks` | Auto-skipped | No dedicated story branch exists. |
+| `SPEC_closeUserStory` | Rejected | Story is already closed and lives only under `doneUS`. |
+| `SPEC_commitStoryWorks` (`pre_close`) | Rejected | Completed at `e07c802`. |
 | `SPEC_reviewImplTests` (post-code) | Rejected | Post-code test review already returned `PASS`. |
 | `SPEC_implTests` | Rejected | All selected test bodies are already implemented and reviewed pre-code. |
 | `SPEC_designTests` | Rejected | Skeleton design and review are complete. |
@@ -190,19 +195,19 @@ remaining `GAP` statuses are test-skeleton materialization work, not design gaps
 | `SPEC_clearStoryIntent` | Intent and exclusions are already explicit. |
 | `SPEC_takeArchDesign` | The work is Markdown maintenance and local PDF rendering. |
 | `SPEC_updateArchDesign` | No architecture-review rework finding exists. |
-| `SPEC_closeUserStory` | Pre-close commit must record the verified story span first. |
+| `SPEC_commitStoryWorks` (`post_close`) | Closure commit is the final lifecycle action. |
 
 ## Selected Next Command
 
-### `/SPEC_commitStoryWorks` (`pre_close`)
+### No Further Lifecycle Command
 
-Stage only the active story’s verified sources, designs, tests, renderer, and
-generated PDFs, then create the required pre-close story-span commit.
+The story is complete. The post-close commit captures closure-generated changes,
+and merge is auto-skipped because no dedicated branch was created.
 
 ## Blockers and Open Questions
 
-No blocker prevents `/SPEC_commitStoryWorks` (`pre_close`).
+No blocker remains.
 
 The branch strategy remains pending by the `SPEC_openUserStory` conflict guard;
-it does not block the required story-span commit. `SPEC_closeUserStory` remains
-downstream of that commit.
+no dedicated story branch exists, so no merge is required after the post-close
+commit.
