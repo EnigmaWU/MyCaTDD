@@ -1,6 +1,6 @@
 # Normalize Living PRD Language to Feature and Expectation
 
-> **Story ID:** US-catddMaintainer-normalizePrdFeatureExpectationLanguage | **State:** doing | **Priority:** P0
+> **Story ID:** US-catddMaintainer-normalizePrdFeatureExpectationLanguage | **State:** done | **Priority:** P0
 > **StoryIdAlias:** US-261129.212225
 > **CreatedAt:** 2026-11-29T21:22:25+08:00
 > **Source:** `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md`
@@ -12,11 +12,11 @@
 
 ## Active Work Status
 
-- **Status:** OPEN on 2026-11-29 through `/SPEC_openUserStory`.
+- **Status:** DONE on 2026-11-29 through `/SPEC_closeUserStory`.
 - **Execution mode:** `autonomousMode (active)` by explicit developer request after requirements and design were locked.
 - **Branch strategy:** continue on `main`; no dedicated branch was created or switched.
 - **Traceability:** Story ID, StoryIdAlias, CreatedAt, source archive, and all 7 CaTDD-AC identities are preserved from `todoUS/`.
-- **Task plan:** `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory-Tasks.md`.
+- **Task plan:** `.catdd/spec/doneUS/20261129-normalize-prd-feature-expectation-language-UserStory-Tasks.md`.
 - **Requirement review:** `PASS` on 2026-11-29 with advisory severity; findings `REQ-ADV-01..02`.
 - **Design route:** source-only detail revision; architecture is `N/A`.
 - **Detail design:** Rework attempt 1 updated the design on 2026-11-29 with a `PRD-TAIL-*` source-obligation schema, normalized legacy mapping table, one-primary-unit assignment, and 30 atomic TPs (`TP-086..115`) with planned TCs (`TC-089..118`).
@@ -28,8 +28,12 @@
 - **Post-code test review:** `PASS`; all 30 FEAT/EXP TCs remain aligned and GREEN.
 - **Plan state:** Detail gate locked; orientation `implementation-oriented`, execution `autonomousMode (active)`.
 - **Implementation step commits:** `SPEC_designTests = 26a0bb2`; `SPEC_implTests = f3c8a3a`; `SPEC_implProductCodes = 17f5957`.
-- **Next lifecycle action:** run `SPEC_commitStoryWorks` for the verified story span.
-- **Implementation status:** not started.
+- **Pre-close commit:** `b7457f3`.
+- **Step commits:** `26a0bb2`, `f3c8a3a`, `17f5957`.
+- **Verification:** `SUMMARY: passed=94 failed=0`; documentation, slash-command completeness, README mirror, installer, and artifact-policy checks `PASS`.
+- **Closure:** Story and paired tasks moved to `doneUS`; all 7 ACs are done.
+- **Post-close commit:** pending.
+- **Implementation status:** complete.
 
 ---
 
@@ -775,3 +779,13 @@ No blocking test-alignment finding remains.
 | Product Requirements template | `slashCommands/templates/README_ProductRequirementsTemplate.md` |
 | Source contract evidence | `slashCommands/tests/product_requirements_contract.sh` |
 | Predecessor quality story | `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md` |
+
+## Closure
+
+- Closed on 2026-11-29 after requirement, detail-design, product-code, and
+  post-code test reviews.
+- All 7 acceptance criteria are `done`.
+- All 30 FEAT/EXP source-contract TCs and the 64 predecessor TCs pass:
+  `SUMMARY: passed=94 failed=0`.
+- Project-context and installed-mirror CAP/CL terminology remain explicitly
+  delegated to developer follow-up.

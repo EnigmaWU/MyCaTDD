@@ -9,10 +9,10 @@ Paired with [20261129-normalize-prd-feature-expectation-language-UserStory](2026
 - **ID:** `US-catddMaintainer-normalizePrdFeatureExpectationLanguage`
 - **StoryIdAlias:** `US-261129.212225`
 - **CreatedAt:** `2026-11-29T21:22:25+08:00`
-- **State:** `doing / OPEN`
+- **State:** `done / CLOSED`
 - **Priority:** P0 Functional / Typical
 - **Branch:** `main`
-- **Execution Mode:** `autonomousMode (active)` by explicit developer request after design lock
+- **Execution Mode:** `autonomousMode` (completed)
 - **Source:** `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md`
 - **Project Story Ledger:** `README_UserStories.md`
 
@@ -26,7 +26,7 @@ design; this plan tracks execution and evidence only.
 
 | Prerequisite | Status | Evidence or gap |
 | --- | --- | --- |
-| Lifecycle state | Satisfied | Story moved to `.catdd/spec/doingUS/`; no other active story; continuing on `main`. |
+| Lifecycle state | Satisfied | Story and tasks moved to `.catdd/spec/doneUS/`; no active story remains. |
 | Intent alignment | Satisfied | Developer confirmed FEAT/EXP semantics, resolved-obligation coverage, 5W1H use, unsolved-question handling, and one selected FEAT per story. |
 | Requirement surfaces | Reviewed `PASS` (advisory) | 7/7 AC and ledger parity verified; `REQ-ADV-01..02` recorded without blocking requirement revision. |
 | Architecture design | Skipped / `N/A` | Source-only method/command terminology and contract change; no runtime, deployment, module, or state-boundary change. |
@@ -38,12 +38,11 @@ design; this plan tracks execution and evidence only.
 
 ## Work Orientation
 
-- **Current Orientation:** `implementation-oriented`
-- **Autonomous Boundary Status:** implementation-oriented gate is satisfied;
-  `autonomousMode` is active by explicit developer request.
-- **Summary:** Requirements and detailed design are PASS, and all 30 P0
-  skeletons passed review. Proceed with RED test implementation, product/source
-  implementation, both reviews, and closure checks autonomously.
+- **Current Orientation:** `completed`
+- **Autonomous Boundary Status:** implementation was completed under explicit
+  `autonomousMode`; the story is now closed.
+- **Summary:** Requirements, design, RED/GREEN tests, product implementation,
+  and both post-implementation reviews passed.
 
 ---
 
@@ -89,6 +88,7 @@ design; this plan tracks execution and evidence only.
 | 7 | 2026-11-29 | `SPEC_implProductCodes` + `SPEC_reviewProductCodes` + `SPEC_updateMadePlan` | `review_verdict = PASS`; severity `advisory`; FEAT/EXP method/template/commands/flows/guides synchronized; full suite `passed=94 failed=0`; no blocking product finding | Product implementation locked; post-code test review required before product step commit -> `SPEC_reviewImplTests` |
 | 8 | 2026-11-29 | Post-code `SPEC_reviewImplTests` + `SPEC_updateMadePlan` | `review_verdict = PASS`; severity `advisory`; 30/30 FEAT/EXP TCs GREEN and aligned; retained 64 GREEN; companion README current; no broken or unresolved tests; no commit | Product-code step commit is ready -> `SPEC_commitStepWorks` |
 | 9 | 2026-11-29 | `SPEC_commitStepWorks` × 3 | Step commits recorded: `SPEC_designTests` = `26a0bb2`, `SPEC_implTests` = `f3c8a3a`, `SPEC_implProductCodes` = `17f5957`; no verification drift | All planned step boundaries committed -> `SPEC_commitStoryWorks` (`pre_close`) |
+| 10 | 2026-11-29 | `SPEC_commitStoryWorks` + `SPEC_closeUserStory` | `commit_ref = b7457f3`; all 7 ACs satisfied; 94/94 TCs GREEN; story and tasks moved to `doneUS`; close changes pending commit | Closure lifecycle complete after post-close commit -> `SPEC_commitStoryWorks` (`post_close`) |
 
 ---
 
@@ -135,8 +135,8 @@ design; this plan tracks execution and evidence only.
 
 ### Phase 4: Commit, Closure, and Merge
 
-- [ ] **SPEC_commitStoryWorks** (`pre_close`) — Commit the verified story span.
-- [ ] **SPEC_closeUserStory** — Verify no plan drift, move story/tasks to `doneUS`, and synchronize the ledger.
+- [x] **SPEC_commitStoryWorks** (`pre_close`) — `b7457f3`.
+- [x] **SPEC_closeUserStory** — No plan drift; all 7 ACs DONE; story/tasks moved to `doneUS`.
 - [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes when required.
 - [x] **SPEC_mergeWorks** — Auto-skipped: continuing on `main`.
 
@@ -165,8 +165,8 @@ story-span commit follows the two completed review gates.
 
 | Candidate | Decision | Rationale |
 | --- | --- | --- |
-| `SPEC_commitStoryWorks` (`pre_close`) | Selected | All planned step commits, reviews, and GREEN evidence are complete. |
-| `SPEC_closeUserStory` | Rejected for now | The verified story span must be committed first. |
+| `SPEC_commitStoryWorks` (`post_close`) | Selected | Story closure changed lifecycle and ledger files; commit them to finish closure. |
+| `SPEC_closeUserStory` | Completed | All closure gates passed. |
 | `SPEC_refactTests` | Rejected | No test cleanup need remains. |
 | `SPEC_implProductCodes` | Completed | Product/source implementation passed review and was committed. |
 | `SPEC_designTests` | Completed | Skeleton design and review passed and was committed. |
@@ -179,19 +179,18 @@ story-span commit follows the two completed review gates.
 | `SPEC_implTests` | Completed and committed; repeating it would overwrite reviewed bodies without a test-review finding. |
 | `SPEC_designTests` | Repeating skeleton design without a review finding adds no evidence. |
 | `SPEC_reviewUserStory` | Detail design and skeleton readiness already passed. |
-| `SPEC_closeUserStory` | The story span is not yet committed. |
+| `SPEC_closeUserStory` | Closure already completed. |
 
 ## Selected Next Command
 
 ### `/SPEC_commitStoryWorks`
 
-Commit the complete verified story span from opened requirements through GREEN
-product implementation, including design and lifecycle artifacts, then run
-`SPEC_closeUserStory`.
+Commit the close-generated story/tasks moves and ledger synchronization with
+`commit_checkpoint: post_close`.
 
 ## Blockers and Open Questions
 
-No blocker prevents `/SPEC_commitStoryWorks`. `DD-ADV-01` requires
+No blocker prevents `post_close`. `DD-ADV-01` requires
 story-qualified review IDs in downstream evidence; `DD-ADV-02` keeps project
 context and installed CAP/CL mirrors outside this implementation. `PROD-ADV-01`
 preserves the same external deferral, and `PROD-ADV-02` defers `PAM` cleanup.
