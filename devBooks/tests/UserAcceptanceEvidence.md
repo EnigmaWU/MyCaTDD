@@ -36,8 +36,8 @@ edition.
 
 - Removed `04_asyncCodeAgent.md`; renamed ClassicalSWE to Chapter 04 and
   beyondXyzSpec to Chapter 05.
-- Confirmed matching chapter order, heading-depth trees, and fenced technical
-  example counts.
+- Confirmed matching chapter order, heading-depth trees, and technical-token
+  coverage without duplicating unrelated reference blocks.
 - Preserved commands, identifiers, and technical examples while keeping the
   surrounding prose in accurate, idiomatic Chinese.
 - Corrected stale `specCodeAgentCLI`, async-agent, and old `UT_*` references.
@@ -46,10 +46,14 @@ edition.
 
 Completed page-by-page visual inspection of both final PDFs.
 
-- English PDF: 80 A4 pages, searchable text, five chapter markers, embedded
+- English PDF: 82 A4 pages, searchable text, five chapter markers, embedded
   code/diagram font.
-- Chinese PDF: 69 A4 pages, searchable text, five chapter markers, embedded
+- Chinese PDF: 65 A4 pages, searchable text, five chapter markers, embedded
   STHeiti CJK font.
 - Contact-sheet review covered every page. No clipped text, overlapping
-  content, black glyph boxes, missing CJK glyphs, or truncated diagrams remain.
+  content, doubled list markers, black glyph boxes, missing CJK glyphs, or
+  truncated diagrams remain.
+- Lifecycle phases are presented as structured tables with repeated headers
+  across pages; long monospace lists split only at semantic blank-line
+  boundaries.
 - PDF source metadata matches the final Markdown source digests.

@@ -685,65 +685,22 @@ SPEC_patchOriginalCaTDD (non-default branch) sends effective
 installed-project CaTDD meta-file improvements back upstream.
 ```
 
-### Flow Diagram: The Complete Lifecycle
+### Lifecycle Command Flow
 
-```
-                    SPEC_initProjectContext /
-                    SPEC_updateProjectContext
-                            │
-                            ▼
-                  .catdd/spec/projectContext.md
-                            │
-              ┌─────────────┼─────────────┐
-              ▼             ▼             ▼
-     SPEC_importIssue  SPEC_importFeature  SPEC_importUserStory
-              │             │                     │
-              ▼             ▼                     │
-             pendingNews/*.md                      │
-              │             │                     │
-              ▼             ▼                     │
-     SPEC_analyzeIssue  SPEC_analyzeFeature        │
-              │             │                     │
-              ▼             ▼                     │
-        analyzedNews/*.md  todoUS/*-UserStory.md ◄┘
-                     │
-                     ▼
-              SPEC_openUserStory
-                     │
-                     ▼
-              doingUS/*-UserStory.md
-                     │
-                     ▼
-        SPEC_clearStoryIntent (if intent unclear)
-                     │
-                     ▼
-        SPEC_makePlan (create *-UserStory-Tasks.md)
-                     │
-         ┌───────────┼───────────┐
-         ▼           ▼           ▼
-    Requirement  Design       Implementation
-    -oriented    -oriented    -oriented
-         │           │           │
-         ▼           ▼           ▼
-    updateStory  takeDesign  SPEC_designTests
-    reviewStory  reviewDesign impl/review tests
-         │           │       impl/review code
-         ▼           ▼           │
-    commitStory  commitStory    │
-    closeStory   closeStory     ▼
-         │           │    SPEC_commitStoryWorks
-         └───────────┼──── SPEC_closeUserStory
-                     ▼
-    Global interrupts from any active step:
-    SPEC_suspendUserStory → suspendUS/ (resume reference)
-    SPEC_resumeUserStory  → back to doingUS/
-    SPEC_abortUserStory   → abortUS/ (later analyze or re-import)
-    SPEC_partialCloseUserStory splits accepted vs rejected scope
-                     ▼
-              doneUS/*-UserStory.md + tasks
-                     ▼
-    SPEC_mergeWorks when a dedicated story branch was used
-```
+| Phase | Commands | Result / gate |
+| --- | --- | --- |
+| Context | `SPEC_initProjectContext`, `SPEC_updateProjectContext` | `.catdd/spec/projectContext.md` |
+| Intake | `SPEC_importIssue`, `SPEC_importFeature`, `SPEC_importUserStory` | `pendingNews/*.md` or direct `todoUS/*-UserStory.md` |
+| Analyze | `SPEC_analyzeIssue`, `SPEC_analyzeFeature` | `analyzedNews/*.md` plus a traceable TODO story |
+| Open | `SPEC_openUserStory` | Active story in `doingUS/` |
+| Intent | `SPEC_clearStoryIntent` when intent is unclear | Mutual Intent Contract |
+| Plan | `SPEC_makePlan`, `SPEC_whatsNextTask` | `*-UserStory-Tasks.md` and orientation |
+| Requirement path | `SPEC_updateUserStory`, `SPEC_reviewUserStory` | Requirement gate, commit/close, or design |
+| Design path | `SPEC_takeArchDesign`, `SPEC_reviewArchDesign`, `SPEC_takeDetailDesign`, `SPEC_reviewDetailDesign`, `SPEC_update*Design` | Reviewed architecture/detail design |
+| Implementation path | `SPEC_designTests`, `SPEC_implTests`, `SPEC_reviewImplTests`, `SPEC_implProductCodes`, `SPEC_reviewProductCodes`, `SPEC_refactTests` | Reviewed RED/GREEN evidence |
+| Commit / close | `SPEC_commitPreStoryWorks`, `SPEC_commitStepWorks`, `SPEC_commitStoryWorks`, `SPEC_closeUserStory` | Verified span moved to `doneUS/` |
+| Interrupts | `SPEC_suspendUserStory`, `SPEC_resumeUserStory`, `SPEC_abortUserStory`, `SPEC_partialCloseUserStory` | Resume, abort, or accepted/rejected scope split |
+| Integration | `SPEC_mergeWorks` when a dedicated branch was used | Merge or automatic skip |
 
 ### Key SpecFlow Commands in Detail
 

@@ -26,7 +26,9 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    CondPageBreak,
     HRFlowable,
+    KeepTogether,
     ListFlowable,
     ListItem,
     PageBreak,
@@ -164,15 +166,15 @@ def _register_mono_font() -> str:
     return _MONO_FONT_NAME
 
 
-def _inline_markup(node: Tag | None) -> str:
+def _inline_markup(node: Tag | None, code_font: str) -> str:
     if node is None:
         return ""
     pieces: list[str] = []
     for child in node.children:
         if isinstance(child, Tag):
-            inner = _inline_markup(child)
+            inner = _inline_markup(child, code_font)
             if child.name == "code":
-                pieces.append(f'<font name="{_register_mono_font()}">{inner}</font>')
+                pieces.append(f'<font name="{code_font}">{inner}</font>')
             elif child.name in {"strong", "b"}:
                 pieces.append(f"<b>{inner}</b>")
             elif child.name in {"em", "i"}:
@@ -190,7 +192,26 @@ def _paragraph(text: str, style: ParagraphStyle) -> Paragraph:
     return Paragraph(text or " ", style)
 
 
-def _html_flowables(raw_html: str, body_font: str) -> list[object]:
+def _code_chunks(text: str, max_lines: int = 34) -> list[str]:
+    lines = text.splitlines()
+    if len(lines) <= max_lines or re.search(r"[┌┐└┘├┤┬┴┼│▼▲]", text):
+        return [text]
+    groups = re.split(r"\n\s*\n", text)
+    chunks: list[str] = []
+    current: list[str] = []
+    for group in groups:
+        group_lines = group.splitlines()
+        candidate_size = len(current) + (1 if current else 0) + len(group_lines)
+        if current and candidate_size > max_lines:
+            chunks.append("\n".join(current))
+            current = []
+        current.extend(group_lines)
+    if current:
+        chunks.append("\n".join(current))
+    return chunks or [text]
+
+
+def _html_flowables(raw_html: str, body_font: str, code_font: str) -> list[object]:
     soup = BeautifulSoup(raw_html, "html.parser")
     styles = getSampleStyleSheet()
     body = ParagraphStyle(
@@ -213,7 +234,7 @@ def _html_flowables(raw_html: str, body_font: str) -> list[object]:
     code_style = ParagraphStyle(
         "CodeBlock",
         parent=body,
-        fontName=_register_mono_font(),
+        fontName=code_font,
         fontSize=7.3,
         leading=9.5,
         leftIndent=7 * mm,
@@ -236,24 +257,41 @@ def _html_flowables(raw_html: str, body_font: str) -> list[object]:
     )
     flowables: list[object] = []
     container = soup.body or soup
-    for node in container.find_all(recursive=False):
+    nodes = list(container.find_all(recursive=False))
+    consumed_pre: set[int] = set()
+    for node in nodes:
         if not isinstance(node, Tag):
             continue
         if re.fullmatch(r"h[1-6]", node.name):
             level = int(node.name[1])
-            flowables.append(_paragraph(_inline_markup(node), heading_styles[level]))
+            heading = _paragraph(_inline_markup(node, code_font), heading_styles[level])
+            next_node = node.find_next_sibling()
+            if isinstance(next_node, Tag) and next_node.name == "pre":
+                code_text = next_node.get_text("\n")
+                flowables.append(KeepTogether([heading, Spacer(1, 4), Preformatted(code_text, code_style)]))
+                consumed_pre.add(id(next_node))
+            else:
+                flowables.append(heading)
         elif node.name == "p":
-            flowables.append(_paragraph(_inline_markup(node), body))
+            flowables.append(_paragraph(_inline_markup(node, code_font), body))
         elif node.name in {"ul", "ol"}:
             items = []
             for li in node.find_all("li", recursive=False):
-                marker = "•" if node.name == "ul" else "1."
-                items.append(ListItem(_paragraph(f"{marker} {_inline_markup(li)}", body), leftIndent=10))
+                items.append(ListItem(_paragraph(_inline_markup(li, code_font), body), leftIndent=10))
             flowables.append(ListFlowable(items, bulletType="bullet" if node.name == "ul" else "1", leftIndent=10))
         elif node.name == "pre":
-            flowables.append(Preformatted(node.get_text("\n"), code_style))
+            if id(node) in consumed_pre:
+                continue
+            code_text = node.get_text("\n")
+            for chunk in _code_chunks(code_text):
+                estimated_height = min(
+                    max(1, len(chunk.splitlines())) * 10.2 + 18,
+                    A4[1] - 34 * mm,
+                )
+                flowables.append(CondPageBreak(estimated_height))
+                flowables.append(Preformatted(chunk, code_style))
         elif node.name == "blockquote":
-            flowables.append(_paragraph(_inline_markup(node), quote_style))
+            flowables.append(_paragraph(_inline_markup(node, code_font), quote_style))
         elif node.name == "table":
             rows = []
             for tr in node.find_all("tr"):
@@ -279,7 +317,7 @@ def _html_flowables(raw_html: str, body_font: str) -> list[object]:
     return flowables
 
 
-def _render_chapter(chapter_name: str, source_text: str, body_font: str) -> list[object]:
+def _render_chapter(chapter_name: str, source_text: str, body_font: str, code_font: str) -> list[object]:
     raw_html = markdown.markdown(
         source_text,
         extensions=["fenced_code", "tables", "sane_lists", "attr_list"],
@@ -294,7 +332,7 @@ def _render_chapter(chapter_name: str, source_text: str, body_font: str) -> list
         textColor=colors.HexColor("#6B7280"),
         spaceAfter=5,
     )
-    return [_paragraph(html.escape(marker), marker_style), *_html_flowables(raw_html, body_font)]
+    return [_paragraph(html.escape(marker), marker_style), *_html_flowables(raw_html, body_font, code_font)]
 
 
 def render_markdown_bundle(
@@ -305,8 +343,9 @@ def render_markdown_bundle(
 ) -> dict[str, object]:
     staged_pdf = Path(staged_pdf)
     staged_pdf.parent.mkdir(parents=True, exist_ok=True)
-    _register_mono_font()
+    mono_font = _register_mono_font()
     body_font = _register_cjk_font(font_profile) if language == "zh" or font_profile else "Helvetica"
+    code_font = body_font if language == "zh" else mono_font
     document = SimpleDocTemplate(
         str(staged_pdf),
         pagesize=A4,
@@ -323,7 +362,7 @@ def render_markdown_bundle(
     for index, chapter_name in enumerate(bundle.names):
         if index:
             story.append(PageBreak())
-        story.extend(_render_chapter(chapter_name, bundle.texts[chapter_name], body_font))
+        story.extend(_render_chapter(chapter_name, bundle.texts[chapter_name], body_font, code_font))
     try:
         document.build(story)
     except Exception as exc:
