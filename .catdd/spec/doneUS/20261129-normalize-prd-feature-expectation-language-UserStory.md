@@ -32,7 +32,8 @@
 - **Step commits:** `26a0bb2`, `f3c8a3a`, `17f5957`.
 - **Verification:** `SUMMARY: passed=94 failed=0`; documentation, slash-command completeness, README mirror, installer, and artifact-policy checks `PASS`.
 - **Closure:** Story and paired tasks moved to `doneUS`; all 7 ACs are done.
-- **Post-close commit:** pending.
+- **Post-close commit:** `63ae3b5`.
+- **Merge:** auto-skipped; work remained on `main`.
 - **Implementation status:** complete.
 
 ---

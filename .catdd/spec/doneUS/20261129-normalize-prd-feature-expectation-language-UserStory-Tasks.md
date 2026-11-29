@@ -89,6 +89,7 @@ design; this plan tracks execution and evidence only.
 | 8 | 2026-11-29 | Post-code `SPEC_reviewImplTests` + `SPEC_updateMadePlan` | `review_verdict = PASS`; severity `advisory`; 30/30 FEAT/EXP TCs GREEN and aligned; retained 64 GREEN; companion README current; no broken or unresolved tests; no commit | Product-code step commit is ready -> `SPEC_commitStepWorks` |
 | 9 | 2026-11-29 | `SPEC_commitStepWorks` × 3 | Step commits recorded: `SPEC_designTests` = `26a0bb2`, `SPEC_implTests` = `f3c8a3a`, `SPEC_implProductCodes` = `17f5957`; no verification drift | All planned step boundaries committed -> `SPEC_commitStoryWorks` (`pre_close`) |
 | 10 | 2026-11-29 | `SPEC_commitStoryWorks` + `SPEC_closeUserStory` | `commit_ref = b7457f3`; all 7 ACs satisfied; 94/94 TCs GREEN; story and tasks moved to `doneUS`; close changes pending commit | Closure lifecycle complete after post-close commit -> `SPEC_commitStoryWorks` (`post_close`) |
+| 11 | 2026-11-29 | `SPEC_commitStoryWorks` (`post_close`) | `close_commit_ref = 63ae3b5`; close-generated lane moves and README ledger changes committed | No active story; merge auto-skipped on `main` -> no_command |
 
 ---
 
@@ -137,7 +138,7 @@ design; this plan tracks execution and evidence only.
 
 - [x] **SPEC_commitStoryWorks** (`pre_close`) — `b7457f3`.
 - [x] **SPEC_closeUserStory** — No plan drift; all 7 ACs DONE; story/tasks moved to `doneUS`.
-- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes when required.
+- [x] **SPEC_commitStoryWorks** (`post_close`) — `63ae3b5`.
 - [x] **SPEC_mergeWorks** — Auto-skipped: continuing on `main`.
 
 ---
@@ -165,7 +166,7 @@ story-span commit follows the two completed review gates.
 
 | Candidate | Decision | Rationale |
 | --- | --- | --- |
-| `SPEC_commitStoryWorks` (`post_close`) | Selected | Story closure changed lifecycle and ledger files; commit them to finish closure. |
+| `SPEC_commitStoryWorks` (`post_close`) | Completed | `63ae3b5` committed the close-generated lifecycle and ledger files. |
 | `SPEC_closeUserStory` | Completed | All closure gates passed. |
 | `SPEC_refactTests` | Rejected | No test cleanup need remains. |
 | `SPEC_implProductCodes` | Completed | Product/source implementation passed review and was committed. |
@@ -183,14 +184,12 @@ story-span commit follows the two completed review gates.
 
 ## Selected Next Command
 
-### `/SPEC_commitStoryWorks`
+### `No command`
 
-Commit the close-generated story/tasks moves and ledger synchronization with
-`commit_checkpoint: post_close`.
+The story span is closed, committed, and merged/auto-skipped on `main`.
 
 ## Blockers and Open Questions
 
-No blocker prevents `post_close`. `DD-ADV-01` requires
-story-qualified review IDs in downstream evidence; `DD-ADV-02` keeps project
-context and installed CAP/CL mirrors outside this implementation. `PROD-ADV-01`
-preserves the same external deferral, and `PROD-ADV-02` defers `PAM` cleanup.
+No active blocker remains. Developer follow-ups: reconcile project-context and
+installed CAP/CL references outside this story boundary, and address the `PAM`
+acronym collision separately.
