@@ -52,15 +52,18 @@ Product Requirements follows a source-first, wave-gated lifecycle:
    `<metaspec_root>/pendingNews/` without synthesis.
 2. `SPEC_analyzeProductRequire` creates or evolves the living PRD through
    `decompose`, `next_wave`, or `reconcile_delta`.
-3. The living PRD preserves stable `PRD-CAP-*` and `PRD-CL-*` identities,
-   fit-criterion dispositions, Quality Gateway results, five-module `PRD-DEC-*`
-   checkpoints, the Functionality and Invariant Index, 100% tail-rule
-   conservation, waves, open issues, and quarantined `HOW` hints.
+3. The living PRD preserves stable `PRD-FEAT-*` total-feature identities and
+   owned `PRD-EXP-*` expectation identities, each EXP's relevant 5W1H,
+   fit-criterion dispositions, Quality Gateway results, five-module
+   `PRD-DEC-*` checkpoints, the Functionality and Invariant Index, 100%
+   source-obligation conservation, waves, open issues, and quarantined `HOW`
+   hints.
 4. PRD operations MUST NOT create user stories directly.
-5. `SPEC_analyzeFeature` consumes an explicitly selected `PRD-CAP-*` feature and
-   creates one traceable story containing only relevant clauses, invariants,
-   domain terms, evidence spans, and applicable Unit, Sys, or User verification
-   obligations.
+5. `SPEC_analyzeFeature` consumes an explicitly selected `PRD-FEAT-*` feature and
+   creates exactly one traceable story containing only its relevant
+   `PRD-EXP-*` expectations, invariants, domain terms, evidence spans, and
+   applicable Unit, Sys, or User verification obligations. Expectations MUST
+   NOT be treated as independent story-selection units.
 
 Every candidate requirement passes the ten-test Quality Gateway. `DontCare`
 must cite a `projectContext.md` default; `DontKnow` must remain a blocking Pink

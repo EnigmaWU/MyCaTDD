@@ -198,17 +198,17 @@ Each TP has exactly one owning AC. Unknown ownership is a QUESTION, not a fabric
 
 ### Product Requirements Trace
 
-The living PRD trace enters CaTDD through a selected `PRD-CAP-*` feature:
+The living PRD trace enters CaTDD through a selected `PRD-FEAT-*` feature:
 
 ```text
-PRD-CAP-* -> relevant PRD-CL-* and fit criteria
+PRD-FEAT-* -> relevant PRD-EXP-* and fit criteria
           -> todoUS Story / CaTDD-AC
           -> TP / TC
 ```
 
-The story `From` evidence MUST preserve the selected feature and relevant
-clauses. Unrelated PRD content remains in the living PRD and MUST NOT be copied
-into the story. PRD evolution preserves registered `StoryIdAlias` and
+The story `From` evidence MUST preserve the selected feature and its relevant
+Expectations. Unrelated PRD content remains in the living PRD and MUST NOT be
+copied into the story. PRD evolution preserves registered `StoryIdAlias` and
 `CreatedAt`; these identities are never regenerated during `reconcile_delta`.
 
 This contract applies to each project using CaTDD, whether invoked through SpecFlow or independently. A project's registered Story ID is the stable identity for its requirements and verification evidence; a filename, test-local `US-1`, or role label is not a project-wide identity by itself.

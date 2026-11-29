@@ -1,13 +1,39 @@
 # Product Requirements
 
 > Living `youWantR` root. Replace placeholders while preserving source IDs,
-> clause provenance, and explicit non-binding solution hints.
+> source evidence, and explicit non-binding solution hints.
 
 ## PAM Goals
 
 | Goal ID | Persona / Actor | Goal | Success Measure |
 | --- | --- | --- | --- |
 | `PRD-PAM-001` | `<actor>` | `<goal>` | `<observable metric>` |
+
+## Feature Register
+
+Each row is one total product Feature. `PRD-FEAT-*` is the only
+story-selection unit.
+
+| Feature ID | Total Feature | Intent / Brown Cow Essence | Shared WHO | Shared WHERE | Shared WHY | Source Evidence | Wave | Dependencies | State | Legacy Aliases |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PRD-FEAT-001` | `<total product feature>` | `<product outcome>` | `<actor or boundary>` | `<scope or environment>` | `<value or rule>` | `<source span>` | `Wave-1` | `<none or ref>` | `ACTIVE` | `<none or legacy ids>` |
+
+## Expectation Register
+
+Each `PRD-EXP-*` belongs to exactly one Feature. A Feature MAY contain many
+Expectations. Use all relevant 5W1H dimensions; record `N/A` with rationale for
+an irrelevant dimension rather than omitting it.
+
+`Expectation Type` is one of `Functional`, `Quality`, `Constraint`,
+`ArchitectureDriver`, `Boundary`, `Exclusion`, `Interface`, or `Operational`.
+
+| Expectation ID | Owning FEAT | Expectation Type | WHO | WHEN | WHERE | WHAT | WHY | Product HOW | Source Evidence | Fit Criterion | Disposition | Open Reference | Legacy Aliases |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PRD-EXP-001` | `PRD-FEAT-001` | `<type>` | `<actor>` | `<trigger or condition>` | `<scope>` | `<observable expected outcome>` | `<reason>` | `<externally binding HOW or none>` | `<source span>` | `<Sat/Dissat>` | `<MATERIALIZED, WAITING_ROOM, or EXCLUDED>` | `<none or PRD-ISSUE ref>` | `<none or alias>` |
+
+Product HOW is allowed only when the product itself mandates externally
+observable behavior or a constraint. Internal implementation MUST remain a
+non-binding candidate and MUST NOT populate product HOW.
 
 ## Stakeholder Map
 
@@ -72,9 +98,15 @@ record, not a competing checkpoint authority.
 Every candidate requirement MUST be evaluated by all ten checks. Record a
 failed check and its approved disposition rather than hiding it.
 
-| Clause ID | within scope | relevant | complete | meaningful | testable fit criterion | consistent terminology | viable | requirement-versus-solution | no gold plating | no unapproved creep |
+| Expectation ID | within scope | relevant | complete | meaningful | testable fit criterion | consistent terminology | viable | requirement-versus-solution | no gold plating | no unapproved creep |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `PRD-CL-001` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` |
+| `PRD-EXP-001` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` | `<pass or fail>` |
+
+### Quality Gateway Provenance
+
+| Expectation ID | Originator | Sat / Dissat | Conflicts | Failed Check Disposition |
+| --- | --- | --- | --- | --- |
+| `PRD-EXP-001` | `<source role or artifact>` | `<satisfaction and dissatisfaction criterion>` | `<none or ref>` | `<none or approved disposition>` |
 
 ## Domain Glossary and Data Dictionary
 
@@ -88,14 +120,24 @@ failed check and its approved disposition rather than hiding it.
 | --- | --- | --- | --- | --- | --- |
 | `<entity>` | `<check>` | `<check>` | `<check>` | `<check>` | `<refusal or absence>` |
 
-## Atomic PRD Clause and Fit-Criterion Ledger
+## Source Obligation Ledger
 
-Every source clause and fit criterion MUST have exactly one disposition:
-`MATERIALIZED`, `WAITING_ROOM`, `ARCH_DRIVER`, or approved `EXCLUDED`.
+Every raw source obligation and fit criterion MUST have exactly one stable
+`PRD-TAIL-*` row. Its disposition is exactly one of `MATERIALIZED_EXP`,
+`WAITING_ROOM_EXP`, `OPEN_QUESTION`, `DEFERRED`, `EXCLUDED`, `NON_BINDING`, or
+`ALTERNATE_OWNER`.
 
-| Source ID | Clause / Fit Criterion | Originator | Sat / Dissat | Conflicts | Disposition | Target |
-| --- | --- | --- | --- | --- | --- | --- |
-| `PRD-CL-001` | `<verbatim obligation>` | `<source>` | `<fit criterion>` | `<none or ref>` | `<disposition>` | `PRD-CAP-001` |
+`EXP IDs` are required only for materialized or waiting-room Expectations.
+`Open Reference`, `Candidate Reference`, and `Alternate Owner` are required by
+their respective dispositions. An unresolved question MUST remain an open
+decision and MUST NOT become an approved EXP. The conservation count MUST equal
+the declared source count and exactly 100% of source obligations.
+
+Each source row has a `Conservation Count` value of `1`.
+
+| Source Obligation ID | Source Text / Fit Criterion | Source Evidence | Disposition | EXP IDs | Open Reference | Candidate Reference | Alternate Owner | Conservation Count |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PRD-TAIL-001` | `<atomic source obligation>` | `<source span>` | `<MATERIALIZED_EXP, WAITING_ROOM_EXP, OPEN_QUESTION, DEFERRED, EXCLUDED, NON_BINDING, or ALTERNATE_OWNER>` | `<one or more PRD-EXP-* or none>` | `<none or PRD-ISSUE ref>` | `<none or PRD-IDEA ref>` | `<none or owner>` | `1` |
 
 ## Functionality and Invariant Index
 
@@ -106,15 +148,6 @@ unrelated requirements.
 | Functionality ID | Intent | Evidence Span | Domain Terms | Workflow Invariant | State Invariant |
 | --- | --- | --- | --- | --- | --- |
 | `PRD-FUNC-001` | `<intent>` | `<source evidence>` | `<terms>` | `<PRD-INV-001>` | `<state invariant>` |
-
-## Tail Rule Ledger
-
-Every extracted Tail Rule MUST be atomic and traceable. The total disposition
-MUST conserve exactly 100% of source obligations.
-
-| Tail Rule ID | Source Rule | Source Evidence | Disposition | Target |
-| --- | --- | --- | --- | --- |
-| `PRD-TAIL-001` | `<atomic source obligation>` | `<source span>` | `<MATERIALIZED, WAITING_ROOM, ARCH_DRIVER, or EXCLUDED>` | `<feature, invariant, or owned follow-up>` |
 
 ## Cross-Story Workflow Invariants
 
@@ -136,17 +169,13 @@ axes.
 
 ## Product Obligations and Candidate Interface Contracts
 
-Product Obligation rows preserve observable `youWantR` outcomes. Candidate
+Observable product obligations are represented only by `PRD-EXP-*`. Candidate
 Interface rows are non-binding inputs to later architecture or detail design;
 they MUST NOT be treated as product acceptance.
 
-| Obligation ID | Product Obligation | Source Evidence | Disposition |
-| --- | --- | --- | --- |
-| `PRD-OBL-001` | `<observable product outcome>` | `<source span>` | `<MATERIALIZED, WAITING_ROOM, or EXCLUDED>` |
-
-| Candidate Interface ID | API / CLI / Signature / Protocol / Exception Detail | Linked Obligation | Destination | Binding |
+| Candidate Interface ID | API / CLI / Signature / Protocol / Exception Detail | Linked EXP | Destination | Binding |
 | --- | --- | --- | --- | --- |
-| `PRD-IFC-001` | `<candidate interface detail>` | `<PRD-OBL-001>` | `<architecture or detail design>` | `no` |
+| `PRD-IFC-001` | `<candidate interface detail>` | `<PRD-EXP-001>` | `<architecture or detail design>` | `no` |
 
 ## Verification Obligation Handoff
 
@@ -162,9 +191,20 @@ the relevance basis so unrelated PRD content is not copied into the story.
 Wave 1 is the current focus. Waves 2..K remain in the Volere #26 Waiting Room
 until `prd_operation: next_wave` updates the living PRD.
 
-| Feature ID | Stable Capability | Wave | Depends On | Waiting Room State |
+| Feature ID | Total Feature | Wave | Depends On | Waiting Room State |
 | --- | --- | --- | --- | --- |
-| `PRD-CAP-001` | `<feature>` | `Wave-1` | `<none>` | `ACTIVE` |
+| `PRD-FEAT-001` | `<feature>` | `Wave-1` | `<none>` | `ACTIVE` |
+
+## Legacy Identity Mappings
+
+Historical CAP/CL identities are preserved only here. A legacy ID maps to at
+most one canonical ID at a time; a canonical ID MAY retain multiple historical
+aliases. Alias rows are append-only and keyed by `(Legacy ID, Alias Revision)`.
+The latest revision is current, and a collision MUST stop reconciliation.
+
+| Legacy ID | Canonical ID | Kind | Alias Revision | Source Revision | Mapping Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| `<none or historical CAP/CL ID>` | `<PRD-FEAT-* or PRD-EXP-*>` | `<FEAT_ALIAS or EXP_ALIAS>` | `<integer>` | `<source revision>` | `<owner>` | `<ACTIVE_ALIAS, RETIRED, or SUPERSEDED_WITH_LINEAGE>` |
 
 ## Open Issues
 
@@ -186,5 +226,5 @@ acceptance criteria without later architecture or detail-design approval.
 1. Import a source with `SPEC_importProductRequire`.
 2. Analyze it into this PRD root with `SPEC_analyzeProductRequire` using
    `decompose`, `next_wave`, or `reconcile_delta`.
-3. Select one current `PRD-CAP-*` feature.
+3. Select one current `PRD-FEAT-*` feature.
 4. Materialize exactly one traceable user story with `SPEC_analyzeFeature`.

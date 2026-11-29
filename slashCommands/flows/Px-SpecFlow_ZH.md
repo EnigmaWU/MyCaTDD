@@ -473,7 +473,7 @@ flowchart TB
    - 使用 [SPEC_importProductRequire](../commands/Px-SpecFlow/SPEC_importProductRequire.md) 导入 PRD、BRD、SRS、RFP 或产品简报；该命令只保留原始材料与元数据，不创建用户故事。
 4. 使用 [SPEC_importUserStory](../commands/Px-SpecFlow/SPEC_importUserStory.md) 将已存在的结构化用户故事输入直接排入 `.catdd/metaspec/todoUS/` 队列；优先使用每个模块或子模块的 `README_UserStory.md` 和 `README_UserGuide.md` 作为来源。
 5. 使用 [SPEC_analyzeIssue](../commands/Px-SpecFlow/SPEC_analyzeIssue.md) 或 [SPEC_analyzeFeature](../commands/Px-SpecFlow/SPEC_analyzeFeature.md) 将待处理的议题/特性输入转换为 `.catdd/metaspec/todoUS/` 中的用户故事，并将原始输入移动到 `.catdd/metaspec/analyzedNews/`，同时强制追加 `## Chat History`（`chatHistory`）章节记录如何分析该议题或特性（尤其是 `BRAINSTORM` 模式下的开发者/CodeAgent 对话与决策）。
-   - 使用 [SPEC_analyzeProductRequire](../commands/Px-SpecFlow/SPEC_analyzeProductRequire.md) 通过 `decompose`、`next_wave` 或 `reconcile_delta` 创建或演进配置的常驻 PRD。该命令不创建故事；随后将选定的 `PRD-CAP-*` 特性传给 `SPEC_analyzeFeature(prd_feature_id)`。
+   - 使用 [SPEC_analyzeProductRequire](../commands/Px-SpecFlow/SPEC_analyzeProductRequire.md) 通过 `decompose`、`next_wave` 或 `reconcile_delta` 创建或演进配置的常驻 PRD。该命令不创建故事；随后将选定的 `PRD-FEAT-*` 特性传给 `SPEC_analyzeFeature(prd_feature_id)`。
    - 这些分析命令使用由 `.github/skills/` 中的需求分析 SKILLs 组合而成的流水线：`write-user-story`、`build-feature-tree`、`elicit-requirements-models`、`extract-business-rules`、`facilitate-example-mapping`、`validate-requirements-criteria`、`prioritize-requirements`。
    - 输出遵循 `SpecTodoUserStoryTemplate.md`。
    - 对于需要对已中止故事进行选择性纠正而非全范围重新分析的中止故事，使用 `SPEC_analyzeAbortedUserStory.md`（在 `## Abort Evidence` 下记录 `### Re-Analysis Chat History`，并在存在关联 `analyzedNews/` 文件时追加至其 `## Chat History`）。

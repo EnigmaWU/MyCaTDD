@@ -136,7 +136,7 @@ Every candidate product requirement MUST be evaluated by all ten checks:
 | no gold plating | Does it avoid unsupported extras? |
 | no unapproved creep | Does it avoid unapproved scope expansion? |
 
-Each affected clause MUST record `Originator`, `Sat/Dissat`, and explicit
+Each affected Expectation MUST record `Originator`, `Sat/Dissat`, and explicit
 `Conflicts`. A `failed` check remains visible and blocks completion unless the
 developer records an approved disposition.
 
@@ -144,23 +144,34 @@ An unresolved `Quality Gateway` failure, a `missing disposition`, an unowned
 `hidden assumption`, or an open `Pink Question` MUST remain visible and MUST NOT
 let the living PRD be marked `complete` or a feature be marked `ready`.
 
-### 5. Functionality, Invariant, and Tail-Rule Index
+### 5. Feature, Expectation, and Source Conservation
 
 Create a `Functionality and Invariant Index` with stable functionality and
 invariant IDs, intent, `evidence span`, `domain terms`, and cross-story
 workflow/state invariants.
 
-Extract each lower-level source obligation into the `tail-rule` ledger as an
-`atomic` item with source evidence, disposition, and target. Tail-rule
-dispositions MUST conserve exactly `100%` of source obligations through
-`conservation`. If conservation is `below 100%`, completion `MUST NOT` occur:
-preserve the gap and ASK the developer.
+Create a `Feature Register` of `PRD-FEAT-*` total features and an owned
+`Expectation Register` of `PRD-EXP-*` expectations. Every resolved product
+obligation becomes one typed EXP with relevant WHO/WHEN/WHERE/WHAT/WHY and
+product-binding HOW; an irrelevant dimension records `N/A` with rationale.
+Internal implementation MUST remain a non-binding candidate and MUST NOT
+populate product HOW.
+
+Extract each lower-level source obligation into the `PRD-TAIL-*`
+source-obligation ledger with source evidence, exactly one disposition, and
+the disposition-specific target/reference. `OPEN_QUESTION` MUST NOT become an
+approved EXP. The `conservation total`
+MUST equal the declared source count and exactly `100%` of source obligations.
+If an unaccounted source obligation or `below 100%` conservation remains,
+completion MUST NOT occur; preserve the gap and ASK the developer.
+
+An unresolved question records `OPEN_QUESTION` until a developer decision is
+recorded; it is not an approved product expectation.
 
 ### 6. Product Obligation and Interface Separation
 
-Keep observable `product obligation` outcomes in `youWantR`. Preserve a
-source-backed `observable product` requirement even when it has `without` a
-committed `interface contract`.
+Keep observable product outcomes in `PRD-EXP-*`. Preserve a source-backed
+observable product expectation even when it has no committed interface contract.
 
 Exact endpoint, API, CLI, signature, protocol, and exception details are
 candidate interface information only. They are `non-binding` and MUST be routed
@@ -175,10 +186,10 @@ Explicitly `exclude` or `route` ungrounded and wrong-SUT candidates. A
 `legitimate`, source-backed adversarial candidate MUST NOT be `discard`ed merely
 for being adversarial.
 
-The selected-feature handoff MUST preserve relevant clauses and invariants,
+The selected-Feature handoff MUST preserve relevant Expectations and invariants,
 domain terms, and evidence spans. It MUST identify applicable `UnitTesting`,
 CLI/API `SysTesting`, and artifact/workflow `UserTesting` obligations for the
-`selected feature` without copying unrelated PRD content.
+selected Feature without copying unrelated PRD content.
 
 ## Living PRD Root
 
@@ -208,20 +219,23 @@ from `README_ProductRequirementsTemplate.md` and include:
 - glossary, data dictionary, and Event-CRUD checks;
 - the ten-test Quality Gateway results, Originator, Sat/Dissat, and Conflicts;
 - five-module decisions and PRD-DEC checkpoints;
-- the atomic clause and fit-criterion ledger;
-- the Functionality and Invariant Index and atomic tail-rule ledger;
+- the Feature and Expectation registers;
+- the Functionality and Invariant Index;
+- the `PRD-TAIL-*` source-obligation ledger with full disposition conservation;
 - cross-story workflow invariants;
 - the six-axis Hidden NFR Sweep with owner and destination;
 - Product Obligation and Candidate Interface separation;
 - selected-feature UnitTesting, SysTesting, and UserTesting obligations;
 - the requirement Dependency DAG and Waiting Room;
+- the revisioned Legacy Identity Mapping table;
 - Open Issues;
 - Candidate Solution Ideas and Brownfield Touchpoints.
 
-Every source clause and fit criterion MUST have exactly one disposition:
-`MATERIALIZED`, `WAITING_ROOM`, `ARCH_DRIVER`, or approved `EXCLUDED`.
-The ledger MUST preserve 100% conservation. If conservation is below 100%,
-completion MUST NOT occur; preserve the gap and ASK the developer.
+Every `PRD-TAIL-*` source row MUST have exactly one disposition:
+`MATERIALIZED_EXP`, `WAITING_ROOM_EXP`, `OPEN_QUESTION`, `DEFERRED`,
+`EXCLUDED`, `NON_BINDING`, or `ALTERNATE_OWNER`. An unresolved question MUST
+remain an `OPEN_QUESTION` and MUST NOT become an approved EXP. The
+conservation count MUST preserve exactly 100% of source obligations.
 
 Premature HOW hints in Candidate Solution Ideas are non-binding and MUST NOT
 become `todoUS` acceptance criteria.
@@ -238,15 +252,18 @@ missing baseline.
 ## Reconcile Delta
 
 `reconcile_delta` compares an imported revision with the living PRD and
-classifies each clause and feature as:
+classifies each source obligation, Expectation, and Feature as:
 
 - `UNCHANGED`;
 - `ADDED`;
 - `MODIFIED`;
 - `RETIRED`.
 
-It MUST preserve registered `StoryIdAlias` and `CreatedAt` values. A Story ID or
-StoryIdAlias collision MUST stop processing before mutation. A missing historical
+It MUST preserve registered `StoryIdAlias` and `CreatedAt` values, carry
+unchanged legacy aliases forward, and preserve alias history. A Story ID or
+StoryIdAlias collision MUST NOT be silently merged; stop before mutation.
+An alias collision MUST stop reconciliation. A silent rewrite of a historical
+CAP/CL identity MUST fail and preserve the prior mapping. A missing historical
 CreatedAt MUST NOT be invented; stop and request reconciliation.
 
 `reconcile_delta` updates the living PRD and MUST NOT create a story.
@@ -254,7 +271,7 @@ CreatedAt MUST NOT be invented; stop and request reconciliation.
 ## Story Handoff
 
 PRD analysis selects no stories. A developer must separately invoke
-`SPEC_analyzeFeature` with a current `PRD-CAP-*` feature ID.
+`SPEC_analyzeFeature` with a current `PRD-FEAT-*` feature ID.
 
 ## Open Issues and Blocking Questions
 
@@ -271,8 +288,11 @@ For `decompose` and `reconcile_delta`, archive the analyzed intake under
 ## Output Contract
 
 - One configured living PRD root.
-- Stable `PRD-CAP-*` feature IDs and `PRD-CL-*` clause IDs.
-- A complete 100% clause and fit-criterion ledger.
+- Treat the living PRD as the macro `youWantR` source.
+- Stable `PRD-FEAT-*` Feature IDs and owned `PRD-EXP-*` Expectation IDs.
+- Feature and Expectation registers with relevant 5W1H.
+- A complete 100% `PRD-TAIL-*` source-obligation ledger.
+- A revisioned Legacy Identity Mapping table.
 - Wave state and a Waiting Room.
 - Open Issues and non-binding solution quarantine.
 - No new story and no story-ledger write.
@@ -292,5 +312,10 @@ requirements boundary.
 Deferred surfaces remain unchanged: installers, adapters, `agentSkills/`,
 `codeAgents/`, VS Code extensions, product-root README SPEC files, and scripts
 outside `slashCommands/tests/`.
+
+Any failed required FEAT/EXP contract assertion blocks implementation and
+contract completion is blocked until the missing or contradictory requirement
+is reconciled. Emit `FEAT/EXP contract failure:` with the affected surface in
+the diagnostic.
 
 ONE-MORE-THING: ask developer if something not sure

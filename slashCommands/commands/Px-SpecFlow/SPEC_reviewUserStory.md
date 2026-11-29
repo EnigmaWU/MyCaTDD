@@ -91,7 +91,7 @@ On revise findings, route to `SPEC_updateUserStory` and record structured findin
 ## Conflict Guard
 
 When a configured living Product Requirements root is present, review its
-`PRD-CAP-*` / `PRD-CL-*` trace against the story. In non-PRD repositories,
+`PRD-FEAT-*` / `PRD-EXP-*` trace against the story. In non-PRD repositories,
 `README_ProductRequirements.md` is optional and `README_UserStories.md`-only
 flows MUST continue to work.
 

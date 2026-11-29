@@ -88,7 +88,7 @@ Expected result — two passes:
 ## Conflict Guard
 
 When a configured living Product Requirements root is present, consume its
-`PRD-CAP-*` and `PRD-CL-*` trace as design input. In non-PRD repositories,
+`PRD-FEAT-*` and `PRD-EXP-*` trace as design input. In non-PRD repositories,
 `README_ProductRequirements.md` is optional and `README_UserStories.md`-only
 flows MUST continue to work.
 

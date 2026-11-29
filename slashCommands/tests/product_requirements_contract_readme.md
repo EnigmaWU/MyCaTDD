@@ -21,10 +21,10 @@ does not execute product runtime behavior, and does not mutate the source tree.
 - Historical lineage: 10 explicitly superseded TCs retained as inactive.
 - FEAT/EXP historical design lineage: 11 aggregate TPs and 11 unmaterialized
   planned TCs retired behind atomic replacements.
-- Current phase: pre-product-code RED.
-- Active markers: 66 `🟢 GREEN/PASSED` and 28 expected `🔴 RED`.
+- Current phase: post-product-code GREEN.
+- Active markers: 94 `🟢 GREEN/PASSED`.
 - Current full-suite result:
-  `SUMMARY: passed=66 failed=28`.
+  `SUMMARY: passed=94 failed=0`.
 
 ## Covered
 

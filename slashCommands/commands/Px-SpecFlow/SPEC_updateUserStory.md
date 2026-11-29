@@ -74,7 +74,7 @@ This update runs inside the `SPEC_updateUserStory -> SPEC_reviewUserStory` rewor
 ## Conflict Guard
 
 When a configured living Product Requirements root is present, consume its
-stable `PRD-CAP-*` and `PRD-CL-*` trace. In non-PRD repositories,
+stable `PRD-FEAT-*` and `PRD-EXP-*` trace. In non-PRD repositories,
 `README_ProductRequirements.md` remains optional and `README_UserStories.md`-only
 flows MUST continue to work.
 

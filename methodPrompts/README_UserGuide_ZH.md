@@ -130,7 +130,7 @@ CaTDD 首先面向 **Embedded Linux（嵌入式 Linux）**，其次是 **Microse
 ## 产品需求
 
 常驻产品需求根文档是方法层的宏观 `youWantR` 表面。它保留稳定的
-`PRD-CAP-*` 特性与 `PRD-CL-*` 条款、适合度标准、波次、开放问题及非约束性
+`PRD-FEAT-*` 总特性与所拥有的 `PRD-EXP-*` 期望、适合度标准、波次、开放问题及非约束性
 方案提示。命令通过 `decompose`、`next_wave` 与 `reconcile_delta` 演进 PRD，
 但不直接创建用户故事。选定的 PRD 特性随后交给 `SPEC_analyzeFeature`。
 

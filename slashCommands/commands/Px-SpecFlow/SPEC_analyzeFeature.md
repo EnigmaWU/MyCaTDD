@@ -7,7 +7,7 @@ Before reading or writing any SpecCoding artifact, follow [Metaspec Workspace Re
 ## Purpose
 
 Analyze a pending feature request, enhancement, or imported structured user-story
-source, or a selected living-PRD `PRD-CAP-*` feature. Generate one user story
+source, or a selected living-PRD `PRD-FEAT-*` feature. Generate one user story
 artifact under `<metaspec_root>/todoUS/` and archive a selected standalone raw
 input under `<metaspec_root>/analyzedNews/`.
 
@@ -54,7 +54,7 @@ Expected result:
 ## Inputs
 
 - `pending_feature`: feature or imported user-story file under `<metaspec_root>/pendingNews/`.
-- `prd_feature_id`: selected current `PRD-CAP-*` feature in the living PRD.
+- `prd_feature_id`: selected current `PRD-FEAT-*` feature in the living PRD.
 - Both inputs may be supplied. `prd_feature_id` takes precedence over
   `pending_feature`, and the unused pending_feature file MUST remain unchanged.
 - `projectContext_file`: current project context.
@@ -88,9 +88,12 @@ Expected result:
   - In `AUTONOMOUS` mode: chronological autonomous reasoning/prompt trace across Steps 1-9, recorded assumptions, and open `ONE-MORE-THING` / Initial Acceptance Questions surfaced.
 - A value-focused, independently testable user story slice with user value, priority, acceptance scenarios, edge cases, scope, non-goals, risks, assumptions, and initial acceptance questions.
 - Source trace from the user story back to the archived raw input artifact, and forward trace (`generated_todo_story`, `project_story_ledger`) in the archived raw feature.
-- For a PRD-backed source, link the selected `PRD-CAP-*`, relevant `PRD-CL-*`,
-  fit criteria, `invariant`, `domain terms`, and `evidence span` from the living
-  PRD revision. Preserve only `relevant clauses` and `relevant invariants`.
+- For a PRD-backed source, link the selected `PRD-FEAT-*`, relevant
+  `PRD-EXP-*` expectations, fit criteria, invariants, domain terms, and evidence
+  spans from the living PRD revision.
+- Relevant PRD-EXP-* expectations, fit criteria, invariants, evidence spans,
+  and verification obligations MUST remain scoped to the selected Feature.
+- Treating one PRD-EXP-* as one story MUST NOT occur; the selected Feature is the sole story-selection unit.
   Analysis MUST NOT copy `unrelated` PRD content into the generated story.
 - For the selected feature, carry applicable `UnitTesting`, CLI/API
   `SysTesting`, and artifact/`workflow` `UserTesting` obligations into the
@@ -175,10 +178,10 @@ If the feature or imported user-story source lacks user value, actor, or outcome
 When `prd_feature_id` is supplied:
 
 1. Resolve the configured living PRD.
-2. Reject an unknown or retired feature ID with a request for a current
-   PRD-CAP identifier. Stop before todoUS, `README_UserStories.md`, or lifecycle
-   lane writes.
-3. Resolve the selected feature, its relevant PRD-CL clauses, and fit criteria.
+2. An unknown or retired PRD-FEAT-* MUST be rejected before any story, ledger,
+   lane, or living-PRD writes.
+3. Resolve the selected Feature, its relevant PRD-EXP-* Expectations, and fit
+   criteria.
 4. Resolve relevant invariants, domain terms, evidence spans, and verification
    obligations without copying unrelated PRD content.
 5. Preserve blocking questions from the selected feature.

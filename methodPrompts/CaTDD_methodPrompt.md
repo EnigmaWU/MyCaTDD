@@ -136,13 +136,23 @@ The living Product Requirements root is the macro `youWantR` surface. It
 preserves product intent above the Brown Cow line while quarantining premature
 `HOW` suggestions as non-binding inputs to later design.
 
-- `PRD-CAP-*` identifies a stable feature capability.
-- `PRD-CL-*` identifies an atomic source clause with an explicit disposition.
+- `PRD-FEAT-*` identifies one total product feature. One Feature contains many Expectations, and a selected Feature is the only story-selection unit.
+- `PRD-EXP-*` identifies one resolved product expectation owned by exactly one
+  Feature. Expectations may express functional, quality, constraint,
+  architecture-driver, boundary, exclusion, interface, or operational intent.
+- Every EXP uses relevant WHO, WHEN, WHERE, WHAT, WHY, and product-binding HOW
+  dimensions. Product-binding HOW is the only allowed use of HOW. An
+  irrelevant dimension MUST be recorded as `N/A` with rationale
+  rather than omitted. Internal design MUST remain a non-binding candidate and
+  MUST NOT populate product HOW.
+- `PRD-CAP-*` and `PRD-CL-*` MUST NOT remain canonical peer identities.
+  Historical CAP/CL identities MAY appear only in an explicit migration alias
+  with provenance. `PRD-REQ-*` and `PRD-BEH-*` MUST NOT be introduced as competing product keys.
 - Fit criteria, open issues, wave state, and the Waiting Room remain in the
   living PRD.
 - `decompose`, `next_wave`, and `reconcile_delta` evolve the PRD only; they never
   create user stories directly.
-- Story handoff is explicit: a selected `PRD-CAP-*` feature is passed to
+- Story handoff is explicit: a selected `PRD-FEAT-*` feature is passed to
   `SPEC_analyzeFeature`, which creates one traceable story.
 - `StoryIdAlias` and `CreatedAt` remain stable across revision reconciliation.
 - The Volere Quality Gateway evaluates every candidate against within scope,
@@ -157,8 +167,13 @@ preserves product intent above the Brown Cow line while quarantining premature
 - `PRD-DEC-*` checkpoints freeze decisions after each completed module. The
   living PRD is authoritative; analyzed Chat History is audit evidence.
 - The Functionality and Invariant Index preserves stable functionality,
-  invariant, source-evidence, and domain-term links. Every atomic tail-rule
-  disposition MUST conserve 100% of source obligations.
+  invariant, source-evidence, and domain-term links. Every atomic
+  source-obligation disposition MUST conserve 100% of source obligations.
+- Every raw source obligation MUST map to one or more EXPs or to an explicit
+  open-question, deferral, exclusion, non-binding, or alternate-owner
+  disposition. An unaccounted source obligation or a conservation total below
+  the declared source count MUST block completion. The authoritative
+  `PRD-TAIL-*` source-obligation ledger records this conservation.
 - Product obligations remain observable `youWantR` outcomes. Candidate
   interface contracts describe possible API, CLI, signature, protocol, or
   exception details and remain non-binding until architecture/detail design.
@@ -174,12 +189,14 @@ rather than defining a competing Product Requirements model.
 
 | Term | Meaning |
 | --- | --- |
+| `PRD-FEAT` | Total product feature composed of related Expectations |
+| `PRD-EXP` | One resolved product expectation owned by exactly one Feature |
 | `PAM` | Persona/actor-to-goal model with an observable success measure |
 | `Business Event` / `Non-Event` | Event the product serves, or an absent/refused event that must remain absent |
 | `BUC` | Business Use Case at the business-work boundary |
 | `Brown Cow essence` | Business outcome that remains true independently of implementation |
 | `PUC` | Product Use Case at the product boundary |
-| `Originator` | Source stakeholder or artifact that supplied a clause |
+| `Originator` | Source stakeholder or artifact that supplied an obligation |
 | `Sat/Dissat` | Observable satisfaction/dissatisfaction fit criterion |
 | `Pink Question` | Blocking unresolved decision |
 | `DontCare` | Delegation to an explicit `projectContext.md` default |
