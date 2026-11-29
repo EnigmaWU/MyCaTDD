@@ -1,6 +1,6 @@
 # Improve Product Requirement Analysis Quality in `SPEC_analyzeProductRequire`
 
-> **Story ID:** US-catddMaintainer-improveProductRequirementAnalysisQuality | **State:** doing | **Priority:** P0
+> **Story ID:** US-catddMaintainer-improveProductRequirementAnalysisQuality | **State:** done | **Priority:** P0
 > **StoryIdAlias:** US-261128.162112
 > **CreatedAt:** 2026-11-28T16:21:12+08:00
 > **Source:** `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md`
@@ -11,18 +11,20 @@
 
 ## Active Work Status
 
-- **Status:** OPEN on 2026-11-29 through `/SPEC_openUserStory`.
+- **Status:** CLOSED on 2026-11-29 through `/SPEC_closeUserStory`.
 - **Execution mode:** `autonomousMode` (active by explicit developer request).
-- **Branch strategy:** pending developer decision; no branch was created or switched automatically.
-- **Traceability:** Story ID, StoryIdAlias, CreatedAt, source archive, and all CaTDD-AC identities are preserved from `todoUS/`.
-- **Task plan:** `.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md`.
+- **Branch strategy:** no dedicated branch was created or switched; the story remained on `main`.
+- **Traceability:** Story ID, StoryIdAlias, CreatedAt, source archive, and all CaTDD-AC identities are preserved through `todoUS/ -> doingUS/ -> doneUS/`.
+- **Task plan:** `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md`.
 - **Requirement review rework:** Applied `REQ-REV-01..05` on 2026-11-29 without changing any Story ID or AC ID; the ledger path, conditional acceptance outcomes, business-rule modals, checkpoint evidence, and completion doc surfaces were reconciled.
 - **Requirement review:** `SPEC_reviewUserStory = PASS` on 2026-11-29 with advisory `REQ-ADV-01`.
 - **Detail design:** `SPEC_reviewDetailDesign = PASS` on 2026-11-29 after resolving `DD-REF-REV-01..04`.
 - **Test skeletons:** `TEST_reviewFuncTestsSkeleton = PASS`; all 19 TCs were subsequently implemented.
 - **Implementation:** product-code review and post-code test review pass.
 - **Verification:** `product_requirements_contract.sh = 64/64 GREEN`; README mirror, documentation, slash-command, and installer checks pass.
-- **Next lifecycle action:** run `/SPEC_commitStoryWorks` with `commit_checkpoint: pre_close`, then close the story.
+- **Pre-close commit:** `c5de285`.
+- **Closure verification:** all 11 ACs verified; `product_requirements_contract.sh = 64/64 GREEN`; required repository checks pass.
+- **Closure commit checkpoint:** pending `SPEC_commitStoryWorks` with `commit_checkpoint: post_close`.
 
 ---
 

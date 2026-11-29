@@ -2,9 +2,9 @@
 
 ## Story and Design Inputs
 
-- Active story: `US-catddMaintainer-improveProductRequirementAnalysisQuality`
+- Completed refinement story: `US-catddMaintainer-improveProductRequirementAnalysisQuality`
 - StoryIdAlias: `US-261128.162112`
-- Active requirements: [PRD Quality Refinement Story](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md)
+- Completed requirements: [PRD Quality Refinement Story](../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md)
 - Retained baseline: `US-specDeveloper-supportProductRequirementsInSpecFlow` (`US-261118.221254`)
 - Completed baseline requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
 - Detail design: [Product Requirements Detail Design](README_ProductRequirementsDetailDesign.md)

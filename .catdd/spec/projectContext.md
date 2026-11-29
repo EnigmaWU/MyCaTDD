@@ -56,6 +56,13 @@ After self-install with `scripts/installCaTDD.sh --targetDir "$PWD" --targetCode
   preserves intake, `SPEC_analyzeProductRequire` evolves the configured PRD
   through `decompose`/`next_wave`/`reconcile_delta`, and only a selected
   `PRD-CAP-*` feature passed to `SPEC_analyzeFeature` creates a story.
+- PRD analysis MUST use the Volere boundary model and ten-test Quality Gateway,
+  five-module elicitation with `DontCare`/`DontKnow`, `PRD-DEC-*` checkpoints,
+  the six-axis Hidden Assumption Sweep, the Functionality and Invariant Index,
+  100% tail-rule conservation, and product-interface obligation separation.
+- Selected-feature extraction preserves only relevant clauses, invariants,
+  domain terms, evidence spans, and applicable Unit/Sys/User verification
+  obligations; Product Requirements analysis never creates stories.
 
 ## Constitutional Invariants (K)
 
@@ -87,7 +94,7 @@ The boundary treated as one **Unit** for CaTDD unit tests in this project:
 | SpecFlow lifecycle, command ownership, and artifact policy | [Px-SpecFlow](../../slashCommands/flows/Px-SpecFlow.md) and `slashCommands/commands/` | Read for `SPEC_*` orchestration and `TEST_*` handoff rules. |
 | `specCodeAgentCLI` overview, execution-mode boundary, and CLI usage contract | [specCodeAgentCLI README](../../codeAgents/specCodeAgentCLI/README.md) and `codeAgents/specCodeAgentCLI/README_UsageDesign.md` | Read before changing unified CLI inputs, modes, output contracts, exit codes, or lifecycle orchestration. |
 | Deprecated `utCodeAgentCLI` historical artifacts and policy | [projectContext-utCodeAgentCLI](projectContext-utCodeAgentCLI.md) and [utCodeAgentCLI README](../../codeAgents/utCodeAgentCLI/README.md) | Historical reference only; do not add new features or active stories to `utCodeAgentCLI`. |
-| Living Product Requirements and PRD-feature handoff | [Product Requirements template](../../slashCommands/templates/README_ProductRequirementsTemplate.md), `SPEC_importProductRequire`, `SPEC_analyzeProductRequire`, and the method Product Requirements section | Read before changing PRD intake, wave/delta evolution, clause conservation, or selected-feature story creation. |
+| Living Product Requirements and PRD-feature handoff | [Product Requirements template](../../slashCommands/templates/README_ProductRequirementsTemplate.md), `SPEC_importProductRequire`, `SPEC_analyzeProductRequire`, `SPEC_analyzeFeature`, and the method Product Requirements section | Read before changing PRD intake, quality gates, elicitation checkpoints, invariants, tail conservation, product/interface ownership, wave/delta evolution, or selected-feature story creation. |
 | Verification design and traceability | [README_VerifyDesign](../../README_VerifyDesign.md) routing index; `README_ArchVerifyDesign.md` for `SysTesting`/`UserTesting` and `README_DetailVerifyDesign.md` for `UnitTesting` once instantiated; module `README_*VerifyDesign.md` files | Read the project or module scope relevant to the active story. Live status belongs in `README_VerifyStatusTraces.md` when present, otherwise in story TASKs or test-file comments. |
 
 ## Validation Commands

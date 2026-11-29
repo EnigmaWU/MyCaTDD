@@ -9,10 +9,10 @@ set -eu
 # @[TestScope]: realSysRtm
 # @[Story]: US-specDeveloper-supportProductRequirementsInSpecFlow
 # @[StoryIdAlias]: US-261118.221254
-# @[ActiveStory]: US-catddMaintainer-improveProductRequirementAnalysisQuality
-# @[ActiveStoryIdAlias]: US-261128.162112
+# @[RefinementStory]: US-catddMaintainer-improveProductRequirementAnalysisQuality
+# @[RefinementStoryIdAlias]: US-261128.162112
 # @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md
-# @[ActiveSourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md
+# @[RefinementSourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md
 # @[VerifyDesign]: README_DetailVerifyDesign.md
 # @[Template]: P0 functional comment skeleton; the POSIX shell target has no language-specific CaTDD implementation template
@@ -1794,7 +1794,7 @@ tc_058_verify_clause_conservation_by_missing_disposition_expect_blocked_completi
 # @[Purpose]: Prove the living PRD captures the complete Volere boundary model.
 # @[Brief]: Inspect the analysis command and template for PAM goals, negative stakeholders, adjacent systems, and Event/Non-Event/BUC/Brown Cow/PUC evidence fields.
 # @[Expect]: The analysis MUST record PAM goals, negative stakeholders, adjacent systems, and each boundary stage with source evidence.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -1803,7 +1803,7 @@ tc_059_verify_product_require_by_horse_elephant_source_expect_volere_boundary_ev
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -1844,7 +1844,7 @@ tc_059_verify_product_require_by_horse_elephant_source_expect_volere_boundary_ev
 # @[Purpose]: Prevent silent omission of non-happy-path product behavior.
 # @[Brief]: Inspect the analysis contract and template for all five probe families and evidence-or-not-applicable outputs.
 # @[Expect]: Each probe family MUST record either an evidence-backed result or an explicit not-applicable disposition with source/domain rationale.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -1853,7 +1853,7 @@ tc_060_verify_product_require_by_five_probe_families_expect_applicability_dispos
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -1891,7 +1891,7 @@ tc_060_verify_product_require_by_five_probe_families_expect_applicability_dispos
 # @[Purpose]: Prevent unqualified or untraceable product requirements.
 # @[Brief]: Inspect the command, method, and template for the ten Quality Gateway checks plus Originator, Sat/Dissat, and Conflicts.
 # @[Expect]: Every candidate requirement MUST be checked against all ten criteria and MUST record source provenance and fit criteria.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -1900,7 +1900,7 @@ tc_061_verify_product_require_by_quality_gateway_expect_ten_checks_and_provenanc
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -1938,7 +1938,7 @@ tc_061_verify_product_require_by_quality_gateway_expect_ten_checks_and_provenanc
 # @[Purpose]: Prove elicitation is structured and free of open-ended chat dumps.
 # @[Brief]: Inspect the command and template for the ordered five modules, three-to-five ranked options, and consequences; include the fewer-than-three counterexample.
 # @[Expect]: The analysis MUST execute all five named modules and MUST present three-to-five ranked closed-form options with consequences for every unresolved node.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -1947,7 +1947,7 @@ tc_062_verify_product_require_by_five_elicitation_modules_expect_ranked_closed_o
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -1985,7 +1985,7 @@ tc_062_verify_product_require_by_five_elicitation_modules_expect_ranked_closed_o
 # @[Purpose]: Prevent inferred defaults and unresolved decisions from disappearing.
 # @[Brief]: Inspect the command, template, and project-context contract for default provenance and blocking Pink Question ownership.
 # @[Expect]: DontCare MUST cite the exact projectContext default and DontKnow MUST create a blocking Pink Question with a decision owner.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Elicitation-Checkpoint-Record; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -1994,7 +1994,7 @@ tc_063_verify_elicitation_by_dont_care_or_dont_know_expect_recorded_disposition(
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2032,7 +2032,7 @@ tc_063_verify_elicitation_by_dont_care_or_dont_know_expect_recorded_disposition(
 # @[Purpose]: Preserve accepted preferences and downstream impact across modules.
 # @[Brief]: Inspect the command and template for PRD-DEC checkpoints, FROZEN/REOPENED status, module order, downstream links, and Chat History trace.
 # @[Expect]: The living PRD MUST own each frozen PRD-DEC checkpoint and Chat History MUST reference the same stable identifier.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Elicitation-Checkpoint-Record; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2041,7 +2041,7 @@ tc_064_verify_elicitation_checkpoint_by_completed_module_expect_authoritative_fr
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2079,7 +2079,7 @@ tc_064_verify_elicitation_checkpoint_by_completed_module_expect_authoritative_fr
 # @[Purpose]: Prevent unowned hidden NFR assumptions and accidental loss of supplemental checks.
 # @[Brief]: Inspect for the six mandatory axes, owner and destination fields, plus supplemental compatibility and operability guidance.
 # @[Expect]: All six axes MUST be inspected and every finding MUST have an owner and destination; compatibility and operability MUST remain supplemental.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2088,7 +2088,7 @@ tc_065_verify_hidden_assumptions_by_six_axes_expect_owned_routing() {
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2129,7 +2129,7 @@ tc_065_verify_hidden_assumptions_by_six_axes_expect_owned_routing() {
 # @[Purpose]: Keep selected-feature extraction traceable to stable functionality and invariant evidence.
 # @[Brief]: Inspect the command and template for functionality ID, intent, evidence span, domain terms, and cross-story invariants.
 # @[Expect]: The living PRD MUST contain a stable Functionality and Invariant Index with every required evidence field.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2138,7 +2138,7 @@ tc_066_verify_functionality_index_by_prd_evidence_expect_stable_complete_rows() 
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2176,7 +2176,7 @@ tc_066_verify_functionality_index_by_prd_evidence_expect_stable_complete_rows() 
 # @[Purpose]: Prevent 90-99 percent requirement survival from appearing complete.
 # @[Brief]: Inspect for atomic tail-rule rows, explicit trace/disposition fields, and a mandatory 100 percent conservation gate.
 # @[Expect]: Every tail rule MUST be atomic and traceable, and the disposition total MUST conserve exactly 100 percent of source obligations.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2185,7 +2185,7 @@ tc_067_verify_tail_rules_by_complete_disposition_expect_one_hundred_percent_cons
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2226,7 +2226,7 @@ tc_067_verify_tail_rules_by_complete_disposition_expect_one_hundred_percent_cons
 # @[Purpose]: Prevent command-only documentation drift.
 # @[Brief]: Inspect the command, method, template, catalog, EN/ZH guides, and local test for the same selected-mechanism vocabulary.
 # @[Expect]: All required surfaces MUST name the selected mechanisms and changes MUST remain under slashCommands and methodPrompts.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-04
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Artifact-Ownership; README_DetailVerifyDesign.md#Submodule-Verification-Strategy
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2284,7 +2284,7 @@ tc_068_verify_source_surfaces_by_refined_contract_expect_synchronized_approved_p
 # @[Purpose]: Keep product outcomes stable when implementation interfaces change.
 # @[Brief]: Inspect command, method, and template for product obligation fields, non-binding candidate contracts, and architecture/detail-design routing.
 # @[Expect]: Product youWantR outcomes MUST remain separate from exact interface detail, which MUST remain non-binding until downstream design.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Typical-04
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2294,7 +2294,7 @@ tc_069_verify_obligation_ownership_by_product_intent_expect_interface_candidate_
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
     method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2354,7 +2354,7 @@ tc_069_verify_obligation_ownership_by_product_intent_expect_interface_candidate_
 # @[Purpose]: Prevent oversized ceremony and under-sized analysis.
 # @[Brief]: Inspect the command and method for evidence-based Rabbit/Horse/Elephant selection and issue/feature breakout routes.
 # @[Expect]: Rabbit MUST break out to issue/feature analysis, Horse MUST use proportional analysis, and Elephant MUST use the complete pipeline.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2363,7 +2363,7 @@ tc_070_verify_formality_routing_by_input_shape_expect_proportional_breakout() {
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2404,7 +2404,7 @@ tc_070_verify_formality_routing_by_input_shape_expect_proportional_breakout() {
 # @[Purpose]: Prevent silent preference drift after a review checkpoint.
 # @[Brief]: Inspect the checkpoint schema and command for REOPENED status, explicit decision, affected modules, and prior checkpoint reference.
 # @[Expect]: Reopening a frozen preference MUST record a new developer decision and every affected downstream module.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Elicitation-Checkpoint-Record; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2413,7 +2413,7 @@ tc_071_verify_frozen_preference_by_reopen_decision_expect_downstream_impact_reco
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2451,7 +2451,7 @@ tc_071_verify_frozen_preference_by_reopen_decision_expect_downstream_impact_reco
 # @[Purpose]: Prevent unrelated PRD content from leaking into the story.
 # @[Brief]: Inspect the feature-analysis contract and index for selected functionality, relevant clauses/invariants, domain terms, and evidence spans.
 # @[Expect]: The extracted story slice MUST include only the selected functionality and its relevant evidence-backed obligations.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Verification-Handoff; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2460,7 +2460,7 @@ tc_072_verify_selected_feature_extraction_by_related_evidence_expect_relevance_s
     repo_root=$1
     feature_command="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
     product_command="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2501,7 +2501,7 @@ tc_072_verify_selected_feature_extraction_by_related_evidence_expect_relevance_s
 # @[Purpose]: Preserve all applicable verification obligations during story extraction.
 # @[Brief]: Inspect the command, method, and template for UnitTesting, CLI/API SysTesting, and artifact/workflow UserTesting handoff.
 # @[Expect]: Relevant Unit, Sys, and User testing obligations MUST survive the selected-feature handoff when applicable.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Edge-03
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Data-and-Invariants; README_DetailVerifyDesign.md#Test-Level-Assignment-and-Routing
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2511,7 +2511,7 @@ tc_073_verify_selected_feature_handoff_by_verification_levels_expect_unit_sys_us
     feature_command="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeFeature.md"
     product_command="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2568,7 +2568,7 @@ tc_073_verify_selected_feature_handoff_by_verification_levels_expect_unit_sys_us
 # @[Purpose]: Keep PRD evidence above the Brown Cow line.
 # @[Brief]: Inspect rules rejecting embedded endpoint, CLI, signature, protocol, or exception contracts while preserving observable product obligations.
 # @[Expect]: Interface detail MUST be non-binding and MUST NOT be invented or accepted as PRD acceptance evidence.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Misuse-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2577,7 +2577,7 @@ tc_074_verify_prd_analysis_by_premature_interface_detail_expect_quarantine_witho
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2621,7 +2621,7 @@ tc_074_verify_prd_analysis_by_premature_interface_detail_expect_quarantine_witho
 # @[Purpose]: Prevent test intent from being attached to the wrong product boundary.
 # @[Brief]: Inspect command and method for evidence grounding, projectContext SUT checks, routing, and explicit exclusion of invalid candidates.
 # @[Expect]: Misuse/Failure candidates MUST cite product evidence and correct SUT ownership or be explicitly excluded/routed.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Misuse-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Misuse-02
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Refined-PRD-Analysis-Contract; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2631,7 +2631,7 @@ tc_075_verify_adversarial_candidates_by_grounding_and_sut_expect_owned_or_exclud
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     method_file="$repo_root/methodPrompts/CaTDD_methodPrompt.md"
     context_file="$repo_root/.catdd/spec/projectContext.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2691,7 +2691,7 @@ tc_075_verify_adversarial_candidates_by_grounding_and_sut_expect_owned_or_exclud
 # @[Purpose]: Prevent unresolved PRD work from appearing complete.
 # @[Brief]: Inspect command and template for preservation and completion-blocking behavior across failed gates, missing dispositions, unowned assumptions, and Pink Questions.
 # @[Expect]: Every unresolved required item MUST remain visible and MUST prevent analysis completion or downstream readiness.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Fault-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Fault-01
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md#Behavior-and-Failure-Design; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2700,7 +2700,7 @@ tc_076_verify_prd_completion_by_unresolved_quality_state_expect_blocked_and_pres
     repo_root=$1
     command_file="$repo_root/slashCommands/commands/Px-SpecFlow/SPEC_analyzeProductRequire.md"
     template_file="$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md"
     verify_design="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
@@ -2738,7 +2738,7 @@ tc_076_verify_prd_completion_by_unresolved_quality_state_expect_blocked_and_pres
 # @[Purpose]: Make source-surface drift detectable before acceptance or closure.
 # @[Brief]: Exercise the local source-contract test with a missing or contradictory refinement requirement and inspect the failure diagnostic.
 # @[Expect]: The contract MUST fail with a diagnostic naming the missing or contradictory requirement and MUST NOT report closure.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Fault-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md#US-261128.162112-AC-Fault-02
 # @[SourceUT]: README_DetailVerifyDesign.md#Submodule-Verification-Strategy; README_DetailVerifyDesign.md#Test-Point-Discovery-Ledger
 # @[Status]: mockSysRtm ➖ N/A (source-contract only; no injected runtime) | realSysRtm 🟢 GREEN/PASSED
 
@@ -2746,7 +2746,7 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
     #===>>> SETUP <<<===
     repo_root=$1
     test_file="$repo_root/slashCommands/tests/product_requirements_contract.sh"
-    source_spec="$repo_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    source_spec="$repo_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     source_ut="$repo_root/slashCommands/tests/README_DetailVerifyDesign.md"
 
     if ! files_readable_all "$test_file" "$source_spec" "$source_ut"; then
@@ -2760,9 +2760,9 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
         "$temp_root/slashCommands/commands/Px-SpecFlow" \
         "$temp_root/slashCommands/templates" \
         "$temp_root/slashCommands/tests" \
-        "$temp_root/.catdd/spec/doingUS"
+        "$temp_root/.catdd/spec/doneUS"
     cp "$test_file" "$temp_root/slashCommands/tests/product_requirements_contract.sh"
-    cp "$source_spec" "$temp_root/.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md"
+    cp "$source_spec" "$temp_root/.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md"
     cp "$repo_root/slashCommands/tests/README_ProductRequirementsDetailDesign.md" "$temp_root/slashCommands/tests/"
     cp "$source_ut" "$temp_root/slashCommands/tests/README_DetailVerifyDesign.md"
     cp "$repo_root/slashCommands/templates/README_ProductRequirementsTemplate.md" "$temp_root/slashCommands/templates/"

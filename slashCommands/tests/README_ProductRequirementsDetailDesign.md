@@ -11,8 +11,8 @@ and `methodPrompts/`.
 
 ## Story Context
 
-- Active refinement story: [PRD Quality Refinement Story](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md)
-- Active refinement tasks: [PRD Quality Refinement Tasks](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md)
+- Completed refinement story: [PRD Quality Refinement Story](../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md)
+- Completed refinement tasks: [PRD Quality Refinement Tasks](../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md)
 - Completed baseline requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
 - Completed baseline task plan: [PRD-Feature Story Tasks](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md)
 - Authoritative verification design: [Product Requirements Verification Design](README_DetailVerifyDesign.md)

@@ -6,7 +6,7 @@ analyzed_on: 2026-11-28
 analysis_mode: BRAINSTORM
 analysis_depth: detailed
 generated_todo_story:
-  - `.catdd/spec/todoUS/20261128-refine-product-require-analysis-quality-UserStory.md`
+  - `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md`
 project_story_ledger: `README_UserStories.md`
 related_closed_story: `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md`
 
@@ -146,7 +146,7 @@ creating independent user value.
 
 ## Generated Artifacts
 
-- `.catdd/spec/todoUS/20261128-refine-product-require-analysis-quality-UserStory.md`
+- `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md`
 - `README_UserStories.md`
 
 ## Chat History
