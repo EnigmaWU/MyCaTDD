@@ -2,6 +2,10 @@
 
 ## Story and Design Inputs
 
+- Active FEAT/EXP story: `US-catddMaintainer-normalizePrdFeatureExpectationLanguage`
+- Active StoryIdAlias: `US-261129.212225`
+- Active requirements: [FEAT/EXP Living PRD Story](../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md)
+- Active task plan: [FEAT/EXP Living PRD Tasks](../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory-Tasks.md)
 - Completed refinement story: `US-catddMaintainer-improveProductRequirementAnalysisQuality`
 - StoryIdAlias: `US-261128.162112`
 - Completed requirements: [PRD Quality Refinement Story](../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md)
@@ -10,7 +14,8 @@
 - Detail design: [Product Requirements Detail Design](README_ProductRequirementsDetailDesign.md)
 - SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
 - Test level: `UnitTesting`
-- Test scope: `realSysRtm`
+- Test scope: `realSysRtm` for retained baseline TPs; `mockSysRtm` is sufficient
+  for the active FEAT/EXP source-contract TPs
 - Test file: `slashCommands/tests/product_requirements_contract.sh`
 - Architecture verification: not applicable; source-only story
 
@@ -30,6 +35,11 @@
 | Elicitation and hidden assumptions are stateful and traceable | `US-261128.162112-AC-Typical-02`, `US-261128.162112-AC-Edge-02` | Prevents open-ended prompting, invented defaults, lost preferences, and unowned assumptions | Module-order, ranked-option, freeze/reopen, and owner-routing assertions |
 | Functionality, tail rules, and interface ownership remain separate | `US-261128.162112-AC-Typical-03`, `US-261128.162112-AC-Typical-04`, `US-261128.162112-AC-Misuse-01` | Prevents tail-rule loss and premature API/CLI/signature contracts in the PRD | Index, conservation-total, candidate-contract, and forbidden-embedding assertions |
 | Downstream extraction and adversarial candidates are scoped | `US-261128.162112-AC-Edge-03`, `US-261128.162112-AC-Misuse-02`, `US-261128.162112-AC-Fault-02` | Prevents unrelated PRD copying, missing verification obligations, wrong-SUT candidates, and silent source drift | Relevance, test-level, SUT-grounding, and observable diagnostic assertions |
+| FEAT/EXP is the only canonical product hierarchy | `US-261129.212225-AC-Typical-01`, `US-261129.212225-AC-Misuse-01` | Prevents CAP/CL synonym drift and competing product keys | Source-term, relation, and forbidden-alias assertions |
+| Expectation records satisfy the 5W1H contract | `US-261129.212225-AC-Typical-01`, `US-261129.212225-AC-Edge-01` | Makes functional, quality, constraint, exclusion, and operational expectations complete without promoting internal design | Field, typed-obligation, and product-binding HOW assertions |
+| FEAT/EXP generation preserves every source obligation | `US-261129.212225-AC-Typical-02`, `US-261129.212225-AC-Fault-01` | Preserves the predecessor 100% conservation invariant after replacing the CL product identity | Register, disposition, and conservation assertions |
+| One selected FEAT produces one story with relevant EXP evidence only | `US-261129.212225-AC-Typical-03`, `US-261129.212225-AC-Misuse-01` | Prevents per-EXP story fragmentation and unrelated PRD copying | Input, ownership, handoff, and relevance assertions |
+| Authorized source and guide surfaces agree on FEAT/EXP | `US-261129.212225-AC-Typical-04`, `US-261129.212225-AC-Fault-01` | Prevents command/method/template/flow/guide drift after the terminology change | Exact file and marker assertions across the approved source boundary |
 
 ## Behavior Inventory
 
@@ -49,27 +59,41 @@
 | `US-261128.162112-AC-Typical-02` / `US-261128.162112-AC-Edge-02` / `RULE-04`, `RULE-05`, `RULE-06` | Execute the module tree and preserve preference/assumption state | Five modules; ranked choices; `DontCare`; `DontKnow`; freeze/reopen; six hidden axes | None |
 | `US-261128.162112-AC-Typical-03` / `US-261128.162112-AC-Typical-04` / `US-261128.162112-AC-Edge-03` / `RULE-07`, `RULE-08`, `RULE-09`, `RULE-10`, `RULE-12` | Preserve functionality/invariant identity, tail conservation, interface ownership, source synchronization, and relevant downstream obligations | Index/tail; product/interface; exact file surfaces; Unit/Sys/User slicing | None |
 | `US-261128.162112-AC-Edge-01` / `US-261128.162112-AC-Misuse-01` / `US-261128.162112-AC-Misuse-02` / `US-261128.162112-AC-Fault-01` / `US-261128.162112-AC-Fault-02` / `RULE-01`, `RULE-03`, `RULE-06`, `RULE-09`, `RULE-11`, `RULE-12` | Route proportional input, quarantine invalid HOW detail, validate SUT ownership, and preserve bounded failures | Rabbit/Horse/Elephant; exact interface detail; grounded/ungrounded misuse; incomplete gates; contract drift | None |
+| `US-261129.212225-AC-Typical-01` / `RULE-01`, `RULE-02`, `RULE-03`, `RULE-04` | Define FEAT as the total feature and EXP as an owned expectation with relevant 5W1H | One FEAT to many EXPs; functional, quality, constraint, driver, boundary, exclusion, interface, operational types | None |
+| `US-261129.212225-AC-Typical-02` / `RULE-02`, `RULE-04`, `RULE-06` | Generate conserved Feature and Expectation registers | Resolved obligation, unresolved question, exclusion, deferral, non-binding HOW | None |
+| `US-261129.212225-AC-Typical-03` / `RULE-05`, `RULE-06` | Hand one selected FEAT to one story | Relevant EXPs, fit criteria, invariants, evidence spans, verification obligations, unknown FEAT | None |
+| `US-261129.212225-AC-Typical-04` / `RULE-01`, `RULE-07`, `RULE-08` | Keep authorized source surfaces synchronized | Commands, method, template, EN/ZH flows and guides, detail verification, contract test | None |
+| `US-261129.212225-AC-Edge-01` / `RULE-03`, `RULE-04`, `RULE-08` | Classify every resolved obligation without overloading EXP | Typed obligations, N/A rationale, accepted assumption, unresolved question, internal solution hint | None |
+| `US-261129.212225-AC-Misuse-01` / `RULE-01`, `RULE-02`, `RULE-03`, `RULE-08` | Reject synonym drift and semantic overloading | CAP/CL canonical use, `PRD-REQ`/`PRD-BEH` peers, unresolved question as EXP, one EXP per story | None |
+| `US-261129.212225-AC-Fault-01` / `RULE-06`, `RULE-07`, `RULE-08` | Block on contract or conservation failure | Missing surface, failed contract check, lost obligation, silent legacy rewrite | None |
 
 ## Test-Level Assignment and Routing
 
 | TP range | Category | `TestLevel` | `TestScope` | Peer reality | Owning design | Promotion reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | `TP-001`, `TP-005`, `TP-007..008`, `TP-016..022`, `TP-033..047`, `TP-056..066` | Typical | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-086..096`, `TP-099..102` | Typical | `UnitTesting` | `mockSysRtm` | No external peer; repository source files are fixtures | This document | N/A |
 | `TP-048..051`, `TP-067..070` | Edge | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-103..107` | Edge | `UnitTesting` | `mockSysRtm` | No external peer; repository source files are fixtures | This document | N/A |
 | `TP-013`, `TP-023`, `TP-025..028`, `TP-052..053`, `TP-071..072` | Misuse | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-098`, `TP-108..111` | Misuse | `UnitTesting` | `mockSysRtm` | No external peer; repository source files are fixtures | This document | N/A |
 | `TP-015`, `TP-029..032`, `TP-054..055`, `TP-073..074` | Fault | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-097`, `TP-112..115` | Fault | `UnitTesting` | `mockSysRtm` | No external peer; repository source files are fixtures | This document | N/A |
 
-All TPs use `UnitTesting` with `realSysRtm`. The SUT is the local Markdown
-source contract; the test does not execute product runtime behavior.
+All TPs use `UnitTesting`. Retained baseline TPs keep `realSysRtm`; the new
+FEAT/EXP source-contract slice uses `mockSysRtm` because no external system is
+under test. Repository source files are deterministic local fixtures and every
+external dependency is absent rather than unmocked. The SUT is the local
+Markdown source contract; the test does not execute product runtime behavior.
 
 ## CaTDD x Agile Testing Quadrants Coverage
 
 | CaTDD method axis | Agile quadrant axis | Verification meaning | Required Now | Evidence |
 | --- | --- | --- | --- | --- |
-| Typical | Q1/Q2 Support | Baseline lifecycle plus Volere qualification, elicitation, index/tail conservation, and obligation separation are explicit | Yes | TC-001, TC-008, TC-010..011, TC-019..025, TC-036..050, TC-059..069 |
-| Edge | Q1/Q2/Q3 | Proportionality, checkpoint reopening, hidden-assumption routing, and relevance-scoped extraction are explicit | Yes | TC-051..054, TC-070..073 |
-| Misuse | Q1/Q3 | Invalid caller, orientation, identity, interface-contract leakage, and wrong-SUT candidates are explicit | Yes | TC-016, TC-026, TC-028..031, TC-055..056, TC-074..075 |
-| Fault | Q1/Q4 | Workspace, readability, incomplete quality/conservation, and contract-drift failures are explicit | Yes | TC-018, TC-032..035, TC-057..058, TC-076..077 |
+| Typical | Q1/Q2 Support | Baseline lifecycle plus FEAT/EXP semantics, 5W1H, conservation, and one-FEAT handoff are explicit | Yes | TC-001, TC-008, TC-010..011, TC-019..025, TC-036..050, TC-059..069, TC-089..099, TC-102..105 |
+| Edge | Q1/Q2/Q3 | Proportionality, checkpoint reopening, obligation typing, unresolved-state routing, migration aliases, and relevance-scoped extraction are explicit | Yes | TC-051..054, TC-070..073, TC-106..110 |
+| Misuse | Q1/Q3 | Invalid caller, unknown FEAT, synonym drift, competing keys, interface-contract leakage, and wrong-SUT candidates are explicit | Yes | TC-016, TC-026, TC-028..031, TC-055..056, TC-074..075, TC-101, TC-111..114 |
+| Fault | Q1/Q4 | Unexpected PRD mutation, workspace/readability, incomplete quality/conservation, alias drift, and contract-drift failures are explicit | Yes | TC-018, TC-032..035, TC-057..058, TC-076..077, TC-100, TC-115..118 |
 
 ## Test-Point Discovery Ledger
 
@@ -149,31 +173,73 @@ source contract; the test does not execute product runtime behavior.
 | `US-261128.162112-TP-072` | `US-261128.162112-AC-Misuse-02` | `US-261128.162112-TC-075` | `EX-09`, `CEX-04`, `RULE-06`, `RULE-11` | Misuse/Failure candidates require product evidence and correct SUT ownership, or are excluded/routed explicitly | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-075` |
 | `US-261128.162112-TP-073` | `US-261128.162112-AC-Fault-01` | `US-261128.162112-TC-076` | `CEX-01`, `RULE-02`, `RULE-04`, `RULE-06`, `RULE-08` | Unresolved Quality Gateway checks, tail dispositions, assumptions, or Pink Questions remain visible and prevent completion | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-076` |
 | `US-261128.162112-TP-074` | `US-261128.162112-AC-Fault-02` | `US-261128.162112-TC-077` | `CEX-05`, `RULE-12` | Missing/contradictory required surfaces or prohibited paths produce a specific failing contract diagnostic | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-077` |
+| `US-261129.212225-TP-075` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-078` | `EX-01`, `RULE-01`, `RULE-02` | Historical aggregate FEAT/EXP hierarchy obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-086..090; TC-078 retired before materialization |
+| `US-261129.212225-TP-076` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-079` | `EX-01`, `EX-02`, `RULE-03`, `RULE-04` | Historical aggregate 5W1H obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-088..090; TC-079 retired before materialization |
+| `US-261129.212225-TP-077` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-080` | `EX-01`, `EX-02`, `EX-03`, `RULE-02`, `RULE-04` | Historical aggregate register-schema obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-091..092; TC-080 retired before materialization |
+| `US-261129.212225-TP-078` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-081` | `EX-03`, `RULE-06`, `RULE-08` | Historical aggregate source-conservation obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-093..094; TC-081 retired before materialization |
+| `US-261129.212225-TP-079` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-082` | `EX-01`, `EX-04`, `RULE-05` | Historical aggregate FEAT-to-story handoff obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-095..097; TC-082 retired before materialization |
+| `US-261129.212225-TP-080` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-083` | `CEX-03`, `RULE-05`, `RULE-06` | Historical aggregate handoff misuse/immutability obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-098..099; TC-083 retired before materialization |
+| `US-261129.212225-TP-081` | `US-261129.212225-AC-Typical-04` | `US-261129.212225-TC-084` | `EX-03`, `EX-04`, `RULE-07` | Historical aggregate source-synchronization obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-100..102; TC-084 retired before materialization |
+| `US-261129.212225-TP-082` | `US-261129.212225-AC-Typical-04` | `US-261129.212225-TC-085` | `CEX-01`, `RULE-07` | Historical aggregate CAP/CL and legacy-test obligation | Typical | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-102 and TP-107..108; TC-085 retired before materialization |
+| `US-261129.212225-TP-083` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-086` | `EX-02`, `EX-03`, `RULE-03`, `RULE-04`, `RULE-08` | Historical aggregate typed-obligation obligation | Edge | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-103..106; TC-086 retired before materialization |
+| `US-261129.212225-TP-084` | `US-261129.212225-AC-Misuse-01` | `US-261129.212225-TC-087` | `CEX-01`, `CEX-02`, `CEX-03`, `RULE-01`, `RULE-02`, `RULE-03`, `RULE-08` | Historical aggregate misuse obligation | Misuse | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-108..111; TC-087 retired before materialization |
+| `US-261129.212225-TP-085` | `US-261129.212225-AC-Fault-01` | `US-261129.212225-TC-088` | `CEX-01`, `CEX-02`, `CEX-03`, `RULE-06`, `RULE-07`, `RULE-08` | Historical aggregate fault obligation | Fault | `UnitTesting` | `mockSysRtm` | EXCLUDED | Superseded by TP-112..115; TC-088 retired before materialization |
+| `US-261129.212225-TP-086` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-089` | `EX-01`, `RULE-01` | A total product feature is represented by one `PRD-FEAT-*` row with a stable identity | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-089` |
+| `US-261129.212225-TP-087` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-090` | `EX-01`, `RULE-02` | Each `PRD-EXP-*` has exactly one owning FEAT and a FEAT may own many EXPs | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-090` |
+| `US-261129.212225-TP-088` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-091` | `EX-01`, `EX-02`, `RULE-04` | The EXP contract exposes WHO, WHEN, WHERE, WHAT, WHY, and product-HOW fields | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-091` |
+| `US-261129.212225-TP-089` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-092` | `EX-02`, `RULE-04` | An irrelevant 5W1H dimension is recorded as `N/A` with rationale instead of being silently omitted | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-092` |
+| `US-261129.212225-TP-090` | `US-261129.212225-AC-Typical-01` | `US-261129.212225-TC-093` | `EX-02`, `RULE-03`, `RULE-04` | Product HOW is accepted only for an externally binding behavior or constraint; internal design is quarantined | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-093` |
+| `US-261129.212225-TP-091` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-094` | `EX-01`, `RULE-01` | Feature records contain stable ID, feature, intent, shared context, evidence, wave, dependencies, state, and legacy aliases | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-094` |
+| `US-261129.212225-TP-092` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-095` | `EX-01`, `EX-02`, `RULE-02`, `RULE-04` | Expectation records contain owner, type, relevant 5W1H, evidence, fit criterion, disposition, open reference, and legacy aliases | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-095` |
+| `US-261129.212225-TP-093` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-096` | `EX-03`, `RULE-06` | The source ledger exposes its stable ID, evidence, one allowed disposition, required target/reference fields, and per-row count | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-096` |
+| `US-261129.212225-TP-094` | `US-261129.212225-AC-Typical-02` | `US-261129.212225-TC-097` | `EX-03`, `RULE-06`, `RULE-08` | The source ledger conservation total equals the declared source total and every disposition-specific reference resolves | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-097` |
+| `US-261129.212225-TP-095` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-098` | `EX-01`, `EX-04`, `RULE-05` | `SPEC_analyzeFeature` accepts one current FEAT and creates exactly one User Story | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-098` |
+| `US-261129.212225-TP-096` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-099` | `EX-04`, `RULE-05`, `RULE-06` | The generated story traces only relevant EXPs, fit criteria, invariants, evidence spans, and verification obligations | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-099` |
+| `US-261129.212225-TP-097` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-100` | `CEX-03`, `RULE-05` | Feature analysis leaves the living PRD byte-for-byte unchanged | Fault | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-100` |
+| `US-261129.212225-TP-098` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-101` | `CEX-03`, `RULE-05` | An unknown or retired FEAT is rejected before story, ledger, lane, or living-PRD writes | Misuse | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-101` |
+| `US-261129.212225-TP-099` | `US-261129.212225-AC-Typical-03` | `US-261129.212225-TC-102` | `CEX-03`, `RULE-06` | PRD content unrelated to the selected FEAT or its relevant EXPs is excluded from the story | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-102` |
+| `US-261129.212225-TP-100` | `US-261129.212225-AC-Typical-04` | `US-261129.212225-TC-103` | `EX-03`, `EX-04`, `RULE-07` | Applicable command, method, template, flow, guide, and detail-verification sources use the same FEAT/EXP and 5W1H semantics | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-103` |
+| `US-261129.212225-TP-101` | `US-261129.212225-AC-Typical-04` | `US-261129.212225-TC-104` | `EX-03`, `RULE-07` | English and Chinese flow and guide mirrors have matching FEAT/EXP heading structure and lifecycle references | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-104` |
+| `US-261129.212225-TP-102` | `US-261129.212225-AC-Typical-04` | `US-261129.212225-TC-105` | `EX-03`, `RULE-07` | The local contract test contains assertions for every required authorized source surface | Typical | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-105` |
+| `US-261129.212225-TP-103` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-106` | `EX-02`, `RULE-03` | Resolved quality, constraint, architecture-driver, and operational obligations are represented as their typed EXP variants | Edge | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-106` |
+| `US-261129.212225-TP-104` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-107` | `EX-02`, `RULE-03` | Resolved boundary, exclusion, and interface obligations are represented as their typed EXP variants | Edge | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-107` |
+| `US-261129.212225-TP-105` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-108` | `CEX-02`, `RULE-08` | An unresolved question remains a `PRD-ISSUE-*` or open decision and does not become an approved EXP | Edge | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-108` |
+| `US-261129.212225-TP-106` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-109` | `EX-02`, `RULE-04`, `RULE-08` | An internal implementation idea remains a non-binding candidate and does not fill the EXP product-HOW field | Edge | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-109` |
+| `US-261129.212225-TP-107` | `US-261129.212225-AC-Edge-01` | `US-261129.212225-TC-110` | `EX-03`, `RULE-07` | Legacy IDs are accepted only through the normalized mapping table and retain their original strings and lineage | Edge | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-110` |
+| `US-261129.212225-TP-108` | `US-261129.212225-AC-Misuse-01` | `US-261129.212225-TC-111` | `CEX-01`, `RULE-07` | A proposal that presents CAP/CL as canonical is rejected | Misuse | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-111` |
+| `US-261129.212225-TP-109` | `US-261129.212225-AC-Misuse-01` | `US-261129.212225-TC-112` | `CEX-01`, `RULE-01`, `RULE-02` | A proposal that adds `PRD-REQ-*` or `PRD-BEH-*` as competing product keys is rejected | Misuse | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-112` |
+| `US-261129.212225-TP-110` | `US-261129.212225-AC-Misuse-01` | `US-261129.212225-TC-113` | `CEX-02`, `RULE-03`, `RULE-08` | A proposal that converts an unresolved question into an approved EXP is rejected | Misuse | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-113` |
+| `US-261129.212225-TP-111` | `US-261129.212225-AC-Misuse-01` | `US-261129.212225-TC-114` | `CEX-03`, `RULE-05` | A proposal that creates one story per EXP or treats EXP as the story-selection unit is rejected | Misuse | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-114` |
+| `US-261129.212225-TP-112` | `US-261129.212225-AC-Fault-01` | `US-261129.212225-TC-115` | `CEX-01`, `RULE-07` | A missing or contradictory required source surface fails with a diagnostic naming the surface | Fault | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-115` |
+| `US-261129.212225-TP-113` | `US-261129.212225-AC-Fault-01` | `US-261129.212225-TC-116` | `CEX-02`, `RULE-06` | An unaccounted source obligation or broken conservation total fails with a diagnostic naming the source row | Fault | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-116` |
+| `US-261129.212225-TP-114` | `US-261129.212225-AC-Fault-01` | `US-261129.212225-TC-117` | `CEX-03`, `RULE-07` | A legacy alias collision or silent rewrite fails and preserves the prior mapping | Fault | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-117` |
+| `US-261129.212225-TP-115` | `US-261129.212225-AC-Fault-01` | `US-261129.212225-TC-118` | `CEX-01`, `RULE-07` | A failed required contract assertion blocks completion rather than being reported as success | Fault | `UnitTesting` | `mockSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-118` |
 
 ### Discovery Gate Report
 
 ```text
 Current refinement disposition counts: DESIGNED 19 / QUESTION 0 / EXCLUDED 0 / REFERRED 0 / GAP 0
 Retained predecessor counts: DESIGNED 45 / QUESTION 0 / EXCLUDED 10 / REFERRED 0 / GAP 0
+Active FEAT/EXP refinement counts: DESIGNED 30 / QUESTION 0 / EXCLUDED 11 / REFERRED 0 / GAP 0
 Verification design routing: detail design only (UnitTesting)
 discovery_status: PASS
-test_design_status: TC-059..077 implemented
-skeleton_review_status: PASS
-ready_for_implementation: yes
+test_design_status: retained TC-001..077 implemented; superseded TC-078..088 retired before materialization; active TC-089..118 implemented GREEN=30
+skeleton_review_status: PASS for active FEAT/EXP slice
+ready_for_implementation: yes after pre-code `SPEC_reviewImplTests`
 Residual risk: source-text assertions prove contract presence, not LLM execution
-Review evidence: requirement review PASS; `REQ-REV-01..05` resolved; detail-design review `DD-REF-REV-01..04` addressed
-Next action: product-code review, then post-product-code `SPEC_reviewImplTests`
+Review evidence: active requirement review PASS; detail design PASS; 30/30 skeleton cardinality PASS; RED `passed=66 failed=28`; GREEN `passed=94 failed=0`
+Next action: `SPEC_reviewProductCodes`, then post-code `SPEC_reviewImplTests`
 ```
 
 ## Submodule Verification Strategy
 
 | Unit | SUT boundary | Fixture | Oracle | Primary TPs |
 | --- | --- | --- | --- | --- |
-| Method contract | `methodPrompts/` source files | Repository files | Canonical terminology, semantic ownership, formality, obligation ownership, and SUT routing | TP-007, TP-056, TP-058, TP-066..067, TP-071..072 |
-| Command contracts | `slashCommands/commands/Px-SpecFlow/` | Repository files | Analysis procedure, probe execution, elicitation state, hidden-sweep routing, relevance scoping, and completion guards | TP-001, TP-005, TP-013, TP-015..023, TP-025..042, TP-046..055, TP-057, TP-059..062, TP-068..070, TP-073 |
-| Template | `slashCommands/templates/README_ProductRequirementsTemplate.md` | Repository file | Required PRD tables, decision checkpoints, index/tail ledgers, and Usage Example | TP-044..045, TP-063..064 |
-| Cross-artifact synchronization | Command, method, template, catalog, and EN/ZH guides together | Repository files | Identical selected-mechanism vocabulary and exact required-source coverage | TP-043, TP-065 |
-| Local test contract | `slashCommands/tests/product_requirements_contract.sh` | Its own source plus repository files | Allowed path, no-network, non-mutating self-check, and observable drift diagnostics | TP-008, TP-074 |
+| Method contract | `methodPrompts/` source files | Repository files | Canonical FEAT/EXP, 5W1H, expectation types, semantic ownership, formality, and SUT routing | TP-007, TP-056, TP-058, TP-066..067, TP-071..072, TP-086..090, TP-108..109 |
+| Command contracts | `slashCommands/commands/Px-SpecFlow/` | Repository files | FEAT/EXP generation, source-ledger use, selected-FEAT handoff, obligation classification, and completion guards | TP-001, TP-005, TP-013, TP-015..023, TP-025..042, TP-046..055, TP-057, TP-059..062, TP-068..070, TP-073, TP-095..099, TP-103..106, TP-110..111, TP-114 |
+| Template | `slashCommands/templates/README_ProductRequirementsTemplate.md` | Repository file | Feature, Expectation, source-obligation, legacy-identity, and Usage Example contracts | TP-044..045, TP-063..064, TP-091..094, TP-107 |
+| Cross-artifact synchronization | Command, method, template, EN/ZH flow and guides, detail verification, and contract test | Repository files | Identical FEAT/EXP vocabulary and exact required-source coverage | TP-043, TP-065, TP-100..101 |
+| Local test contract | `slashCommands/tests/product_requirements_contract.sh` | Its own source plus repository files | Allowed path, no-network, non-mutating self-check, and FEAT/EXP/alias drift diagnostics | TP-008, TP-074, TP-102, TP-112..113, TP-115 |
 
 Supporting surfaces do not claim ownership. For the refinement TPs:
 
@@ -198,6 +264,36 @@ Supporting surfaces do not claim ownership. For the refinement TPs:
 | `TP-072` | Method contract | Command and `projectContext.md` |
 | `TP-073` | Command contracts | Template and contract test |
 | `TP-074` | Local test contract | All required source surfaces inspected by the test |
+| `TP-086` | Method contract | Command and template |
+| `TP-087` | Method contract | Command and template |
+| `TP-088` | Method contract | Command and template |
+| `TP-089` | Method contract | Command and template |
+| `TP-090` | Method contract | Command, template, and candidate-solution section |
+| `TP-091` | Template | Command and method |
+| `TP-092` | Template | Command and method |
+| `TP-093` | Template | Command and contract test |
+| `TP-094` | Template | Command, contract test, and source archive |
+| `TP-095` | Command contracts | Method and story ledger |
+| `TP-096` | Command contracts | Living PRD and downstream story |
+| `TP-097` | Command contracts | Living PRD archive |
+| `TP-098` | Command contracts | Story ledger and living PRD |
+| `TP-099` | Command contracts | Living PRD and story |
+| `TP-100` | Cross-artifact synchronization | All authorized command, method, template, flow, guide, and verification surfaces |
+| `TP-101` | Cross-artifact synchronization | EN/ZH flow and guide mirrors |
+| `TP-102` | Local test contract | All authorized source surfaces |
+| `TP-103` | Command contracts | Method and template type vocabulary |
+| `TP-104` | Command contracts | Method and template type vocabulary |
+| `TP-105` | Command contracts | Open Issues and checked-in decision state |
+| `TP-106` | Command contracts | Candidate Solution section |
+| `TP-107` | Template | Living PRD legacy mapping and source archive |
+| `TP-108` | Method contract | Command, template, and contract test |
+| `TP-109` | Method contract | Command, template, and contract test |
+| `TP-110` | Command contracts | Open Issues and story generation |
+| `TP-111` | Command contracts | Story ledger and living PRD |
+| `TP-112` | Local test contract | All required source surfaces |
+| `TP-113` | Local test contract | Source-obligation ledger and source archive |
+| `TP-114` | Command contracts | Legacy mapping table and source archive |
+| `TP-115` | Local test contract | All required source surfaces |
 
 ## Test Approach Design
 
@@ -208,6 +304,7 @@ Supporting surfaces do not claim ownership. For the refinement TPs:
 | Mocking | None | No runtime dependency is under test | No network or product process |
 | Assertions | File existence plus literal contract markers | Proves required prompt content is present | Each TC has focused assertions |
 | Execution | POSIX shell, `set -eu`, read-only repository access | Dependency-free and portable | Exit `0` only after all checks |
+| New-slice test scope | `mockSysRtm` | No runtime or external peer is required | New TPs remain source-contract tests |
 
 ## Lightweight Evidence Handoff
 
@@ -216,6 +313,7 @@ Supporting surfaces do not claim ownership. For the refinement TPs:
 | Source contract | 11 current-story ACs / 19 TPs / 19 TCs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: all 19 refinement TCs pass; full suite 64/64 |
 | Baseline contract | 15 predecessor ACs / 45 active TPs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: 45 passed, 0 failed; retained without regression |
 | Review | story/ledger/design/TC consistency | SpecCoding reviews | `.catdd/spec/doingUS/` | Requirement, detail, skeleton, product-code, and post-code test reviews all `PASS` |
+| Active FEAT/EXP contract | 7 current-story ACs / 30 atomic TPs / 30 TCs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN=30; full suite 94/94 |
 
 ## Risks and Deferred Coverage
 
@@ -224,6 +322,9 @@ Supporting surfaces do not claim ownership. For the refinement TPs:
 | LLM execution behavior | Prompt source may be interpreted differently by a CodeAgent | Future SysTesting story | Runtime transcript or fixture-driven execution |
 | Installer and adapter propagation | Explicitly outside this story | Future installation story | Generated adapters and install tests |
 | Product project-root PRD files | Target-project runtime artifacts, not source-repository implementation | Future target-project use | Target-project integration evidence |
+| Project context and installed mirrors still mention CAP/CL | Explicitly outside the developer-approved source boundary and recorded as `US-261129.212225-REQ-ADV-02` | Future consumer-reconciliation story | No claim of repository-wide or installed-product migration |
+| Guide and verification surfaces can be omitted from the source synchronization | Multiple English/Chinese and test-design files participate in the contract | `SPEC_reviewDetailDesign` and TP-100..102 | Exact path and marker coverage in TC-103..105 |
+| Existing populated external PRDs retain legacy identities | Automatic migration is deferred | Future migration story | Explicit alias mapping and no silent rewrite |
 | Source-text quality checks can overfit marker presence | The local contract cannot fully judge semantic PRD quality | Detail-design review and future runtime evidence | Atomic TP oracles plus explicit residual-risk disclosure |
 
 ## Open Questions

@@ -1,12 +1,35 @@
 # Normalize Living PRD Language to Feature and Expectation
 
-> **Story ID:** US-catddMaintainer-normalizePrdFeatureExpectationLanguage | **State:** todo | **Priority:** P0
+> **Story ID:** US-catddMaintainer-normalizePrdFeatureExpectationLanguage | **State:** doing | **Priority:** P0
 > **StoryIdAlias:** US-261129.212225
 > **CreatedAt:** 2026-11-29T21:22:25+08:00
 > **Source:** `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md`
 > **Related Closed Stories:** `US-catddMaintainer-improveProductRequirementAnalysisQuality`, `US-specDeveloper-supportProductRequirementsInSpecFlow`
 > **CaTDD Class:** P0 Functional
 > **Primary Category:** Typical
+
+---
+
+## Active Work Status
+
+- **Status:** OPEN on 2026-11-29 through `/SPEC_openUserStory`.
+- **Execution mode:** `autonomousMode (active)` by explicit developer request after requirements and design were locked.
+- **Branch strategy:** continue on `main`; no dedicated branch was created or switched.
+- **Traceability:** Story ID, StoryIdAlias, CreatedAt, source archive, and all 7 CaTDD-AC identities are preserved from `todoUS/`.
+- **Task plan:** `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory-Tasks.md`.
+- **Requirement review:** `PASS` on 2026-11-29 with advisory severity; findings `REQ-ADV-01..02`.
+- **Design route:** source-only detail revision; architecture is `N/A`.
+- **Detail design:** Rework attempt 1 updated the design on 2026-11-29 with a `PRD-TAIL-*` source-obligation schema, normalized legacy mapping table, one-primary-unit assignment, and 30 atomic TPs (`TP-086..115`) with planned TCs (`TC-089..118`).
+- **Superseded design:** Aggregate `TP-075..085` and planned `TC-078..088` are retained as explicit supersession history and retired before materialization.
+- **Detail-design review:** Re-review `PASS` on 2026-11-29 with advisory severity; `DD-REV-01..04` are resolved.
+- **Test skeletons:** 30 atomic P0 TCs reviewed `PASS`; cardinality, discovery, category order, and source trace are complete.
+- **Test implementation:** Pre-code review `PASS`; 28 meaningful RED, 2 pre-existing GREEN, and 64 retained GREEN.
+- **Product implementation:** `PASS`; all 94 source-contract TCs are GREEN with no blocking product finding.
+- **Post-code test review:** `PASS`; all 30 FEAT/EXP TCs remain aligned and GREEN.
+- **Plan state:** Detail gate locked; orientation `implementation-oriented`, execution `autonomousMode (active)`.
+- **Implementation step commits:** `SPEC_designTests = 26a0bb2`; `SPEC_implTests = f3c8a3a`; `SPEC_implProductCodes = 17f5957`.
+- **Next lifecycle action:** run `SPEC_commitStoryWorks` for the verified story span.
+- **Implementation status:** not started.
 
 ---
 
@@ -427,6 +450,317 @@ question remains.
 | 2 | `SMELL-MODAL` | “Expectation” could mean any statement | Source clarification | Resolved: an EXP is a resolved product obligation; unresolved and non-binding items stay outside the EXP ledger. |
 | 3 | `SMELL-BOUND` | “5W1H” could imply mandatory exhaustive prose | Source request | Resolved: use relevant dimensions and keep HOW only when externally binding. |
 | 4 | `SMELL-BRANCH` | Legacy identity behavior is unspecified | Traceability | Resolved for this scope: no populated in-repo PRD; external migration is deferred and silent rewriting is forbidden. |
+
+---
+
+## Requirement Review
+
+- **Review date:** 2026-11-29
+- **Review result:** `PASS`
+- **Severity:** `advisory`
+- **Intent alignment:** PASS
+- **Story identity and lifecycle trace:** PASS
+- **CaTDD-AC evidence shape:** PASS
+- **Normative and ubiquitous-language check:** PASS within the authorized
+  `slashCommands/**` and `methodPrompts/**` boundary
+- **Story completion conditions:** PASS
+- **Project story ledger parity:** PASS
+- **Next command:** `SPEC_updateMadePlan`
+
+### Requirement Review Findings
+
+1. **REQ-ADV-01 - Plan wording must preserve in-scope guide surfaces:** The task
+   plan's skipped `SPEC_updateUserStory` row says that no authorized
+   `README_UserGuide` surface is in scope, but the story explicitly includes
+   English and Chinese method user guides and AC-Typical-04 covers all
+   applicable `slashCommands/**` and `methodPrompts/**` surfaces. The next
+   `SPEC_updateMadePlan` pass must remove the contradictory wording and expand
+   design/test tasks to include `methodPrompts/README_UserGuide(_ZH).md`,
+   `slashCommands/README_UserGuide(_ZH).md`, and
+   `slashCommands/tests/README_DetailVerifyDesign.md` where CAP/CL terminology
+   remains applicable. This is advisory because the requirement and AC already
+   include those surfaces.
+2. **REQ-ADV-02 - Out-of-scope consumers must remain visibly deferred:** The
+   repository-wide inventory still finds CAP/CL terminology in
+   `.catdd/spec/projectContext.md` and installed `.catdd/` mirrors. These are
+   outside the developer-approved source boundary, but the story, task plan,
+   and closure evidence must not claim a repository-wide or installed-product
+   migration. `SPEC_updateMadePlan` should make their follow-up status explicit
+   before design work begins.
+
+### Review Checks
+
+- [x] Story ID `US-catddMaintainer-normalizePrdFeatureExpectationLanguage`,
+  alias `US-261129.212225`, and `CreatedAt` match the registry.
+- [x] All 7 alias-qualified AC IDs appear once in the story and once in the
+  project ledger.
+- [x] Every AC contains `FROM / GIVEN / WHEN / THEN / COUNTER`.
+- [x] Every `FROM` resolves to at least one declared `EX-*`, `CEX-*`, or
+  `RULE-*` item.
+- [x] Mandatory AC outcomes use `MUST` or `MUST NOT`.
+- [x] P0 Typical, Edge, Misuse, and Fault coverage is present.
+- [x] All six Story Completion Conditions are explicit.
+- [x] The ledger path resolves to this active story and the AC statuses remain
+  `todo`, consistent with not-yet-started implementation.
+- [x] The intentional exclusion of project context and installed mirrors is
+  accepted as a non-blocking deferral, subject to `REQ-ADV-02`.
+
+---
+
+## Detail Design Review
+
+- **Review date:** 2026-11-29
+- **Review result:** `REVISE`
+- **Severity:** `blocking`
+- **Rework route:** `SPEC_updateDetailDesign`
+- **Attempt:** `1 of 3`
+- **Next bookkeeping command:** `SPEC_updateMadePlan`
+- **Test design:** blocked until a revised detail design passes review
+
+### Detail Design Review Findings
+
+1. **DD-REV-01 - Aggregate test points violate atomic discovery:** In
+   `slashCommands/tests/README_DetailVerifyDesign.md`, `TP-080` combines an
+   unknown-FEAT rejection with per-EXP-story rejection, unrelated-content
+   exclusion, and living-PRD immutability. `TP-076`, `TP-077`, `TP-082`,
+   `TP-083`, `TP-084`, and `TP-085` similarly bundle multiple independently
+   observable conditions. `TP-080` also routes an unknown/retired FEAT
+   rejection through `Typical` despite the failure belonging to the
+   misuse/fault lens. Each TP MUST describe one specific condition and
+   observable obligation, have exactly one owning AC and one covering TC, and
+   use the category matching that condition.
+2. **DD-REV-02 - TP primary-unit ownership contradicts itself:** The Submodule
+   Verification Strategy lists `TP-077` as owned by the Template unit and
+   `TP-083..084` as owned by the Method contract, while the per-TP support
+   table assigns `TP-077` to Command contracts and `TP-083` to Command
+   contracts. Every TP MUST name one primary verification unit consistently
+   across both tables; supporting surfaces MUST remain secondary.
+3. **DD-REV-03 - Source-conservation schema is not complete enough to test:**
+   The detail design requires raw obligations to map to EXP identities,
+   unresolved issues, approved exclusions/deferrals, non-binding candidates,
+   or alternate owners, but it does not define one authoritative source-ledger
+   row schema or its allowed disposition values. The existing Tail Rule Ledger
+   enum is insufficient. The design MUST define stable source-row identity,
+   source evidence, EXP links, non-EXP disposition, owner/question/candidate
+   reference, and the conservation count used by the contract test.
+4. **DD-REV-04 - Legacy migration aliases have no testable storage contract:**
+   The design forbids silent CAP/CL rewriting and requires legacy identities
+   to survive migration, but the Feature and Expectation records define no
+   field that stores a legacy alias, provenance, retirement mapping, or
+   migration-owner reference. The design MUST define where allowed aliases
+   live, their normalized format, uniqueness constraints, and how
+   `reconcile_delta` preserves rather than reuses historical identities.
+
+### Review Checks
+
+- [x] Story, source issue, task plan, and registered identity agree.
+- [x] All 7 ACs have explicit FEAT/EXP design intent.
+- [x] The Feature, Expectation, expectation-type, and 5W1H field model is
+  explicit.
+- [x] Source conservation remains a stated invariant.
+- [x] One current FEAT is constrained to one story with relevant EXP trace.
+- [x] Architecture is correctly `N/A` for this source-only design.
+- [x] `README_DetailVerifyDesign.md` exists and contains a behavior inventory,
+  discovery ledger, and Discovery Gate report.
+- [x] All proposed TPs have `UnitTesting`, `mockSysRtm`, one planned TC, and a
+  registered owning AC.
+- [ ] TP atomicity and category routing are acceptable.
+- [ ] Every TP has one consistent primary verification unit.
+- [ ] Source-ledger and legacy-alias schemas are complete enough for focused
+  TCs.
+
+### Detail-Design Rework Attempt 1
+
+| Finding | Status | Changed evidence |
+| --- | --- | --- |
+| `DD-REV-01` | Verified by re-review | Aggregate `TP-075..085` are retained as `EXCLUDED`; `TP-086..115` define 30 one-condition TPs with one planned TC each and category-correct unknown-FEAT/mutation routing |
+| `DD-REV-02` | Verified by re-review | Each active TP has exactly one primary verification unit; the submodule strategy and supporting-surface tables now agree |
+| `DD-REV-03` | Verified by re-review | Added the `PRD-TAIL-*` source-obligation schema with seven dispositions, disposition-specific targets, per-row conservation count, and exact-total invariant |
+| `DD-REV-04` | Verified by re-review | Added append-only Legacy Identity Mapping rows keyed by `(Legacy ID, Alias Revision)` with uniqueness, provenance, retirement lineage, canonical-only story input, and `reconcile_delta` rules |
+
+**Gate:** This interim gate was satisfied by the re-review below.
+
+---
+
+## Detail Design Re-review
+
+- **Review date:** 2026-11-29
+- **Review result:** `PASS`
+- **Severity:** `advisory`
+- **Attempt:** re-review after rework attempt `1 of 3`
+- **Resolved findings:** `DD-REV-01..04`
+- **Next command:** `SPEC_updateMadePlan`
+- **Test design:** enabled only after the plan update locks the design gate and
+  expands concrete AC/TP/TC slices
+
+### Re-review Findings
+
+1. **DD-ADV-01 - Qualify review identifiers in downstream references:** The
+   detailed design retains predecessor finding IDs with the same
+   `DD-REV-*` shape. Future test and closure evidence SHOULD use
+   `US-261129.212225-<finding-id>` when referring to this story's findings.
+   The current story-scoped context is unambiguous, so this is advisory.
+2. **DD-ADV-02 - Preserve the consumer deferral:** Project context and installed
+   mirrors still use CAP/CL. They remain explicitly outside this source-only
+   story and MUST NOT be reported as migrated by this implementation.
+
+### Re-review Checks
+
+- [x] FEAT/EXP is the only canonical product hierarchy.
+- [x] EXP ownership, expectation types, and relevant 5W1H are explicit.
+- [x] The `PRD-TAIL-*` source ledger has a testable schema, complete
+  disposition-specific references, and an exact conservation total.
+- [x] Legacy aliases have an append-only, revisioned mapping schema with
+  uniqueness, provenance, retirement, and reconciliation rules.
+- [x] One selected FEAT produces one story that traces only relevant EXPs.
+- [x] All 7 active ACs have complete TP coverage.
+- [x] All 30 active TPs are atomic, uniquely identified, category-routed, and
+  assigned exactly one primary verification unit and one planned TC.
+- [x] Aggregate `TP-075..085` and planned `TC-078..088` are retained as
+  supersession history and are not active coverage.
+- [x] Test scope is correctly `UnitTesting / mockSysRtm`; no runtime promotion
+  is required.
+- [x] Architecture is correctly `N/A`; no approved runtime or module boundary
+  is changed.
+- [x] API/schema, failure behavior, source conservation, migration identity, and
+  AC-to-skeleton readiness are explicit.
+- [x] No sensitive credential, destructive tool, or unapproved sandbox
+  behavior is introduced by this source-only contract change.
+
+### EPIC Dispositions
+
+| Dimension | Disposition | Evidence |
+| --- | --- | --- |
+| `E3 Verifiable` | `satisfied` | 7 ACs map to 30 atomic TPs and 30 planned TCs with source-backed oracles |
+| `P1 Dependency Control` | `satisfied` | Source, command, template, guide, detail-verification, migration, and test dependencies are explicit |
+| `P2 Complete` | `satisfied` | P0 Typical, Edge, Misuse, and Fault coverage is complete for the declared scope |
+| `I2 Consistent` | `satisfied` | FEAT/EXP, source-ledger, TP ownership, and legacy-alias semantics are internally consistent |
+| `I3 Comprehensible` | `satisfied` | Data schemas, mapping rules, failure behavior, and trace tables are explicit |
+| `C2 Implementation Planning` | `satisfied` | The next plan update can expand `TC-089..118` without changing design meaning |
+
+### Cross-Artifact Semantic-Delta Matrix
+
+| Source Obligation | Story / Guide | ArchDesign / UbiLang | DetailDesign / DetailVerifyDesign | Test Design Skeleton | ImplTest Body | Gate Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| `US-261129.212225-AC-Typical-01` | `KEPT` | `N/A` | `DETAILED`: `TP-086..090` | Pending `TC-089..093` | Pending | `PASS` |
+| `US-261129.212225-AC-Typical-02` | `KEPT` | `N/A` | `DETAILED`: `TP-091..094` | Pending `TC-094..097` | Pending | `PASS` |
+| `US-261129.212225-AC-Typical-03` | `KEPT` | `N/A` | `DETAILED`: `TP-095..099` | Pending `TC-098..102` | Pending | `PASS` |
+| `US-261129.212225-AC-Typical-04` | `KEPT` | `N/A` | `DETAILED`: `TP-100..102` | Pending `TC-103..105` | Pending | `PASS` |
+| `US-261129.212225-AC-Edge-01` | `KEPT` | `N/A` | `DETAILED`: `TP-103..107` | Pending `TC-106..110` | Pending | `PASS` |
+| `US-261129.212225-AC-Misuse-01` | `KEPT` | `N/A` | `DETAILED`: `TP-108..111` | Pending `TC-111..114` | Pending | `PASS` |
+| `US-261129.212225-AC-Fault-01` | `KEPT` | `N/A` | `DETAILED`: `TP-112..115` | Pending `TC-115..118` | Pending | `PASS` |
+
+**Gate:** Detail design is approved for implementation planning. Test skeletons
+remain pending until `SPEC_updateMadePlan` locks this gate and expands the
+`TC-089..118` execution slices.
+
+---
+
+## Test Implementation Review (Pre-Code)
+
+- **Review date:** 2026-11-29
+- **Review result:** `PASS`
+- **Severity:** `advisory`
+- **Implemented TCs:** `TC-089..118`
+- **Verified RED:** 28 TCs fail on missing FEAT/EXP product/source behavior.
+- **Pre-existing GREEN:** `TC-100` and `TC-102` verify PRD non-mutation and
+  unrelated-content exclusion behaviors that already exist.
+- **Verification:** `SUMMARY: passed=66 failed=28`
+- **Next command:** `SPEC_updateMadePlan`, then `SPEC_commitStepWorks`
+
+### Test Review Findings
+
+No implementation-skeleton drift and no blocking test defect was found.
+
+### Test Review Checks
+
+- [x] All 30 implemented tests preserve their US/AC/TP/TC metadata and trace
+  rows.
+- [x] Every implemented test has `SETUP`, `BEHAVIOR`, `VERIFY`, and `CLEANUP`.
+- [x] Key oracles use `VERIFY_KEYPOINT` checks.
+- [x] P0 category order is Typical, Edge, Misuse, Fault.
+- [x] The 28 RED results fail on absent FEAT/EXP contract behavior rather than
+  missing fixtures, syntax errors, or environment failures.
+- [x] The two green results cover already-implemented regression obligations and
+  remain valid.
+- [x] `product_requirements_contract_readme.md` contains grounded Purpose,
+  Status, Covered, and Manual sections using the builtin fallback because the
+  `test-case-with-readme` skill is unavailable in this session.
+- [x] The full suite retains all 64 predecessor GREEN tests.
+
+---
+
+## Product Code Review
+
+- **Review date:** 2026-11-29
+- **Review result:** `PASS`
+- **Severity:** `advisory`
+- **Verification:** `SUMMARY: passed=94 failed=0`
+- **Next command:** `SPEC_updateMadePlan`, then post-code
+  `SPEC_reviewImplTests`
+
+### Correctness
+
+The method, PRD template, Product Requirements analysis command, selected
+FEAT-to-story handoff, companion command references, and bilingual guides use
+the same FEAT/EXP model. All 30 new TCs pass, and the 64 predecessor TCs remain
+GREEN.
+
+### Traceability
+
+- `TP-086..090` / `TC-089..093` -> `AC-Typical-01`
+- `TP-091..094` / `TC-094..097` -> `AC-Typical-02`
+- `TP-095..099` / `TC-098..102` -> `AC-Typical-03`
+- `TP-100..102` / `TC-103..105` -> `AC-Typical-04`
+- `TP-103..107` / `TC-106..110` -> `AC-Edge-01`
+- `TP-108..111` / `TC-111..114` -> `AC-Misuse-01`
+- `TP-112..115` / `TC-115..118` -> `AC-Fault-01`
+
+### Minimality
+
+Changes are limited to the authorized `methodPrompts/**` and
+`slashCommands/**` source surfaces plus lifecycle artifacts. No installer,
+adapter, `agentSkills/`, `codeAgents/`, extension, or unrelated project
+documentation was changed.
+
+### Findings
+
+No blocking product-code finding remains.
+
+1. **PROD-ADV-01 - Preserve accepted consumer deferral:** Project context and
+   installed `.catdd/` mirrors still use CAP/CL by design. This story MUST NOT
+   claim they were migrated.
+2. **PROD-ADV-02 - Keep `PAM` follow-up separate:** The pre-existing
+   Persona/Actor-versus-Volere acronym collision remains documented as a
+   separate follow-up candidate and does not affect FEAT/EXP acceptance.
+
+---
+
+## Test Implementation Review (Post-Code)
+
+- **Review date:** 2026-11-29
+- **Review result:** `PASS`
+- **Severity:** `advisory`
+- **Verification:** `SUMMARY: passed=94 failed=0`
+- **FEAT/EXP TCs:** `TC-089..118` all `🟢 GREEN/PASSED`
+- **Next command:** `SPEC_updateMadePlan`, then `SPEC_commitStepWorks`
+
+### Findings
+
+No blocking test-alignment finding remains.
+
+### Post-Code Checks
+
+- [x] Every FEAT/EXP TC remains aligned with its owning AC and TP.
+- [x] All four-phase sections remain intact.
+- [x] Green status markers match the executed 94/0 result.
+- [x] No unresolved RED, ISSUES, or BLOCKED marker remains.
+- [x] The two pre-existing GREEN tests remain covered after implementation.
+- [x] The companion test README reports the final suite and manual command.
+- [x] P0 ordering remains Typical, Edge, Misuse, Fault.
+- [x] Assertions exercise the actual source contract rather than mock echoes.
+- [x] The `test-case-with-readme` skill is unavailable in this session, so its
+  builtin Purpose/Status/Covered/Manual gates were applied successfully.
 
 ---
 

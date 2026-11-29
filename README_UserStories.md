@@ -8,7 +8,7 @@ This file is the project-level ledger for SpecCoding user story lifecycle state 
 
 | Story ID | StoryIdAlias | CreatedAt (UTC+08:00) | Authoritative Story / AC Source | Source IDs / Revision | Parent / Supersession |
 | --- | --- | --- | --- | --- | --- |
-| `US-catddMaintainer-normalizePrdFeatureExpectationLanguage` | `US-261129.212225` | `2026-11-29T21:22:25+08:00` | `.catdd/spec/todoUS/20261129-normalize-prd-feature-expectation-language-UserStory.md` | `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md` | Terminology successor to the closed Product Requirements quality stories |
+| `US-catddMaintainer-normalizePrdFeatureExpectationLanguage` | `US-261129.212225` | `2026-11-29T21:22:25+08:00` | `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md` | `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md` | Terminology successor to the closed Product Requirements quality stories |
 | `US-catddMaintainer-refreshBeyondXyzSpecChapterFromRefDocs` | `US-261129.170042` | `2026-11-29T17:00:42+08:00` | `.catdd/spec/todoUS/20261129-deeply-refresh-beyondxyzspec-chapter05-UserStory.md` | `.catdd/spec/analyzedNews/20261129-deep-refresh-action-chapters04-05-refdocs-Issue.md` | Chapter 05 sibling after Candidate-A split |
 | `US-catddMaintainer-refreshClassicSweChapterFromRefDocs` | `US-261129.170031` | `2026-11-29T17:00:31+08:00` | `.catdd/spec/todoUS/20261129-deeply-refresh-classicswe-chapter04-UserStory.md` | `.catdd/spec/analyzedNews/20261129-deep-refresh-action-chapters04-05-refdocs-Issue.md` | Chapter 04 sibling after Candidate-A split |
 | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `US-261129.110338` | `2026-11-29T11:03:38+08:00` | `.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md` | `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md` | Bilingual `CaTDD in Action` book synchronization and direct PDF regeneration |
@@ -28,7 +28,7 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 
 | Story ID | Title | State | Source | Trace Link |
 | --- | --- | --- | --- | --- |
-| `US-catddMaintainer-normalizePrdFeatureExpectationLanguage` (`US-261129.212225`) | Normalize Living PRD language to `PRD-FEAT-*` / `PRD-EXP-*` with 5W1H expectations | `TODO` | `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md` | `.catdd/spec/todoUS/20261129-normalize-prd-feature-expectation-language-UserStory.md` |
+| `US-catddMaintainer-normalizePrdFeatureExpectationLanguage` (`US-261129.212225`) | Normalize Living PRD language to `PRD-FEAT-*` / `PRD-EXP-*` with 5W1H expectations | `DOING` | `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md` | `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md` |
 | `US-catddMaintainer-refreshClassicSweChapterFromRefDocs` (`US-261129.170031`) | Deeply refresh `applyClassicSWE` from the classical reference corpus | `TODO` | `.catdd/spec/analyzedNews/20261129-deep-refresh-action-chapters04-05-refdocs-Issue.md` | `.catdd/spec/todoUS/20261129-deeply-refresh-classicswe-chapter04-UserStory.md` |
 | `US-catddMaintainer-refreshBeyondXyzSpecChapterFromRefDocs` (`US-261129.170042`) | Deeply refresh `beyondXyzSpec` from post-LLM and Agentic SWE references | `TODO` | `.catdd/spec/analyzedNews/20261129-deep-refresh-action-chapters04-05-refdocs-Issue.md` | `.catdd/spec/todoUS/20261129-deeply-refresh-beyondxyzspec-chapter05-UserStory.md` |
 | `US-catddMaintainer-syncBilingualActionBookAndPdfs` (`US-261129.110338`) | Synchronize the five-chapter English/Chinese CaTDD in Action book and generate fresh PDFs | `DONE` | `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md` | `.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md` |
@@ -57,9 +57,9 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 
 ## Active Story
 
-```text
-None
-```
+| Story ID | StoryIdAlias | State | Branch Strategy | Task Plan |
+| --- | --- | --- | --- | --- |
+| `US-catddMaintainer-normalizePrdFeatureExpectationLanguage` | `US-261129.212225` | `OPEN` | `main` | `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory-Tasks.md` |
 
 ## CaTDD-AC Ledger
 
@@ -161,15 +161,15 @@ ACs: Chapter 04 (`Typical` 5, `Edge` 1, `Misuse` 1, `Fault` 1) and Chapter 05
 (`Typical` 6, `Edge` 1, `Misuse` 1, `Fault` 1). The method/command refinement
 harvest remains a deferred post-refresh candidate rather than an active story.
 
-The Living PRD terminology story adds 7 TODO ACs (`Typical` 4, `Edge` 1,
+The Living PRD terminology story adds 7 active ACs (`Typical` 4, `Edge` 1,
 `Misuse` 1, `Fault` 1) for the atomic FEAT/EXP producer-consumer contract.
 
 ## Lifecycle Links
 
 - Pending inbox: `.catdd/spec/pendingNews/`
 - Analyzed archive: `.catdd/spec/analyzedNews/20261129-replace-prd-cap-cl-with-feat-exp-5w1h-Issue.md`, `.catdd/spec/analyzedNews/20261129-deep-refresh-action-chapters04-05-refdocs-Issue.md`, `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md`, `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md`, `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`, `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md`, `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md`
-- Todo queue: `.catdd/spec/todoUS/20261129-normalize-prd-feature-expectation-language-UserStory.md`, `.catdd/spec/todoUS/20261129-deeply-refresh-classicswe-chapter04-UserStory.md`, `.catdd/spec/todoUS/20261129-deeply-refresh-beyondxyzspec-chapter05-UserStory.md`, `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md`
-- Active story: none
+- Todo queue: `.catdd/spec/todoUS/20261129-deeply-refresh-classicswe-chapter04-UserStory.md`, `.catdd/spec/todoUS/20261129-deeply-refresh-beyondxyzspec-chapter05-UserStory.md`, `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md`
+- Active story: `.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md`
 - Closed story: `.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md`, `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md`, `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md`
 - Closed tasks: `.catdd/spec/doneUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory-Tasks.md`
 - Aborted archive: `.catdd/spec/abortUS/20260830-utCodeAgentCLI-partial-closure-reconciliation-UserStory.md`
