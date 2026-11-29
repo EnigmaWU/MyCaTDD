@@ -8,6 +8,7 @@ This file is the project-level ledger for SpecCoding user story lifecycle state 
 
 | Story ID | StoryIdAlias | CreatedAt (UTC+08:00) | Authoritative Story / AC Source | Source IDs / Revision | Parent / Supersession |
 | --- | --- | --- | --- | --- | --- |
+| `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `US-261129.110338` | `2026-11-29T11:03:38+08:00` | `.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md` | `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md` | Bilingual `CaTDD in Action` book synchronization and direct PDF regeneration |
 | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `US-261128.162112` | `2026-11-28T16:21:12+08:00` | `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md` | `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md` | Successor refinement to the closed living-PRD command story; does not reopen it |
 | `US-specDeveloper-supportProductRequirementsInSpecFlow` | `US-261118.221254` | `2026-11-18T22:12:54+08:00` | `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md` | `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md` | Living PRD root (`README_ProductRequirements.md` + configurable path) and selected `PRD-CAP-*` to `SPEC_analyzeFeature` story handoff |
 | `US-vscodeDeveloper-manageCatddAndViewStatusInVscode` | `US-261115.105903` | `2026-11-15T10:59:03+08:00` | `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md` | `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md` (`plugExtentions/VSCode:v0.1`) | Initial `v0.1` walking skeleton for `plugExtentions/VSCode/` |
@@ -24,6 +25,7 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 
 | Story ID | Title | State | Source | Trace Link |
 | --- | --- | --- | --- | --- |
+| `US-catddMaintainer-syncBilingualActionBookAndPdfs` (`US-261129.110338`) | Synchronize the five-chapter English/Chinese CaTDD in Action book and generate fresh PDFs | `DOING` | `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md` | `.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md` |
 | `US-vscodeDeveloper-manageCatddAndViewStatusInVscode` (`US-261115.105903`) | CaTDD VS Code Extension `v0.1` walking skeleton (`install/update/diagnose` + `SPEC/TEST/HARNESS` status) | `TODO` | `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md` | `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md` |
 
 ### SUSPENDED Stories
@@ -50,7 +52,12 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 ## Active Story
 
 ```text
-None
+US-catddMaintainer-syncBilingualActionBookAndPdfs
+Alias: US-261129.110338
+Path: .catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md
+State: DOING
+Execution mode: manualMode
+Branch: pending developer decision
 ```
 
 ## CaTDD-AC Ledger
@@ -105,8 +112,18 @@ None
 | `US-261128.162112-AC-Misuse-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-09`, `RULE-06`, `RULE-11` | A Misuse or Failure candidate is proposed | Candidate is checked against product evidence, project context, and architecture boundaries | `MUST` require grounded evidence and the correct SUT owner or route/exclude the candidate | Attaching an ungrounded or wrong-SUT candidate to the selected feature MUST NOT occur | `done` | `product_requirements_contract.sh`; suite `64/64 GREEN`; commit `c5de285` |
 | `US-261128.162112-AC-Fault-01` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `CEX-01`, `RULE-02`, `RULE-04`, `RULE-06`, `RULE-08` | A quality check, tail disposition, hidden-assumption owner, or Pink Question remains unresolved | The analyzer evaluates PRD completeness | `MUST` preserve every gap and MUST NOT claim complete analysis or ready functionality | A fully dispositioned PRD with no blocking question may complete normally | `done` | `product_requirements_contract.sh`; suite `64/64 GREEN`; commit `c5de285` |
 | `US-261128.162112-AC-Fault-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `CEX-05`, `RULE-12` | Required command, method, template, or contract-test surfaces drift or reach a prohibited path | The local source contract executes | `MUST` fail observably, name the missing or contradictory requirement, and block story closure | A synchronized, in-scope source set may pass | `done` | `product_requirements_contract.sh`; suite `64/64 GREEN`; commit `c5de285` |
+| `US-261129.110338-AC-Typical-01` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-01`, `RULE-01` | Current English book and latest `methodPrompts`/`slashCommands` sources | Maintainer updates English chapters 01–03 | `MUST` contain the confirmed five-chapter order, with chapters 01–03 sourced from current method/command contracts and no stale unfinished CLI content | Stale command names or six-chapter structure MUST NOT be accepted | `todo` | Planned source and PDF contract checks |
+| `US-261129.110338-AC-Typical-02` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-02`, `RULE-03`, `RULE-05` | Final English Markdown and six-file Chinese source | Maintainer translates and synchronizes the Chinese source | `MUST` match five chapters, remove active async chapter, renumber to 04/05, and use accurate idiomatic Chinese from final English | Retaining six chapters, stale numbering, independent research drift, or incomprehensible literal translation MUST NOT be accepted | `todo` | Planned source parity and translation-quality review |
+| `US-261129.110338-AC-Typical-03` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-03`, `EX-04`, `RULE-04` | Both Markdown sources pass validation | Maintainer generates PDFs | `MUST` generate each PDF from its corresponding Markdown with searchable text, five chapters, links, code blocks, pagination, and Chinese glyph coverage | PDF-as-source, copied old content, or truncated output MUST NOT be accepted | `todo` | Planned PDF render checks |
+| `US-261129.110338-AC-Typical-04` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-02`, `EX-04`, `RULE-05` | Final English and Chinese Markdown | Maintainer compares editions | `MUST` align chapters, heading hierarchy, links, code examples, identifiers, and semantic coverage | Dropped sections, changed order, or divergent technical instructions MUST NOT occur | `todo` | Planned parity review |
+| `US-261129.110338-AC-Typical-05` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-05`, `EX-06`, `RULE-02`, `RULE-10` | Final English chapters 04–05 and current `refDocs` | Maintainer refreshes ClassicalSWE and post-LLM/Agentic SWE claims | Chapter 04 MUST represent concepts/methods established before 2023 that do not depend on LLM/Agent concepts and SHOULD use all relevant classical PDFs under `refDocs/pdfs/`; chapter 05 MUST represent post-LLM Spec-Driven, AI-native, and Agentic SWE and SHOULD use relevant modern refs | Treating LLM/Agent-dependent material as ClassicalSWE, omitting a relevant classical PDF without a justified exclusion, or inventing citations MUST NOT be accepted | `todo` | Planned reference trace review |
+| `US-261129.110338-AC-Edge-01` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `EX-02`, `RULE-03`, `RULE-05` | Chinese translation needs natural idiom | Maintainer translates final English | Translation MUST be accurate and idiomatic while preserving structure and technical meaning; prose MAY adapt naturally | Structural divergence or unreadable literal translation MUST NOT be accepted | `todo` | Planned parity and Chinese quality review |
+| `US-261129.110338-AC-Misuse-01` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `CEX-01`, `RULE-05` | An edit reintroduces async or unfinished CLI content | Book update or PDF render is prepared | `MUST` reject it from the active five-chapter edition | Authorized future material after implementation MAY be added through a separate update | `todo` | Planned source/PDF exclusion checks |
+| `US-261129.110338-AC-Misuse-02` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `CEX-01`, `RULE-03`, `RULE-06` | Stale PDFs exist before Markdown synchronization | Contributor attempts to publish old PDFs or derive Markdown from them | `MUST` reject PDF as source or stale publication | Final Markdown-derived PDFs MUST be accepted | `todo` | Planned provenance checks |
+| `US-261129.110338-AC-Fault-01` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `CEX-03`, `RULE-07` | Markdown finalized but renderer unavailable or render fails | PDF generation is attempted | `MUST` preserve prior accepted PDFs, remove partial output, and report the prerequisite | Successful atomic replacement MAY occur after validation | `todo` | Planned failure-injection check |
+| `US-261129.110338-AC-Fault-02` | `US-catddMaintainer-syncBilingualActionBookAndPdfs` | `CEX-02`, `RULE-08` | Chapter count, names, numbering, files, or exclusions are invalid | Pre-render validation runs | `MUST NOT` proceed to PDF replacement and MUST identify the mismatch | Valid five-chapter sources MAY proceed | `todo` | Planned source gate check |
 
-New story AC total: 11 verified (`Typical` 4, `Edge` 3, `Misuse` 2,
+The closed PRD-analysis story has 11 verified ACs (`Typical` 4, `Edge` 3, `Misuse` 2,
 `Fault` 2). The closed predecessor retains 15 verified ACs and 4 superseded
 identities. Verification traces naming files under `scripts/` are read-only
 evidence references; stories do not authorize modifying those files. Executable
@@ -114,12 +131,15 @@ source-contract UnitTesting is authorized only through
 `slashCommands/tests/product_requirements_contract.sh`; SysTesting and
 product-runtime behavior remain deferred.
 
+The new book-sync story has 10 active ACs (`Typical` 5, `Edge` 1, `Misuse` 2,
+`Fault` 2).
+
 ## Lifecycle Links
 
 - Pending inbox: `.catdd/spec/pendingNews/`
-- Analyzed archive: `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md`, `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`, `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md`, `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md`
+- Analyzed archive: `.catdd/spec/analyzedNews/20261129-sync-action-books-five-chapter-current-catdd-Issue.md`, `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md`, `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`, `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md`, `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md`
 - Todo queue: `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md`
-- Active story: none
+- Active story: `.catdd/spec/doingUS/20261129-sync-action-book-five-chapter-current-catdd-UserStory.md`
 - Closed story: `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md`, `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md`
 - Closed tasks: `.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory-Tasks.md`
 - Aborted archive: `.catdd/spec/abortUS/20260830-utCodeAgentCLI-partial-closure-reconciliation-UserStory.md`

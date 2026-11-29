@@ -1,4 +1,4 @@
-# 06 beyondXyzSpec
+# 05 beyondXyzSpec
 
 ## 规格驱动开发现状
 
@@ -13,6 +13,19 @@ LLM 时代已催生出三个主要的规格驱动开发开源方案。它们共�
 | **测试方法论** | 未嵌入 | 未嵌入 | **嵌入** — UT P0/P1/P2 配合 TDD |
 
 本章审视三者，并阐释 CaTDD 的双流架构——SPEC 生命周期 + UT 验证——为何超越了独立规格驱动工具所能提供的范畴。
+
+## 5W1H 一览
+
+| 问题 | 回答 |
+|---|---|
+| **Who（谁）** | 选择或组合规格驱动工作流的团队 |
+| **What（做什么）** | 比较文档中心、变更中心、用户故事中心工作流，并考察 CaTDD 验证 |
+| **When（何时）** | 为新项目或既有项目选择工作流时 |
+| **Where（在哪里）** | 规格制品、生命周期命令、设计来源与验证证据之间 |
+| **Why（为什么）** | 区分“规划变更”和“证明行为” |
+| **How（怎么做）** | 比较工作流中心、生命周期、证据和关卡，并回到规范来源验证 CaTDD 细节 |
+
+当前 CaTDD 语义以 `methodPrompts/` 为准；生命周期契约位于 `slashCommands/flows/Px-SpecFlow.md`，类别验证由 P0/P1/P2 流程承载。
 
 ---
 
@@ -349,6 +362,16 @@ Spec Kit 和 OpenSpec 都是有价值的工具，它们解决了规格优先的�
 
 5. **它按领域重要性分类验证。** P0 测试你的核心域（使你的业务独特的内容）。P1 测试你的架构。P2 测试你的质量属性。这是 DDD 的战略设计应用于验证——它告诉 LLM 不仅要"测试这个"，还要"测试这个，因为它对业务至关重要"。
 
+CaTDD 位于 post-LLM、AI-native 与 Agentic 软件工程交汇处：它以来源支撑的验证证据保持规格可执行。模型或编码 agent 可以加速实现，但“规格 → 行为 → 证据”的链路必须继续显式且可审查。
+
+### 同一个缺陷，三种工具
+
+同一个缺陷在三种工作流中会得到不同侧重：Spec Kit 组织需求、计划与任务；OpenSpec 组织变更、规格与归档；CaTDD 将来源规则连接到 TP、oracle、TC 与 RED/GREEN 证据。
+
+### CaTDD 增加了什么
+
+CaTDD 增加单一发现账本、显式类别路由、每个 TP 的唯一 TC 覆盖、测试级别与作用域声明，以及故事、设计和验证制品之间的稳定追溯。
+
 ### 规格驱动堆栈
 
 将它们看作规格驱动开发堆栈的层次：
@@ -373,3 +396,73 @@ Spec Kit 和 OpenSpec 运行在中间层——它们结构化构建什么。CaTD
 但如果你只能选一个，必须在"知道构建什么"和"知道构建出来的东西是正确的"之间做出选择——CaTDD 给了你不同于任何单独的规格优先工具的验证保证。
 
 > **Comments is Verification Design. LLM Generates Code. Iterate Forward Together.**
+
+## 使用示例
+
+选择工作流前，先确认它是否能把“构建什么”连接到可执行的“如何证明”。本仓库从以下入口开始：
+
+```bash
+sed -n '1,180p' methodPrompts/README.md
+sed -n '1,220p' slashCommands/flows/Px-SpecFlow.md
+```
+
+随后以 `SPEC_importProductRequire`/`SPEC_analyzeProductRequire` 维护活动 PRD，以 `SPEC_analyzeFeature` 选择一个能力建立用户故事，再进入 CaTDD 的 P0→P3 验证流程。
+
+以下结构化代码示例与英文版保持一致：
+```
+   Spec Kit    centers on documents   spec.md → plan.md → tasks.md
+   OpenSpec    centers on changes     changes/<change-name>/
+   CaTDD       centers on the story   pendingNews → todoUS → doingUS → doneUS
+```
+```
+constitution.md  →  spec.md  →  plan.md  →  tasks.md  →  implement
+```
+```
+   .specify/memory/constitution.md     rules for every decision
+   specs/001-feature/spec.md           what and why
+   specs/001-feature/plan.md           how
+   specs/001-feature/tasks.md          in what order
+```
+```
+/speckit.constitution   — Create project governing principles
+/speckit.specify        — Define WHAT to build (requirements, user stories)
+/speckit.clarify        — Clarify underspecified areas (required before plan)
+/speckit.plan           — Define HOW to build (tech stack, architecture)
+/speckit.tasks          — Break plan into actionable tasks with dependencies
+/speckit.analyze        — Cross-artifact consistency & coverage analysis
+/speckit.checklist      — Generate quality checklists ("unit tests for English")
+/speckit.implement      — Execute all tasks to build the feature
+```
+```
+   constitution → spec → plan → tasks → implement → code
+                                                      ▲
+                                                      └── the spec's job ends here
+```
+```
+   Spec Kit idea                  CaTDD home
+   ─────────────                  ──────────
+   constitution            →      .catdd/spec/projectContext.md
+   spec.md (what/why)      →      User Story + CaTDD-AC
+   plan.md (how)           →      README_* design docs
+   tasks.md                →      *-UserStory-Tasks.md
+```
+```
+  openspec/changes/add-dark-mode/
+  ├── proposal.md   — WHY we're doing this, WHAT is changing
+  ├── specs/        — Requirements and scenarios
+  ├── design.md     — Technical approach
+  └── tasks.md      — Implementation checklist
+```
+```
+/opsx:propose "add-dark-mode"    — Creates proposal + specs + design + tasks in one step
+/opsx:apply                       — Implements all tasks
+/opsx:archive                     — Moves to archive, updates specs
+```
+```
+/opsx:new          — Create a new change with guiding context
+/opsx:continue     — Resume work on the active change
+/opsx:ff           — Fast-forward through quick tasks
+/opsx:verify       — Verify implementation against specs
+/opsx:bulk-archive — Archive multiple completed changes at once
+/opsx:onboard      — Walk through the system with guided exploration
+```

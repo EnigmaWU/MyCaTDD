@@ -10,6 +10,19 @@
 
 在传统开发中，设计存在于独立的文档中，一旦代码发生变化，这些文档就会过时。在 CaTDD 中，设计以结构化注释的形式**存在于测试文件**中，随代码一起演进。注释不是文档——它们就是验证规约。
 
+## 5W1H 一览
+
+| 问题 | 回答 |
+|---|---|
+| **Who（谁）** | 使用 CaTDD 的开发者与兼容的 CodeAgent |
+| **What（做什么）** | 以注释作为验证设计，并通过 US/AC/TP/TC 链路组织可执行证据 |
+| **When（何时）** | 当行为具有可观察结果、边界、误用分支或故障语义时 |
+| **Where（在哪里）** | 测试文件中的活注释，并在需要时引用项目级规格与设计 |
+| **Why（为什么）** | 让需求、验证意图、执行结果和实现保持在同一条可审阅链路中 |
+| **How（怎么做）** | 先发现来源行为，再分类、设计骨架、确认 RED，并实现最小 GREEN 代码 |
+
+CaTDD 的当前语义以 `methodPrompts/` 为准；命令行仅编排这些语义，并以 `slashCommands/` 中的可移植契约为入口。
+
 ### "评论即设计"（Comment-alive）的含义
 
 "评论即设计"是 CaTDD 的定义性创新，它有四个维度：
@@ -81,7 +94,7 @@ MyCaTDD 将 CaTDD 方法论组织为四个层级，每个层级职责清晰：
 │     输入/输出传递、工具中立的执行                      │
 ├─────────────────────────────────────────────────────┤
 │ [3] codeAgents          — 智能执行                    │
-│     utCodeAgentCLI（单元测试）、specCodeAgentCLI       │
+│     utCodeAgentCLI（单元测试执行）                     │
 │     规划、追踪收集、反思循环                           │
 ├─────────────────────────────────────────────────────┤
 │ [4] agentSkills         — 可复用能力包                │
@@ -118,21 +131,15 @@ MyCaTDD 将 CaTDD 方法论组织为四个层级，每个层级职责清晰：
 
 - **`kits/` 下的套件文档** — Px-HarnessKits 将运维性的 `HARNESS_*` 工具点命令分组，用于维护 CaTDD 源码、适配器、执行、诊断与补丁回写安全，不要求严格的生命周期顺序。
 
-- **命令模板** — `UT_slashCommandTemplate.md` 和 `SPEC_slashCommandTemplate.md` 确保每个命令遵循相同的 Command Header / CoT Pattern / WHO / WHAT / WHEN / WHERE / WHY / HOW / Input Contract / Output Contract / CodeAgent Compatibility 结构；SPEC 模板额外包含 Subagent Recommendation。
+- **命令模板** — `TEST_slashCommandTemplate.md` 和 `SPEC_slashCommandTemplate.md` 确保每个命令遵循相同的 Command Header / CoT Pattern / WHO / WHAT / WHEN / WHERE / WHY / HOW / Input Contract / Output Contract / CodeAgent Compatibility 结构；SPEC 模板额外包含 Subagent Recommendation。
 
 - **`commands/` 下的具体命令文件** — 三个命令族（`UT_*`、`SPEC_*`、`HARNESS_*`）按流程与套件分组。每个命令文件告诉 CodeAgent 具体做什么：读取什么、产出什么、保留什么，以及接下来执行什么命令。
 
 ### 第 3 层：codeAgents — 执行层
 
-`codeAgents/` 包含 CaTDD 原生的 CLI agent 概念。目前这些是设计文档和架构规约——可运行的实现正在进行中。
-
-定义了两个 agent：
+`codeAgents/` 包含 CaTDD 的 agent 执行层。本版只描述已经实现并可用的执行能力；执行适配器消费上游方法与命令契约，不得重新定义它们。
 
 - **`utCodeAgentCLI`** — 单元测试代码 agent。它接收开发者目标作为输入，从 CaTDD 方法约束出发进行规划，调用标准化的 slash command 步骤，收集追踪信息，反思结果，并将可复用的模式反馈回方法层和命令层。它保留 CaTDD 的设计骨架合约、US/AC/TC 可追溯性、类别分类以及 RED/GREEN 状态纪律。
-
-- **`specCodeAgentCLI`** — 规约代码 agent。它基于 Px-SpecFlow 编排模块级的 SpecCoding 流程，从输入到输出。它复用 utCodeAgentCLI 的单元测试能力，组织从规约意图到可执行检查的场景级验证。它保持规约流程、验证检查点和实现结果之间的可追溯性。
-
-这两个 agent 共同构成一条流水线：spec → ut → results。
 
 ### 第 4 层：agentSkills — 打包层
 
@@ -426,7 +433,7 @@ US-1: 作为高负载场景下的事件生产者，
 **真实示例**：
 
 ```
-#### AC-1：队列满时非阻塞发布事件
+**真实示例：AC-1 — 队列满时非阻塞发布事件**
 
 - **FROM**
   - **Example:** EX-1（队列已满，NonBlock 调用）
@@ -443,6 +450,18 @@ US-1: 作为高负载场景下的事件生产者，
 - **COUNTER**
   - CEX-1：队列有空间，同一调用必须成功并将事件加入队列
 ```
+
+### Test Point（TP）
+
+TP 是从开发者/防御性视角描述的具体验证义务：
+
+```text
+<StoryIdAlias>-TP-<n>: [来源支撑的验证义务与可观察预期]
+  归属 AC: <StoryIdAlias>-AC-<Category>-<n>
+  覆盖 TC: <StoryIdAlias>-TC-<n>
+```
+
+一个 AC 可以派生多个 TP；每个 TP 必须恰好对应一个 TC。边界、负向调用和故障分支不能被一个 happy-path TC 合并掩盖。
 
 ### 测试用例（Test Case）模板
 
@@ -465,6 +484,15 @@ verifyEventPost_byFullQueue_expectNonBlockReturn
 verifyCommandExec_byMultipleClients_expectIsolatedExecution
 verifyStateTransition_byInvalidSequence_expectError
 ```
+
+### 完整测试证据链
+
+```text
+源制品 -> 规则/不变量 -> TP -> 可观察 oracle -> CaTDD 类别
+       -> US/AC/TP/TC -> SETUP/BEHAVIOR/VERIFY/CLEANUP -> RED/GREEN
+```
+
+链路的每一段都必须可以反向追溯。测试文件负责定义 TC 与执行证据；TP 的权威定义和 AC 归属仍由验证设计文档维护。
 
 这条链路必须是可追溯的：每个 TC 引用其 AC，每个 AC 引用其 US。CaTDD CodeAgent 读取这条可追溯链路，以理解要生成什么以及为什么。
 
@@ -503,7 +531,7 @@ TEST(CategoryName, verifyBehavior_byCondition_expectResult) {
 }
 ```
 
-**为什么每个测试 ≤3 个断言？**
+### 为什么每个测试至多 3 个断言？
 
 - 更容易识别哪个失败了
 - 更好的测试隔离性
@@ -662,5 +690,246 @@ CaTDD 从根本上重新定义了设计。设计不是编码开始之前就完�
 
 - **第 2 章：chatVibeCoding** — 如何在基于聊天的开发中结合 LLM 使用 CaTDD，VibeCoding 与 SpecCoding 的区别
 - **第 3 章：callSlashCommands** — 如何调用 slash command 系统，进行结构化、可重复的 CaTDD 执行
-- **第 4 章：asyncCodeAgent** — 代码 agent 如何自动化测试设计、测试实现以及完整的 SpecCoding 生命周期
-- **第 5 章：applyClassicSWE** — 软件工程知识之书（TDD、BDD、DDD）在 LLM 时代的应用，通过 CaTDD 将三者融为一体
+- **第 4 章：applyClassicSWE** — TDD、BDD、DDD 等经典软件工程方法在 CaTDD 与 LLM 协作中的应用
+- **第 5 章：beyondXyzSpec** — Spec-Driven Development、AI-native 与 Agentic SWE 的现状，以及 CaTDD 所处的位置
+
+## 使用示例
+
+从仓库根目录阅读当前方法入口：
+
+```bash
+sed -n '1,160p' methodPrompts/README.md
+sed -n '1,120p' methodPrompts/CaTDD_methodPrompt.md
+```
+
+然后使用 `SPEC_designTests` 将已评审需求与设计材料路由到对应的 P0/P1/P2 测试骨架流程。
+
+以下结构化代码示例与英文版保持一致：
+```
+┌────────────────────────────┐      ┌────────────────────────────┐
+│     TRADITIONAL PROJECT    │      │        CaTDD PROJECT       │
+├────────────────────────────┤      ├────────────────────────────┤
+│  design.md                 │      │  test_<feature>.cxx        │
+│  architecture.md           │      │    ├── design comments     │
+│  test-plan.md              │  vs  │    ├── test cases          │
+│  ... three separate files  │      │    └── status tracking     │
+├────────────────────────────┤      ├────────────────────────────┤
+│  code changes              │      │  code changes              │
+│  → documents go stale      │      │  → comments change with it │
+└────────────────────────────┘      └────────────────────────────┘
+```
+```
+   1. VERIFICATION DESIGN LIVES WITH TESTS
+      source artifacts remain authoritative
+                                    ├── // @[US]: US-<registered-id>
+                                    ├── // @[AC]: US-<id>-AC-<token>
+                                    ├── // @[TP]: <StoryIdAlias>-TP-<token>
+                                    └── // @[TC]: US-<id>-TC-<token>
+   2. COMMENTS MOVE WITH CODE       code refactored → comments updated
+                                    in the same edit
+
+   3. MACHINES CAN READ THEM        an LLM sees @[US] @[AC] @[TP] @[TC]
+                                    and links tests to source-backed intent
+
+   4. THE EVIDENCE CHAIN             source → rule → TP/oracle → US/AC/TP/TC → test
+```
+```
+Without CaTDD                          With CaTDD
+──────────────                         ──────────
+1. bug reported                        1. read the design comment:
+2. search the code                        // @[AC-2] WHEN queue is full
+3. guess the intent                          THEN return immediately
+4. patch, hope nothing breaks          2. the intent is already written down
+5. no record of why                    3. write the test that proves it
+                                       4. patch until it is GREEN
+                                       5. the reason stays in the file
+```
+```
+                         15 TEST CATEGORIES
+                                │
+   ┌────────────────┬───────────┴───────────┬────────────────┐
+   │      P0        │          P1           │      P2        │      P3
+   │  functional    │       design          │    quality     │   addons
+   ├────────────────┼───────────────────────┼────────────────┼──────────
+   │  Typical       │  State                │  Performance   │  Demo/
+   │  Edge          │  Capability           │  Robust        │  Example
+   │  Misuse        │  Interaction          │  Compatibility │
+   │  Fault         │  Concurrency          │  Configuration │
+   │                │                       │  Diagnosis     │
+   │                │                       │  Security      │
+   └────────────────┴───────────────────────┴────────────────┴──────────
+```
+```
+One test, five checks                    Split by category
+────────────────────                     ─────────────────
+Typical? Edge? Misuse? Fault?            Edge   : fill to capacity, one more
+When it fails, you must re-read          Misuse : call again after full
+the whole test to learn why              Typical: normal post still works
+```
+```
+┌─────────────────────────────────────────────────────┐
+│ [1] methodPrompts   — where the method is defined   │
+│     CaTDD semantics, category meaning, US/AC/TP/TC  │
+│     skeleton rules, status discipline, templates    │
+├─────────────────────────────────────────────────────┤
+│ [2] slashCommands   — how the method is invoked     │
+│     Portable TEST_*, SPEC_*, HARNESS_* commands       │
+│     input/output handoff, tool-neutral execution    │
+├─────────────────────────────────────────────────────┤
+│ [3] codeAgents      — agent execution layer          │
+│     utCodeAgentCLI has a runnable implementation    │
+│     execution adapters follow method/command rules  │
+├─────────────────────────────────────────────────────┤
+│ [4] agentSkills     — how it is packaged to go      │
+│     Comment-alive TDD skill, SpecCoding skill       │
+│     packaged for Copilot, Cline, and other agents   │
+└─────────────────────────────────────────────────────┘
+```
+```
+   methodPrompts   =  the RULES
+   slashCommands   =  the BUTTONS
+   codeAgents      =  the WORKERS
+   agentSkills     =  the SHIPPING BOX
+```
+```
+   methodPrompts  ──defines──►  what must happen
+   slashCommands  ──wraps────►  how to ask for it
+
+   if a command and the method disagree:
+        methodPrompts wins
+```
+```
+  developer goal
+        │
+        ▼
+  ┌───────────────────┐
+  │ utCodeAgentCLI    │
+  │ unit testing      │
+  ├───────────────────┤
+  │ plans from method │
+  │ constraints       │
+  │ invokes TEST_*    │
+  │ collects traces   │
+  │ reflects and      │
+  │ feeds back        │
+  └───────────────────┘
+          │
+          ▼
+   tests  →  results
+```
+```
+   methodPrompts ──► slashCommands ──► codeAgents
+         ▲                ▲                │
+         │                │                │
+         └────────────────┴────────────────┘
+                    feedback loop
+```
+```
+today    : command ends → agent guesses → wrong next step → rework
+feedback : "Output Contract must name the next command"
+result   : the template is updated once, every command benefits
+```
+```
+//=================================================================================================
+// [Class] / [Category] Design Skeleton
+//=================================================================================================
+// @[SUT]: [Declared SUT matching file overview]
+// @[TestLevel]: UnitTesting (or SysTesting / UserTesting)
+// @[TestScope]: mockSysRtm (and realSysRtm when required)
+// @[Class]: P0 Functional / ValidFunc
+// @[Category]: Typical
+// @[Intent]: What this category proves for this component
+// @[UseWhen]: When this category applies
+// @[AvoidWhen]: When to move the scenario to another category
+// @[US]: Registered project-wide Story IDs covered by this category
+// @[AC]: Qualified CaTDD-AC IDs covered by this category
+// @[TP]: Qualified, source-backed Test Point IDs covered by this category
+// @[TC]: Qualified Test Case IDs, scope-specific status, and next action
+//=================================================================================================
+```
+```
+   @[SUT]        what is under test        → stops scope creep
+   @[TestLevel]  UnitTesting / SysTesting / UserTesting → declares the SUT level
+   @[TestScope]  mockSysRtm / realSysRtm   → declares the runtime evidence scope
+   @[Intent]     what this proves          → the one-sentence "why"
+   @[UseWhen]    when it applies           → protects the category
+   @[AvoidWhen]  when to move elsewhere    → prevents misclassification
+   @[US] [AC]    what requirement it serves→ traceability upward
+   @[TC]         the cases and their status→ the work list
+```
+```
+   file with a skeleton                     file without one
+   ────────────────────                     ────────────────
+   // @[Category]: Edge                     (nothing)
+   // @[Intent]: queue boundary behavior
+   // @[TC]: TC-1 ⚪ TODO                   "I think so?"
+          "not yet — TC-1 is still TODO"    (search code for 20 minutes)
+```
+```
+                     default order
+
+   P0 Functional ──► P1 Design ──► P2 Quality ──► P3 Addons ──► release
+   "does it work?"   "is the      "is it fast,    "can someone
+                      design       stable, safe,   learn from it?"
+                      right?"      compatible?"
+```
+```
+   P0 Functional = ValidFunc + InvalidFunc
+
+   ValidFunc   ── the system works correctly
+      │  Typical   core happy path
+      │  Edge      boundaries, limits, modes
+      │
+   InvalidFunc ── the system fails gracefully
+      │  Misuse    the caller used the API wrongly
+      │  Fault     the outside world failed
+```
+```
+   P0:  Typical → Edge → Misuse → Fault
+   P1:  State → Capability → Interaction → Concurrency
+   P2:  Performance → Robust → Compatibility → Configuration → Diagnosis → Security
+   P3:  Demo/Example
+```
+```
+             default order            adjusted order
+   ┌──────────────────────────┐   ┌──────────────────────────┐
+   │ P0 Typical Edge Misuse   │   │ P0 Typical Edge Fault    │
+   │    Fault                 │   │    Misuse                │
+   │ P1 State Capability ...  │   │ P1 State Capability ...  │
+   │ P2 Performance Robust    │   │ P2 Robust Performance    │
+   └──────────────────────────┘   └──────────────────────────┘
+                                    reliability-critical service
+```
+```
+P0: Typical → Edge → Misuse → Fault       (complete P0 thoroughly)
+P1: State → Capability → Interaction → Concurrency
+P2: Performance
+```
+```
+P0: Typical → Edge                        (basic functional first)
+P1: State (promoted early) → Capability → Interaction → Concurrency
+P0: Misuse → Fault                        (finish functional coverage)
+P2: Performance → Robust
+```
+```
+P0: Typical → Edge → Fault (promoted) → Misuse
+P1: State → Capability → Interaction → Concurrency
+P2: Robust (promoted) → Performance → Compatibility
+```
+```
+P0: Typical → Edge → Misuse
+P2: Performance (promoted) → Robust
+P1: State → Capability → Interaction → Concurrency
+P0: Fault                                 (finish functional coverage)
+```
+```
+P0: Typical → Edge → Misuse
+P1: Concurrency (promoted first) → State → Capability → Interaction
+P0: Fault                                 (finish functional coverage)
+P2: Performance → Robust
+```
+```
+P0: Typical → Edge → Fault → Misuse
+P2: Performance (promoted) → Robust (promoted)
+P1: State → Capability → Interaction → Concurrency
+```

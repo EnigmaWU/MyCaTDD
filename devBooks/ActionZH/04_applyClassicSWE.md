@@ -1,4 +1,4 @@
-# 05 applyClassicSWE
+# 04 applyClassicSWE
 
 ## 软件工程知识手册
 
@@ -11,6 +11,19 @@
 | **DDD** — 领域驱动设计 | 如何对复杂业务领域建模？ | 统一语言 (Ubiquitous Language)、限界上下文 (Bounded Context)、聚合 (Aggregate)、实体 (Entity) |
 
 这三门学科构成一个三角：TDD 验证行为，BDD 规格化行为，DDD 建模行为。三者共同回答了软件的全生命周期：构建什么（BDD）、如何建模（DDD）、以及如何证明它能正常工作（TDD）。
+
+## 5W1H 一览
+
+| 问题 | 回答 |
+|---|---|
+| **Who（谁）** | 使用或借助 LLM 应用经典工程实践的开发者与团队 |
+| **What（做什么）** | 综合 TDD 的验证、BDD 的行为规格与 DDD 的领域建模 |
+| **When（何时）** | 功能需要明确行为、领域边界和可执行证据时 |
+| **Where（在哪里）** | 权威需求/设计制品，以及引用来源的测试注释 |
+| **Why（为什么）** | 让生成代码扎根于领域意图和可观察验证 |
+| **How（怎么做）** | 发现义务、建立领域模型、链接 US/AC/TP/TC、完成有意义的 RED/GREEN 并审查 |
+
+本章讨论这些经典方法；当前 CaTDD 的精确语义、类别与骨架契约仍以 `methodPrompts/` 和 `slashCommands/` 为准。
 
 ---
 
@@ -735,3 +748,81 @@ LLM 时代并没有使 TDD、BDD 或 DDD 过时，而是使它们**可操作化*
 软件工程知识手册不是过往实践的博物馆，而是构建正确的、可维护的、领域一致的软件的运维手册——无论有没有 LLM。CaTDD 即是一种方法论，它阅读该手册并将其转化为注释鲜活的验证设计，LLM、开发者和 code agents 都能理解、执行和改进。
 
 **Comments is Verification Design. LLM Generates Code. Iterate Forward Together.**
+
+## 使用示例
+
+在能够访问项目来源与 CaTDD 方法文件的助手中使用以下提示词：
+
+```text
+通过 CaTDD 应用 TDD、BDD 与 DDD。
+先阅读权威用户故事、统一语言、设计文档与验证来源，
+枚举来源支撑的义务和可观察 oracle。
+不要用测试注释替代这些权威来源。
+创建或保留注册 Story ID 与限定 AC/TP/TC ID。
+先设计并审查测试，再建立有意义的 RED，之后达到 GREEN。
+```
+
+预期结果是一份引用来源的设计与测试计划，清楚区分模拟运行时证据和真实系统运行时证据。
+
+以下结构化代码示例与英文版保持一致：
+```
+                    TDD
+                   /   \
+                  /     \
+                 / CaTDD \
+                /         \
+               /           \
+            BDD ─────────── DDD
+
+   BDD says what to build.     (specify behavior)
+   DDD says how to model it.   (model the domain)
+   TDD says how to prove it.   (verify behavior)
+```
+```
+   LLM  ×  no structure  =  more chaos, produced faster
+   LLM  ×  structure     =  more verified work, produced faster
+```
+```
+   RED       write a test → it fails (the feature does not exist yet)
+   GREEN     write minimal production code → the test passes
+   REFACTOR  improve code and test structure, tests stay green
+```
+```
+1. DISCOVERY:    inventory source-backed rules, test points, oracles, and questions
+2. DESIGN:       link registered US/AC/TP/TC IDs; classify and pass the Discovery Gate
+3. TC SELECTION: select a ready test case in risk-adjusted priority order
+4. RED:          run the test; only an intended domain-assertion failure is meaningful RED
+5. GREEN:        make the minimum production change and verify the focused test
+6. EVIDENCE:     record mockSysRtm and realSysRtm separately; review and reconcile
+7. GATE:         stop on a gap, blocked source, or required human decision
+```
+```
+   without TDD:  generate → looks right → ship → learn the truth in production
+   with TDD:     generate → RED → GREEN → review → ship
+```
+```
+Business language:  "As a customer, I want to withdraw cash so I can buy things"
+BDD specification:  Scenario: Withdraw from account
+                      Given the account has $100
+                      When the customer withdraws $20
+                      Then the balance is $80
+Automated test:     step definitions map Given/When/Then to test code
+```
+```
+Classical BDD:                         CaTDD BDD:
+
+Feature: CashWithdrawal.feature        test_account_funcValidTypical.cxx:
+                                       // US-1: As a customer,
+  Scenario: Withdraw from account      //       I want to withdraw cash
+    Given the account has $100         //       So that I can buy things.
+    When the customer withdraws $20    //
+    Then the balance is $80            // AC-1: GIVEN account has $100,
+                                       //       WHEN customer withdraws $20,
+Step definitions: CashWithdrawal.java  //       THEN balance is $80.
+  @Given("account has $100")           //
+  public void accountHas100() { ... }  // TC-1: verifyWithdraw_bySufficientBalance
+                                       //       _expectReducedBalance
+Test runner: Cucumber/JBehave          TEST(Account, verifyWithdraw_
+                                              bySufficientBalance_
+                                              expectReducedBalance) { ... }
+```

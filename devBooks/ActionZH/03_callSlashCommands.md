@@ -6,25 +6,40 @@ Slash 命令是 CaTDD 的操作层——它们将 methodPrompts 转化为可执�
 
 这一层位于 `slashCommands/` 目录中，严格遵循一条架构原则：**slashCommands 不重新定义 CaTDD 的方法语义**。它将 `methodPrompts` 中所定义的内容转换为可移植、可重复的命令单元。当 slash 命令与 methodPrompts 发生冲突时，以 methodPrompts 为准。
 
+## 5W1H 一览
+
+| 问题 | 回答 |
+|---|---|
+| **Who（谁）** | 使用 CaTDD 的开发者与兼容的 CodeAgent |
+| **What（做什么）** | 可移植的 `TEST_*`、`SPEC_*` 和 `HARNESS_*` 命令契约 |
+| **When（何时）** | 命令声明的先决条件及所属流程或套件适用时 |
+| **Where（在哪里）** | `slashCommands/commands/` 中按流程或套件组织 |
+| **Why（为什么）** | 让一个方法步骤可重复、可审查并独立于具体适配器 |
+| **How（怎么做）** | 先应用本地 `Evolved` 补丁，再执行一个命令、验证输出并遵循下一步 |
+
+### 为什么命令优于临时请求
+
+临时请求可能生成看似可用的测试，却无法说明它守护了哪条需求。命令把“读取来源、限定范围、保留追溯、验收输出、报告下一步”固定为可重复契约，因此测试代码尚未出现时就能审查其依据。
+
 ---
 
 ## 三大命令族系
 
 Slash 命令按不同用途分为三个族系：
 
-### UT 命令 —— 单元测试设计与实现
+### TEST 命令 —— 测试设计与实现
 
 ```text
-UT_<verb><Object>
+TEST_<verb><Object>
 ```
 
-UT 命令执行 CaTDD 的测试开发步骤。它们操作的对象是测试文件、设计骨架和实现工作制品。它们属于特定类别的流程（P0、P1、P2）。
+TEST 命令执行 CaTDD 的测试开发步骤。它们操作的对象是测试文件、设计骨架和实现工作制品。它们属于特定类别的流程（P0、P1、P2）。
 
 **示例**：
-- `UT_designTypicalSkeleton` —— 设计 Typical 类别设计骨架
-- `UT_implTestCase` —— 按 RED→GREEN 循环实现单个测试用例
-- `UT_reviewFuncTestsSkeleton` —— 在实现前审查完整的 P0 功能骨架集
-- `UT_tellMeNextImplTest` —— 从 TODO 跟踪区选择下一个要实现的测试用例
+- `TEST_designTypicalSkeleton` —— 设计 Typical 类别设计骨架
+- `TEST_implTestCase` —— 按 RED→GREEN 循环实现单个测试用例
+- `TEST_reviewFuncTestsSkeleton` —— 在实现前审查完整的 P0 功能骨架集
+- `TEST_tellMeNextImplTest` —— 从 TODO 跟踪区选择下一个要实现的测试用例
 
 ### SPEC 命令 —— SpecCoding 生命周期编排
 
@@ -38,9 +53,11 @@ SPEC 命令驱动工作沿着可追溯的 SpecCoding 生命周期前进。它们
 - `SPEC_initProjectContext` —— 创建首个项目上下文文件
 - `SPEC_analyzeIssue` —— 将 Issue 转化为可追溯的用户故事
 - `SPEC_takeArchDesign` —— 产出高层架构设计
-- `SPEC_designUnitTests` —— 进入 CaTDD 测试设计，通常经 P0/P1/P2 流程
-- `SPEC_commitWorks` —— 准备并提交已完成的工作
+- `SPEC_designTests` —— 进入 CaTDD 测试设计，通常经 P0/P1/P2 流程
+- `SPEC_commitStoryWorks` —— 准备并提交已完成的工作
 - `SPEC_closeUserStory` —— 将审核通过的已完成工作移至 done 归档
+
+当前命令目录还包括 `SPEC_importProductRequire`、`SPEC_analyzeProductRequire`、`SPEC_commitPreStoryWorks`、`SPEC_commitStepWorks`、`SPEC_commitWorks`、`SPEC_updateMadePlan`、`SPEC_showMeStatus` 和 `SPEC_whatsWrong`。命令族前缀 `SPEC_import*`、`SPEC_analyze*`、`SPEC_review*`、`SPEC_impl*` 只表示命名族，具体行为仍由各自的命令契约定义。
 
 ### HARNESS 命令 —— Harness 工程工具点
 
@@ -62,7 +79,7 @@ HARNESS 命令是运维性的工具点命令，而非用户故事生命周期命
 
 ## 通用命令模板
 
-每个 slash 命令都遵循 `UT_slashCommandTemplate.md` 和 `SPEC_slashCommandTemplate.md` 中定义的同一 Markdown 结构：
+每个 slash 命令都遵循 `TEST_slashCommandTemplate.md` 和 `SPEC_slashCommandTemplate.md` 中定义的同一 Markdown 结构：
 
 | 区域 | 内容 |
 |---|---|
@@ -113,55 +130,55 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
                        │
                        ▼
           ┌─────────────────────────┐
-          │ UT_convertDemoToTypical │
+          │ TEST_convertDemoToTypical │
           └───────────┬─────────────┘
                       │
                       ▼
-     接口/协议 ──┬─→ UT_designTypicalSkeleton
-                 └─→ UT_designFuncTestsSkeleton（Typical+Edge+Misuse+Fault）
+     接口/协议 ──┬─→ TEST_designTypicalSkeleton
+                 └─→ TEST_designFuncTestsSkeleton（Typical+Edge+Misuse+Fault）
                                        │
                                        ▼
                                Typical 骨架
                                        │
                ┌───────────────────────┼───────────────────────┐
                ▼                       ▼                       ▼
-     UT_designEdgeSkeleton    UT_designMisuseSkeleton   UT_designFaultSkeleton
+     TEST_designEdgeSkeleton    TEST_designMisuseSkeleton   TEST_designFaultSkeleton
                │                       │                       │
                └───────────────────────┼───────────────────────┘
                                        ▼
                            P0 功能骨架集
                                        │
                                        ▼
-                        UT_reviewFuncTestsSkeleton
+                        TEST_reviewFuncTestsSkeleton
                                        │
                                        ▼
-                        UT_tellMeNextImplTest
+                        TEST_tellMeNextImplTest
                                        │
                ┌───────────────────────┘
                ▼
-       UT_implTestCase ──→ UT_reviewImplTestCase
+       TEST_implTestCase ──→ TEST_reviewImplTestCase
                │                       │
                └───────────┬───────────┘
                            ▼
-                 UT_refactTestCase（可选，GREEN 清理）
+                 TEST_refactTestCase（可选，GREEN 清理）
                            │
                            ▼
-                  UT_reviewImplTestCase（复审）
+                  TEST_reviewImplTestCase（复审）
 ```
 
 ### 入口点
 
 你可以从两个位置启动 P0 流程：
 
-1. **现有 Demo 测试**：如果你有用以演练组件的 Demo/Example 代码，使用 `UT_convertDemoToTypical` 将核心行为提炼为 CaTDD Typical 骨架。这能保留已有的工作成果，而非从零开始。
+1. **现有 Demo 测试**：如果你有用以演练组件的 Demo/Example 代码，使用 `TEST_convertDemoToTypical` 将核心行为提炼为 CaTDD Typical 骨架。这能保留已有的工作成果，而非从零开始。
 
-2. **接口或协议**：如果你有 API 头文件或规格文档，使用 `UT_designTypicalSkeleton` 从接口契约出发设计 Typical 骨架。
+2. **接口或协议**：如果你有 API 头文件或规格文档，使用 `TEST_designTypicalSkeleton` 从接口契约出发设计 Typical 骨架。
 
-3. **一次性完成完整功能集**：当你想将完整 P0 集作为单一行为设计时，使用 `UT_designFuncTestsSkeleton` 一次性产出全部四个骨架（Typical + Edge + Misuse + Fault）。
+3. **一次性完成完整功能集**：当你想将完整 P0 集作为单一行为设计时，使用 `TEST_designFuncTestsSkeleton` 一次性产出全部四个骨架（Typical + Edge + Misuse + Fault）。
 
-### 逐命令详解
+### P0 命令路径一览
 
-#### 选项 A：UT_convertDemoToTypical
+### 步骤 1-5：设计骨架
 
 **何时使用**：当你已有演示组件用法的 Demo 测试时。这些并非 CaTDD P3 Demo/Example 测试——它们是捕获核心工作流的原始输入素材。
 
@@ -169,9 +186,9 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 **输出**：目标测试文件中的 CaTDD Typical 骨架，其中填充了 `@[US]`、`@[AC]`、`@[TC]` 标记和 OVERVIEW 区域。
 
-**下一步命令**：`UT_designEdgeSkeleton`
+**下一步命令**：`TEST_designEdgeSkeleton`
 
-#### 选项 B：UT_designTypicalSkeleton
+**接口入口**：使用 `TEST_designTypicalSkeleton` 从接口契约设计 Typical 骨架。
 
 **何时使用**：从接口或协议出发——没有现成的 Demo 代码时。
 
@@ -179,17 +196,17 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 **输出**：具有完整 US/AC/TC 链的 Typical 设计骨架。
 
-**下一步命令**：`UT_designEdgeSkeleton`
+**下一步命令**：`TEST_designEdgeSkeleton`
 
-#### 步骤 3-5：UT_designEdgeSkeleton、UT_designMisuseSkeleton、UT_designFaultSkeleton
+**完整 P0 集**：依次使用 `TEST_designEdgeSkeleton`、`TEST_designMisuseSkeleton`、`TEST_designFaultSkeleton`，或使用 `TEST_designFuncTestsSkeleton` 一次完成。
 
 每个命令通过读取现有骨架（以保持一致性）、API 接口和对应类别的 method prompt，设计一个类别骨架。它们遵循 P0 顺序：Edge 在 Typical 之后，Misuse 在 Edge 之后，Fault 在 Misuse 之后。
 
-**替代方案**：当你想一次性设计完整的功能测试集时，可使用 `UT_designFuncTestsSkeleton` 将全部四个 P0 骨架（Typical + Edge + Misuse + Fault）作为单一行为来设计。
+**替代方案**：当你想一次性设计完整的功能测试集时，可使用 `TEST_designFuncTestsSkeleton` 将全部四个 P0 骨架（Typical + Edge + Misuse + Fault）作为单一行为来设计。
 
 **重要**：每个骨架在不同类别中引用相同的 US ID。例如，US-1 覆盖 Typical 场景，而同一个 US-1 也可能有 Misuse 场景（该能力在同一个用户故事中被错误使用时会怎样）。
 
-#### 步骤 6：UT_reviewFuncTestsSkeleton
+### 步骤 6：TEST_reviewFuncTestsSkeleton
 
 **何时使用**：所有 P0 骨架已设计但尚未实现时。
 
@@ -202,11 +219,11 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 **输出**：包含每个质量维度 PASS/FAIL 以及具体待修复问题的审查报告。
 
-**下一步命令**：若 PASS → `UT_tellMeNextImplTest`。若 FAIL → 回到对应的设计命令。
+**下一步命令**：若 PASS → `TEST_tellMeNextImplTest`。若 FAIL → 回到对应的设计命令。
 
 **重要**：永远不要跳过这个审查关卡。设计阶段发现的缺陷，其修复成本仅为后期实现阶段发现缺陷的十分之一。
 
-#### 步骤 7：UT_tellMeNextImplTest
+### 步骤 7：TEST_tellMeNextImplTest
 
 **何时使用**：准备开始实现——所有骨架已审查通过。
 
@@ -214,7 +231,7 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 **输出**：下一个 TC 的名称、所在文件、类别、预估复杂度和所有依赖关系或阻塞因素。
 
-#### 步骤 8：UT_implTestCase
+### 步骤 8：TEST_implTestCase
 
 **何时使用**：已选定一个具体的 TC 准备实现时。
 
@@ -229,9 +246,9 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 **输出**：一个已实现的测试用例，包含 RED→GREEN 历史记录和更新后的状态标记。
 
-**下一步命令**：`UT_reviewImplTestCase`
+**下一步命令**：`TEST_reviewImplTestCase`
 
-#### 步骤 9：UT_reviewImplTestCase
+### 步骤 9：TEST_reviewImplTestCase
 
 **做什么**：审查以下实现方面：
 - 正确性：测试是否确实验证了它声称要验证的 AC？
@@ -241,21 +258,21 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 - 隔离性：清理是否执行并防止状态泄漏？
 - 状态：标记是否正确设置？
 
-**输出**：包含 PASS/FAIL 的审查报告。若 PASS，循环回到 `UT_tellMeNextImplTest` 获取下一个 TC。若 FAIL，返回修复。
+**输出**：包含 PASS/FAIL 的审查报告。若 PASS，循环回到 `TEST_tellMeNextImplTest` 获取下一个 TC。若 FAIL，返回修复。
 
-#### 步骤 10：UT_refactTestCase（可选）
+### 步骤 10：TEST_refactTestCase（可选）
 
 **何时使用**：选定的 TC 已 GREEN 且已审查，但测试体难以阅读或维护。
 
 **做什么**：在不改变行为、类别路由或 US/AC/TC 可追溯性的前提下，重构该单个测试用例以提高清晰度。缺失行为、缺失覆盖或错误类别路由必须回到设计/实现命令，而非在重构中加入。
 
-**下一步命令**：再次执行 `UT_reviewImplTestCase`——证明清理后没有骨架漂移。
+**下一步命令**：再次执行 `TEST_reviewImplTestCase`——证明清理后没有骨架漂移。
 
 ---
 
 ## Slash 命令中的 RED→GREEN 纪律
 
-`UT_implTestCase` 命令强制执行严格的 TDD 纪律。详细过程如下：
+`TEST_implTestCase` 命令强制执行严格的 TDD 纪律。详细过程如下：
 
 ### RED 阶段
 
@@ -288,7 +305,7 @@ P0 是最常见的入口点，因为它涵盖了功能测试设计——每个�
 
 ### "最小量产品代码"规则
 
-这是关键原则。当 `UT_implTestCase` 处于 GREEN 阶段时，它必须实现**仅足以让当前测试通过的产品代码**。一行都不多。这防止了：
+这是关键原则。当 `TEST_implTestCase` 处于 GREEN 阶段时，它必须实现**仅足以让当前测试通过的产品代码**。一行都不多。这防止了：
 
 - 死代码：编写了但从未被测试的代码
 - 过度设计：实现了没有任何测试要求的功能
@@ -329,19 +346,19 @@ P0 功能骨架（已完成）
          │
     ┌────┼────┬──────┐
     ▼    ▼    ▼      ▼
-UT_designStateSkeleton  UT_designCapabilitySkeleton  UT_designConcurrencySkeleton  Interaction（直接 method prompt）
+TEST_designStateSkeleton  TEST_designCapabilitySkeleton  TEST_designConcurrencySkeleton  Interaction（直接 method prompt）
     │         │                    │                                   │
     └────┬────┘                    │                                   │
          ▼                         │                                   │
- UT_reviewDesignTestsSkeleton ←────┴───────────────────────────────────┘
+ TEST_reviewDesignTestsSkeleton ←────┴───────────────────────────────────┘
          │
          ▼
- UT_tellMeNextImplTest → UT_implTestCase → UT_reviewImplTestCase
+ TEST_tellMeNextImplTest → TEST_implTestCase → TEST_reviewImplTestCase
 ```
 
 **入口条件**：P0 功能骨架必须存在（尤其是 Typical 和 Edge）。每个 P1 类别都需要已确认的设计源。P1 在骨架起草开始之前必须有 DESIGN。
 
-**路由说明**：State、Capability 和 Concurrency 有专门的 `UT_design*Skeleton` 命令。Interaction 目前还没有专门的 slash 命令——流程直接通过 `CaTDD_methodPrompt4Cat-Interaction.md` 路由，在相同的 Discovery Gate 与审查契约下，将源关联的 US/AC/TC 写入规范的 `designInteraction` 类别文件。
+**路由说明**：State、Capability 和 Concurrency 有专门的 `TEST_design*Skeleton` 命令。Interaction 目前还没有专门的 slash 命令——流程直接通过 `CaTDD_methodPrompt4Cat-Interaction.md` 路由，在相同的 Discovery Gate 与审查契约下，将源关联的 US/AC/TC 写入规范的 `designInteraction` 类别文件。
 
 **关卡 P1**：进入 P1 前，所有 P0 测试必须为 GREEN。离开 P1 前，架构必须经过验证：存在状态行为时 State 测试 GREEN，存在设计极限时 Capability 测试 GREEN，存在顺序/协作/交接规则时 Interaction 测试 GREEN，存在共享执行时 Concurrency 测试 GREEN——且无死锁、无竞态条件、ThreadSanitizer 干净。
 
@@ -354,19 +371,19 @@ P0/P1 稳定覆盖（已完成）
          │
     ┌────┼────┬────┬──────────┬──────────┐
     ▼    ▼    ▼    ▼          ▼          ▼
-UT_designPerformanceSkeleton  UT_designRobustSkeleton  UT_designCompatibilitySkeleton  UT_designConfigurationSkeleton  Diagnosis（直接）  Security（直接）
+TEST_designPerformanceSkeleton  TEST_designRobustSkeleton  TEST_designCompatibilitySkeleton  TEST_designConfigurationSkeleton  Diagnosis（直接）  Security（直接）
     │         │                    │                              │                    │                  │
     └────┬────┘                    │                              │                    │                  │
          ▼                         │                              │                    │                  │
- UT_reviewQualityTestsSkeleton ←───┴──────────────────────────────┴────────────────────┴──────────────────┘
+ TEST_reviewQualityTestsSkeleton ←───┴──────────────────────────────┴────────────────────┴──────────────────┘
          │
          ▼
- UT_tellMeNextImplTest → UT_implTestCase → UT_reviewImplTestCase
+ TEST_tellMeNextImplTest → TEST_implTestCase → TEST_reviewImplTestCase
 ```
 
 **入口条件**：P0 功能覆盖存在，相关的 P1 设计覆盖存在，且每个 P2 类别都有已确认的项目根设计源。
 
-**路由说明**：Performance、Robust、Compatibility 和 Configuration 有专门的 `UT_design*Skeleton` 命令。Diagnosis 和 Security 目前还没有专门的 slash 命令——流程直接通过 `CaTDD_methodPrompt4Cat-Diagnosis.md` 和 `CaTDD_methodPrompt4Cat-Security.md` 路由，将源关联的 US/AC/TC 写入规范的 `qualityDiagnosis` 与 `qualitySecurity` 文件。
+**路由说明**：Performance、Robust、Compatibility 和 Configuration 有专门的 `TEST_design*Skeleton` 命令。Diagnosis 和 Security 目前还没有专门的 slash 命令——流程直接通过 `CaTDD_methodPrompt4Cat-Diagnosis.md` 和 `CaTDD_methodPrompt4Cat-Security.md` 路由，将源关联的 US/AC/TC 写入规范的 `qualityDiagnosis` 与 `qualitySecurity` 文件。
 
 **关卡 P2**：进入 P2 前，P1 必须完成。离开 P2 前，质量 SLO 必须满足，所需诊断/可观测性证据已验证，存在威胁模型或策略时安全保护测试 GREEN，生产就绪标准必须达标。
 
@@ -397,7 +414,7 @@ pendingNews ──(分析)──→ todoUS → doingUS → doneUS
 | **abortUS** | `.catdd/metaspec/abortUS/` | 已中止的活跃工作，保留以供后续分析或作为下一轮改进的输入。 |
 | **doneUS** | `.catdd/metaspec/doneUS/` | 已完成的工作。经审查、已提交、CI 通过的故事。 |
 
-### 完整命令序列
+### SpecFlow 生命周期一览
 
 完整的 SpecFlow 生命周期包含 34 个 SPEC 命令，分为三个阶段：
 
@@ -470,17 +487,17 @@ pendingNews ──(分析)──→ todoUS → doingUS → doneUS
 
 ```
    ┌─ 若为实现导向 ──────────────────────────────────┐
-   │ 17. SPEC_designUnitTests                             │
+   │ 17. SPEC_designTests                             │
    │     经 P0/P1/P2 流程进入 CaTDD 测试设计              │
-   │ 18. SPEC_implUnitTests                               │
+   │ 18. SPEC_implTests                               │
    │     实现选定的 TC（RED→GREEN）                       │
-   │     然后执行 SPEC_reviewImplUnitTests                │
+   │     然后执行 SPEC_reviewImplTests                │
    │ 19. SPEC_implProductCodes                            │
    │     实现产品代码以使测试通过                           │
    │ 20. SPEC_reviewProductCodes                          │
    │     审查实现质量；提交前重新运行                      │
-   │     SPEC_reviewImplUnitTests                          │
-   │     SPEC_refactUnitTests（可选）清理单个 GREEN 测试， │
+   │     SPEC_reviewImplTests                          │
+   │     SPEC_refactTests（可选）清理单个 GREEN 测试， │
    │     然后再次审查                                      │
    │                                                       │
    │     若审查 FAIL：                                     │
@@ -492,7 +509,7 @@ pendingNews ──(分析)──→ todoUS → doingUS → doneUS
    SPEC_suspendUserStory → suspendUS/，附持久恢复引用
    SPEC_resumeUserStory  → 回到 doingUS/ 并继续
 
-22. SPEC_commitWorks
+22. SPEC_commitStoryWorks
     准备并提交已完成的工作
 
 23. SPEC_closeUserStory
@@ -555,7 +572,7 @@ CaTDD 元文件改进回写上游。
          ▼           ▼           │
     commitWorks  commitWorks    │
     closeStory   closeStory     ▼
-         │           │    SPEC_commitWorks
+         │           │    SPEC_commitStoryWorks
          └───────────┼──── SPEC_closeUserStory
                      ▼
     任何活跃步骤中的全局中断：
@@ -624,6 +641,10 @@ CaTDD 元文件改进回写上游。
 
 **为什么重要**：这是防止过早设计和实现的规划步骤。没有它，团队往往直接跳到编码，而他们本应对齐意图或先设计架构。
 
+#### 故事与设计审查关卡
+
+故事与设计审查使用 `PASS`、`REVISE`、`BLOCKED` 或 `ASK`，并通过跨制品语义差异矩阵检查 `KEPT`、`DETAILED`、`REASSIGNED`、`EXCLUDED`、`VIOLATED` 与 `UNKNOWN`。
+
 #### SPEC_clearStoryIntent
 
 **目的**：在开始设计之前，对齐开发者对故事的理解与 CodeAgent 的理解。
@@ -672,7 +693,7 @@ CaTDD 元文件改进回写上游。
 
 **关键规则**：每个产生设计的步骤（`SPEC_take*Design`、`SPEC_update*Design`）必须在下游生命周期步骤之前经过其审查关卡的把关。永远不要跳过审查。
 
-#### SPEC_designUnitTests
+#### SPEC_designTests
 
 **目的**：进入 CaTDD 测试设计模式，通常经 P0/P1/P2 流程进行。
 
@@ -680,11 +701,13 @@ CaTDD 元文件改进回写上游。
 1. 确定测试方法（默认：CaTDD）
 2. 根据故事和设计确定需要哪些测试类别
 3. 路由到对应的 UT 流程命令
-4. 可能会调用 `UT_designTypicalSkeleton`、`UT_designEdgeSkeleton` 等
+4. 可能会调用 `TEST_designTypicalSkeleton`、`TEST_designEdgeSkeleton` 等
 
 **测试方法默认值**：CaTDD 是 SpecFlow 中默认的单元测试方法。当项目明确要求时，也可以使用典型 TDD 或其他项目特定的方法。
 
-#### SPEC_commitWorks
+#### 提交检查点
+
+计划内步骤使用 `SPEC_commitPreStoryWorks`、`SPEC_commitStepWorks` 与 `SPEC_commitStoryWorks`；只在范围、证据和检查关卡允许时提交。
 
 **目的**：准备并提交已完成的工作，附带可追溯的提交信息。
 
@@ -725,8 +748,8 @@ Px-SpecFlow 提供了明确的模型层级指引——使用能够保持决策�
 | 层级 | 用途 | SPEC 命令 |
 |---|---|---|
 | **SOTA reasoning** | 架构决策、系统边界、质量权衡、不可逆选择 | `SPEC_takeArchDesign`、`SPEC_reviewArchDesign` |
-| **High Performance** | 需求分析、意图对齐、规划、需求更新、局部设计、审查关卡、测试设计、代码审查、纠正路由、受控上游补丁回写 | `SPEC_initProjectContext`、`SPEC_updateProjectContext`、`SPEC_analyzeIssue`、`SPEC_analyzeFeature`、`SPEC_analyzeAbortedUserStory`、`SPEC_clearStoryIntent`、`SPEC_makePlan`、`SPEC_updateUserStory`、`SPEC_whatsNextTask`、`SPEC_takeArchDesign`、`SPEC_reviewArchDesign`、`SPEC_updateArchDesign`、`SPEC_takeDetailDesign`、`SPEC_reviewDetailDesign`、`SPEC_updateDetailDesign`、`SPEC_reviewUserStory`、`SPEC_designUnitTests`、`SPEC_reviewImplUnitTests`、`SPEC_reviewProductCodes`、`SPEC_patchOriginalCaTDD` |
-| **Flash Speed** | 确定性的导入、移动、暂停、恢复、部分关闭、中止、提交、关闭，或小型测试驱动实现/重构步骤 | `SPEC_importIssue`、`SPEC_importFeature`、`SPEC_importUserStory`、`SPEC_openUserStory`、`SPEC_suspendUserStory`、`SPEC_resumeUserStory`、`SPEC_partialCloseUserStory`、`SPEC_abortUserStory`、`SPEC_implUnitTests`、`SPEC_implProductCodes`、`SPEC_refactUnitTests`、`SPEC_commitWorks`、`SPEC_closeUserStory` |
+| **High Performance** | 需求分析、意图对齐、规划、需求更新、局部设计、审查关卡、测试设计、代码审查、纠正路由、受控上游补丁回写 | `SPEC_initProjectContext`、`SPEC_updateProjectContext`、`SPEC_analyzeIssue`、`SPEC_analyzeFeature`、`SPEC_analyzeAbortedUserStory`、`SPEC_clearStoryIntent`、`SPEC_makePlan`、`SPEC_updateUserStory`、`SPEC_whatsNextTask`、`SPEC_takeArchDesign`、`SPEC_reviewArchDesign`、`SPEC_updateArchDesign`、`SPEC_takeDetailDesign`、`SPEC_reviewDetailDesign`、`SPEC_updateDetailDesign`、`SPEC_reviewUserStory`、`SPEC_designTests`、`SPEC_reviewImplTests`、`SPEC_reviewProductCodes`、`SPEC_patchOriginalCaTDD` |
+| **Flash Speed** | 确定性的导入、移动、暂停、恢复、部分关闭、中止、提交、关闭，或小型测试驱动实现/重构步骤 | `SPEC_importIssue`、`SPEC_importFeature`、`SPEC_importUserStory`、`SPEC_openUserStory`、`SPEC_suspendUserStory`、`SPEC_resumeUserStory`、`SPEC_partialCloseUserStory`、`SPEC_abortUserStory`、`SPEC_implTests`、`SPEC_implProductCodes`、`SPEC_refactTests`、`SPEC_commitStoryWorks`、`SPEC_closeUserStory` |
 
 **升级规则**：当命令暴露出架构层面显著的不确定性时，从较低层级升级到较高层级：竞争性非功能需求、安全/保密风险、实时或嵌入式约束、并发边界、数据迁移、兼容性矩阵，或不可逆的模块/API 所有权决策。
 
@@ -771,7 +794,7 @@ SPEC 命令使用三种 CoT 推理模式，根据命令的决策复杂度进行�
 3. 仅执行此命令所请求的步骤。
 4. 报告产出的工作制品和下一个推荐命令。
 
-**适用命令**：`SPEC_importIssue`、`SPEC_openUserStory`、`SPEC_commitWorks`、`SPEC_closeUserStory`
+**适用命令**：`SPEC_importIssue`、`SPEC_openUserStory`、`SPEC_commitStoryWorks`、`SPEC_closeUserStory`
 
 ---
 
@@ -829,7 +852,7 @@ SpecFlow 创建并维护一组可追溯的工作制品：
 4. **不变量**：必须保留的内容（CaTDD 评论骨架、US/AC/TC 可追溯性、类别标签、状态标记）
 5. **下一步**：接下来应该执行什么命令（永远不要让 CodeAgent 猜测）
 
-这种契约结构正是 slash 命令可重复的原因。每次调用 `UT_designTypicalSkeleton` 都会产出一个 CaTDD Typical 骨架，无论由哪个 CodeAgent 执行，因为契约精确定义了输出。
+这种契约结构正是 slash 命令可重复的原因。每次调用 `TEST_designTypicalSkeleton` 都会产出一个 CaTDD Typical 骨架，无论由哪个 CodeAgent 执行，因为契约精确定义了输出。
 
 ---
 
@@ -854,7 +877,7 @@ Px-SpecFlow 定义了严格的冲突保护规则，防止各层违反彼此的�
 Px-SpecFlow 无论以交互式还是无人值守方式运行，都执行完全相同的流程：
 
 - **manualMode**（默认）：交互式聊天。一次执行一个 slash 命令；当意图、标准或安全性不清晰时，助手提出聚焦问题。
-- **autonomousMode**（可选加入）：通过 `specCodeAgentCLI` 或带 `execution_mode: autonomousMode` 的入口命令进行连续的无头/CLI 执行。agent 借助显式文件工作制品自动执行并推进安全的下一步，记录假设而不在每个回合停下。
+- **autonomousMode**（可选加入）：通过带 `execution_mode: autonomousMode` 的入口命令进行连续的无头/CLI 执行。agent 借助显式文件工作制品自动执行并推进安全的下一步，记录假设而不在每个回合停下。
 
 **安全边界**：只有实现导向的故事支持 `autonomousMode`。若在意图澄清、需求导向或设计导向的故事上触发自主模式，流程必须停止、强制 `manualMode` 并要求开发者确认。需求分析与系统架构需要人的意图与权衡。
 
@@ -873,7 +896,7 @@ Slash 命令根据不同的 CodeAgent 以不同方式调用：
 ### 在 Copilot Chat 中
 
 ```
-/UT_designTypicalSkeleton
+/TEST_designTypicalSkeleton
 ```
 
 Copilot 安装器会从可移植 Markdown 命令生成提示词包装，并放入 `.github/prompts/`。开发者输入 slash 命令，Copilot 读取适配后的提示词，并执行契约。
@@ -908,9 +931,9 @@ CLI 将 `--behave` 的值映射到 slash 命令行为。别名如 `reviewFuncTes
 
 | 起点 | 使用流程 |
 |---|---|
-| 新组件，无现有测试 | P0-FuncTestsFlow → `UT_designTypicalSkeleton` |
-| 现成的 Demo 代码 | P0-FuncTestsFlow → `UT_convertDemoToTypical` |
-| 完整功能测试设计 | P0-FuncTestsFlow → `UT_designFuncTestsSkeleton` |
+| 新组件，无现有测试 | P0-FuncTestsFlow → `TEST_designTypicalSkeleton` |
+| 现成的 Demo 代码 | P0-FuncTestsFlow → `TEST_convertDemoToTypical` |
+| 完整功能测试设计 | P0-FuncTestsFlow → `TEST_designFuncTestsSkeleton` |
 | 需要架构验证 | P1-DesignTestsFlow（在 P0 完成后） |
 | 需要性能/容量数据 | P2-QualityTestsFlow（在 P0/P1 完成后） |
 | 来自产品团队的新功能请求 | Px-SpecFlow → `SPEC_importFeature` → `SPEC_analyzeFeature` |
@@ -919,7 +942,7 @@ CLI 将 `--behave` 的值映射到 slash 命令行为。别名如 `reviewFuncTes
 | 不知道下一步做什么 | Px-SpecFlow → `SPEC_whatsNextTask`（读取当前状态并推荐唯一下一步） |
 | 恢复已暂停的故事 | Px-SpecFlow → `SPEC_resumeUserStory`（验证持久恢复引用） |
 | 需要架构决策 | Px-SpecFlow → `SPEC_takeArchDesign` |
-| 设计完成后准备编码 | Px-SpecFlow → `SPEC_designUnitTests` → P0/P1/P2 流程 |
+| 设计完成后准备编码 | Px-SpecFlow → `SPEC_designTests` → P0/P1/P2 流程 |
 | 已安装的 CaTDD harness 疑似损坏 | Px-HarnessKits → `HARNESS_verifyInstallation` → `HARNESS_diagnoseInstallation` |
 | 已验证运行中的可复用经验 | Px-HarnessKits → `HARNESS_evolveHarness` |
 
@@ -936,12 +959,257 @@ CLI 将 `--behave` 的值映射到 slash 命令行为。别名如 `reviewFuncTes
 
 适合子 agent 委托的命令：`SPEC_importIssue`、`SPEC_importFeature`、`SPEC_analyzeIssue`、`SPEC_analyzeFeature`。
 
-必须同步执行的命令：`SPEC_takeArchDesign`（输出需要立即用于审查）、`SPEC_makePlan`（决定下一步）、`SPEC_commitWorks`（必须与开发者的工作空间同步）。
+必须同步执行的命令：`SPEC_takeArchDesign`（输出需要立即用于审查）、`SPEC_makePlan`（决定下一步）、`SPEC_commitStoryWorks`（必须与开发者的工作空间同步）。
 
 ---
 
 ## 从命令到自动化
 
-Slash 命令是 VibeCoding 对话式灵活性与 CodeAgent 自动化之间的桥梁。当开发者调用 `/UT_implTestCase` 时，CodeAgent 读取命令契约，应用 CaTDD 方法，并产生结构化输出。当开发者调用 `/SPEC_analyzeIssue` 时，CodeAgent 读取原始 Issue，将其转化为用户故事，并使其在生命周期中流转。
+Slash 命令是 VibeCoding 对话式灵活性与 CodeAgent 自动化之间的桥梁。当开发者调用 `/TEST_implTestCase` 时，CodeAgent 读取命令契约，应用 CaTDD 方法，并产生结构化输出。当开发者调用 `/SPEC_analyzeIssue` 时，CodeAgent 读取原始 Issue，将其转化为用户故事，并使其在生命周期中流转。
 
-下一章 **asyncCodeAgent** 将更进一步：CaTDD 原生代码 agent 不再等待开发者逐个调用命令，而是自主规划、执行、收集追踪并反思——将整个循环从目标到经过验证的实现完全自动化。
+## Evolved 命令覆盖
+
+当项目在规范命令、流程或套件旁存在 `<Name>Evolved.md` 时，使用 **Base + Evolved Patch** 模式：先读取规范 `<Name>.md`，再在其上应用增量补丁。不要用完整副本遮蔽上游更新，也不要忽略本地已采纳的演进。
+
+## 使用示例
+
+从仓库根目录检查流程与命令目录：
+
+```bash
+sed -n '1,220p' slashCommands/flows/Px-SpecFlow.md
+find slashCommands/commands -maxdepth 2 -type f -name '*.md' | sort
+```
+
+随后按当前故事生命周期调用对应的 `SPEC_*` 命令，并在测试阶段进入 `P0-FuncTestsFlow`。
+
+下一章 **applyClassicSWE** 将把这些可重复工作流连接到 TDD、BDD 与 DDD 等长期有效的软件工程基础。
+
+以下结构化代码示例与英文版保持一致：
+```
+   methodPrompts          slashCommands            CodeAgent
+   ─────────────          ─────────────            ─────────
+   what the method    →   one step, with a     →   performs the step:
+   means: categories,     contract: what to        reads the files,
+   gates, US/AC/TP/TC     read, produce,           writes the output,
+   format, priorities     preserve, and report     reports the result
+```
+```
+   ad-hoc:  "add some tests for IOC_post"
+            → code appears, passes, and nobody can say which
+              requirement it defends
+
+   command: /TEST_designTypicalSkeleton
+            → source-first discovery + qualified US/AC/TP/TC + scope-specific status
+            → reviewable before a single line of test code exists
+```
+```
+   ┌────────────────────────────────────────────────────────────────────┐
+   │  TEST_*        test design and implementation                        │
+   │              works on: skeletons, test files, TODO status          │
+   ├────────────────────────────────────────────────────────────────────┤
+   │  SPEC_*      story lifecycle orchestration                         │
+   │              works on: context, news, stories, designs, commits    │
+   ├────────────────────────────────────────────────────────────────────┤
+   │  HARNESS_*   engineering tool points around the harness            │
+   │              works on: installs, diagnostics, sessions, patches    │
+   └────────────────────────────────────────────────────────────────────┘
+```
+```
+TEST_<verb><Object>
+```
+```
+SPEC_<verb><Object>
+```
+```
+HARNESS_<verb><Object>
+```
+```
+   one command file
+   ├─ WHO / WHEN / WHERE   ← is this even the right step to run now?
+   ├─ WHAT / HOW           ← the single step to perform
+   ├─ Input / Output       ← what it consumes, what it must leave behind
+   └─ CodeAgent Compat.    ← why any agent can run it
+```
+```
+  slashCommands/flows/
+  ├── P0-FuncTestsFlow.md      ← TEST commands for functional test design
+  ├── P1-DesignTestsFlow.md    ← TEST commands for design-oriented tests
+  ├── P2-QualityTestsFlow.md   ← TEST commands for quality-oriented tests
+  └── Px-SpecFlow.md           ← SPEC commands for full lifecycle orchestration
+
+  slashCommands/kits/
+  ├── Px-HarnessKits.md        ← HARNESS_* operational tool points
+  └── Px-StatusKits.md         ← read-only TEST/SPEC/HARNESS status reports
+```
+```
+   P0 functional skeletons are decided first
+        │
+        ├── promote P1 design when the source-backed gate applies
+        ├── promote P2 quality when the source-backed gate applies
+        └── add P3 Demo/Example surfaces when they are in scope
+                 ▲
+          Px-SpecFlow orchestrates story state, planning, and reviews
+
+   Px-HarnessKits  ⊥  operational commands: install, diagnose, session, evolve, patch back
+   Px-StatusKits   ⊥  read-only status reports: never promote status or invent evidence
+```
+```
+              Existing demo tests
+                      │
+                      ▼
+         ┌─────────────────────────┐
+         │ TEST_convertDemoToTypical │
+         └───────────┬─────────────┘
+                     │
+                     ▼
+    Interface/protocol ──┬─→ TEST_designTypicalSkeleton
+                         └─→ TEST_designFuncTestsSkeleton (Typical+Edge+Misuse+Fault)
+                                      │
+                                      ▼
+                              Typical skeleton
+                                      │
+              ┌───────────────────────┼───────────────────────┐
+              ▼                       ▼                       ▼
+    TEST_designEdgeSkeleton    TEST_designMisuseSkeleton   TEST_designFaultSkeleton
+              │                       │                       │
+              └───────────────────────┼───────────────────────┘
+                                      ▼
+                          P0 functional skeleton set
+                                      │
+                                      ▼
+                       TEST_reviewFuncTestsSkeleton
+                                      │
+                                      ▼
+                       TEST_tellMeNextImplTest
+                                      │
+              ┌───────────────────────┘
+              ▼
+      TEST_implTestCase ──→ TEST_reviewImplTestCase
+              │                       │
+              └───────────┬───────────┘
+                          ▼
+                TEST_refactTestCase (optional, GREEN cleanup)
+                          │
+                          ▼
+                 TEST_reviewImplTestCase (re-review)
+```
+```
+   TEST_reviewFuncTestsSkeleton  →  REVISE
+     completeness    PASS   4/4 categories present
+     traceability    REVISE TC-Edge-3 lacks a qualified source link
+     category        PASS   no Misuse scenario hiding in Edge
+     consistency     PASS   naming and status markers follow convention
+     gate readiness  REVISE resolve the finding, then re-run this command
+```
+```
+   TODO — IocQueue_Test.cpp
+   🟢 TC-Typical-1   verifyEventPost_byAvailableCapacity_expectEventQueued
+   🟢 TC-Typical-2   verifyEventPull_byPostedEvent_expectFifoOrder
+   ⚪ TC-Edge-1      verifyNonBlockPost_byFullQueue_expectImmediateReturn
+   ⚪ TC-Edge-2      verifyPull_byEmptyQueue_expectTimeout
+   ⚪ TC-Misuse-1    verifyPost_byDestroyedQueue_expectInvalidState
+
+   → next: TC-Edge-1   (P0 order, no blockers, complexity: low)
+```
+```
+   RED ─────────► GREEN ─────────► REVIEW ─────────► next TC
+   test fails     minimal code      PASS/FAIL
+   on purpose     makes it pass     on meaning
+```
+```
+1. Read the TC specification (the comment design)
+2. Write the test function following the 4-phase pattern
+3. Add @[Name] and @[Steps] comments above the test function
+4. Update the TODO tracking section: ⚪ → 🔴 RED/FAILING
+5. Compile and run — verify the test FAILS
+6. If it passes: investigate. Either:
+   a) the test is poorly written and doesn't test the right thing
+   b) the feature already exists — production code was written first (TDD violation)
+   c) the test framework is misconfigured
+7. Report: "RED confirmed. Test fails as expected because [reason].
+   Ready for production code implementation."
+```
+```
+1. Read the test code and understand what production code is needed
+2. Write minimal production code — just enough to make this test pass
+3. Do NOT implement untested features or over-engineer
+4. Compile and run — verify the test PASSES
+5. Update the TODO tracking section: 🔴 → 🟢 GREEN/PASSED
+6. Run the full test file — verify no regressions
+7. Commit the change
+8. Report: "GREEN confirmed. Test passes. [N] tests remain in P0."
+```
+```
+   TC-Edge-1 needs:  post() returns BUSY immediately when the queue is full
+
+   minimal:          if (isFull()) return RESULT_BUSY;
+   too much:         if (isFull()) { log warn; notify observers;
+                                      schedule retry; return RESULT_BUSY; }
+```
+```
+  authoritative design sources
+        │
+        ▼
+  README_ArchVerifyDesign.md (composition boundary, test levels/scopes)
+  README_DetailVerifyDesign.md (behavior inventory, discovery_ledger)
+        │
+        ├─ source and oracle confirmed → draft/link category skeleton
+        └─ missing or ambiguous       → QUESTION / GAP; ask or block
+```
+```
+P0 functional skeletons (completed)
+         │
+         ├─ TEST_designStateSkeleton
+         ├─ TEST_designCapabilitySkeleton
+         ├─ TEST_designConcurrencySkeleton
+         └─ Interaction  (method prompt; no dedicated TEST command)
+                        │
+                        ▼
+              TEST_reviewDesignTestsSkeleton
+                        │
+                        ▼
+        TEST_tellMeNextImplTest → TEST_implTestCase → TEST_reviewImplTestCase
+```
+```
+P0/P1 stable coverage (completed)
+         │
+         ├─ TEST_designPerformanceSkeleton
+         ├─ TEST_designRobustSkeleton
+         ├─ TEST_designCompatibilitySkeleton
+         ├─ TEST_designConfigurationSkeleton
+         ├─ CaTDD_methodPrompt4Cat-Security.md (direct)
+         └─ Diagnosis  (method prompt; no dedicated TEST command)
+                        │
+                        ▼
+             TEST_reviewQualityTestsSkeleton
+                        │
+                        ▼
+        TEST_tellMeNextImplTest → TEST_implTestCase → TEST_reviewImplTestCase
+```
+```
+   TEST flows → work inside a category (Typical, Edge, State, ...)
+   SPEC flow  → work across the whole story lifecycle
+                import → analyze → plan/design → test → implement → review → commit → close
+```
+```
+pendingNews ──(analyze)──→ todoUS → doingUS → doneUS
+                  │                  ↘ suspendUS (paused, resumable)
+                  ▼                  ↘ abortUS (unsafe active stories)
+              analyzedNews (raw input archive after analysis)
+```
+```
+   Day 1  QA files "IOC_post returns success on a destroyed handle"
+          SPEC_importIssue          → pendingNews/20260910-ioc-post-destroyed.md
+          SPEC_analyzeIssue         → todoUS/20260910-ioc-post-destroyed-UserStory.md
+                                      analyzedNews/20260910-ioc-post-destroyed.md
+          SPEC_commitPreStoryWorks  → commit intake/analysis before opening
+
+   Day 2  SPEC_openUserStory  → doingUS/...-UserStory.md
+          SPEC_makePlan       → doingUS/...-UserStory-Tasks.md + Trajectory
+
+   Day 4  SPEC_suspendUserStory → suspendUS/...  (waiting for HW trace tool)
+   Day 9  SPEC_resumeUserStory  → doingUS/...    (reference still valid)
+          SPEC_commitStepWorks (at a planned boundary)
+          SPEC_commitStoryWorks → SPEC_closeUserStory → doneUS/...
+          SPEC_commitStoryWorks (post_close checkpoint if close changed files)
+```

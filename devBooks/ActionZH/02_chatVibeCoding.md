@@ -6,6 +6,17 @@ Vibe coding 是使用与 LLM 的自然语言对话来生成代码的实践。你
 
 在 CaTDD 中，vibe coding 不是无结构的自由发挥。它是 LLM 交互的第一种模式——对话式、探索性的模式，你和 CodeAgent 一起逐步完成设计。但 CaTDD 增加了一个关键区别：有非结构化的 VibeCoding，也有结构化的 SpecCoding。两者各有其位，方法论会告诉你何时使用每一种。
 
+## 5W1H 一览
+
+| 问题 | 回答 |
+|---|---|
+| **Who（谁）** | 正在探索设计或快速迭代的开发者与 CodeAgent |
+| **What（做什么）** | 在聊天中以 methodPrompts 指导需求澄清、场景发现和骨架草拟 |
+| **When（何时）** | 探索、头脑风暴、故障排查或一次性任务 |
+| **Where（在哪里）** | 对话上下文、测试文件注释，以及需要长期保留时升级到 SpecFlow 工作制品 |
+| **Why（为什么）** | 以较低流程开销快速发现设计，同时保持 CaTDD 的验证结构 |
+| **How（怎么做）** | 共享方法上下文，逐步设计，运行审查，并在需要可追溯交付时切换到 SpecCoding |
+
 ---
 
 ## CaTDD 交互的两种模式
@@ -478,6 +489,208 @@ VibeCoding（第 2 章）和 SpecCoding（第 3 章）之间的桥梁就是 slas
 2. **初始化 SpecFlow**：运行 `/SPEC_initProjectContext` 建立共享项目上下文。
 3. **导入工作**：使用 `/SPEC_importFeature` 或 `/SPEC_importIssue` 创建可追溯的故事工件。
 4. **打开故事**：使用 `/SPEC_openUserStory` 将工作移入活跃状态。
-5. **开始结构化执行**：使用 `/UT_designTypicalSkeleton`、`/UT_implTestCase` 及其他 slash command，用可复现、可追溯的步骤按优先级框架推进工作。
+5. **开始结构化执行**：使用 `/TEST_designTypicalSkeleton`、`/TEST_implTestCase` 及其他 slash command，用可复现、可追溯的步骤按优先级框架推进工作。
 
 VibeCoding 发现了设计。SpecCoding 交付它。两者共同构成了完整的 CaTDD 工作流。
+
+## 使用示例
+
+将以下提示词用于已完成 CaTDD 自安装的项目聊天：
+
+```text
+Use CaTDD from methodPrompts/CaTDD_methodPrompt.md.
+First read the authoritative sources and identify the SUT, scope,
+source-backed rules, dimensions, observable oracles, and open questions.
+Do not invent expected outcomes.
+Draft a discovery ledger, then classify resolved obligations into P0/P1/P2/P3.
+Use registered Story IDs and qualified AC/TP/TC IDs.
+Stop before implementation if the Discovery Gate has unresolved gaps.
+```
+
+预期结果是带来源证据的行为清单和明确的开放问题，而不是未经审查的测试代码。
+
+以下结构化代码示例与英文版保持一致：
+```
+   plain vibe coding                  CaTDD VibeCoding
+   ─────────────────                  ────────────────
+   "write me a test"                  "read the method prompt,
+   → code appears                      then design the skeleton"
+   → you run it                      → source-linked US/AC/TP/TC design appears
+   → it passes                       → you review the design
+   → nobody knows why                → then implement, RED → GREEN
+                                     → the design is now in the file
+```
+```
+   EXPLORATION ◄──────────────────────────────────────────► DELIVERY
+        │                                                       │
+    VibeCoding                                             SpecCoding
+    ──────────                                             ──────────
+    methodPrompts                                          slashCommands
+    you drive the conversation                             the flow drives
+    Stage-0 drafts may be unclassified                      registered traceability is explicit
+    artifacts: comments, drafts                            artifacts: lifecycle
+    best for: thinking                                     best for: finishing
+        │                                                       │
+        └────────── you switch when the design stabilizes ──────┘
+```
+```
+   ┌────────────────────────────────────────────────────────────┐
+   │  1  exploring a new feature      idea is still rough        │
+   │  2  freely drafting test ideas   Stage-0, no categories yet │
+   │  3  clarifying requirements      what does "correct" mean?  │
+   │  4  troubleshooting              why is this test failing?  │
+   │  5  one-off work                 too small to formalize     │
+   └────────────────────────────────────────────────────────────┘
+```
+```
+Using CaTDD (methodPrompts/CaTDD_methodPrompt.md), help me discover
+source-backed verification obligations for an event queue component.
+
+Context:
+  - producers post events asynchronously
+  - consumers pull events, optionally blocking
+  - the queue has a fixed capacity
+
+Read the authoritative API, requirements, and design sources first.
+Begin with a Stage-0 source/rule inventory, dimensions, and questions.
+Then propose P0 US/AC/TP/TC links with registered, project-wide IDs.
+Do not invent expected outcomes or write implementation code.
+Report Discovery Gate gaps before recommending implementation.
+```
+```
+   SYMPTOM                              WHAT IT MEANS
+   ───────                              ─────────────
+   repeating the same instructions      the method is not written down
+   losing track of decisions            the design has no home
+   unsure which tests exist             there is no status list
+   can't hand work to a teammate        progress is not shareable
+   can't resume after a week            context lived only in the chat
+```
+```
+   VibeCoding                                        SpecCoding
+   ──────────                                        ──────────
+   Explore → Brainstorm → Draft → Discuss
+                              │
+                              └── inflection point ──►  Classify → Design
+                                                        Skeletons → Review
+                                                        → Implement → Commit
+                                                        → Close
+```
+```
+   1  SHARE      paste methodPrompts/CaTDD_methodPrompt.md
+   2  DESCRIBE   "Using CaTDD, design tests for [component]"
+   3  SUPPLY     API headers, spec docs, existing test files
+   4  ITERATE    review, refine, ask for alternatives
+   5  PRODUCE    source-linked US/AC/TP/TC design, test code, production code
+   6  PRESERVE   copy the output into your own files
+```
+```
+Using CaTDD methodology (from methodPrompts/CaTDD_methodPrompt.md),
+help me design the Typical skeleton for an event queue component.
+
+Key concerns:
+- Producers post events asynchronously
+- Consumers pull events with optional blocking
+- Queue has a fixed capacity
+
+Coverage dimensions: Producer × Consumer × Mode
+Priority: Default P0 order (Typical → Edge → Misuse → Fault)
+```
+```
+Coverage Matrix:  Producer × Consumer × Mode
+
+   ┌────────────┬────────────┬───────────┬──────────────────────────┐
+   │ Producer   │ Consumer   │ Mode      │ Scenario                 │
+   ├────────────┼────────────┼───────────┼──────────────────────────┤
+   │ Single     │ Single     │ Callback  │ US-1: basic event flow   │
+   │ Single     │ Single     │ Pull      │ US-2: polling flow       │
+   │ Multiple   │ Single     │ Callback  │ US-3: fan-in             │
+   └────────────┴────────────┴───────────┴──────────────────────────┘
+
+P0 Functional / Typical User Stories:
+
+US-1: As an event producer,
+      I want to post events to a queue for asynchronous processing,
+      So that my producer thread is not blocked by consumer work.
+
+US-2: As an event consumer,
+      I want to pull events from the queue with optional blocking,
+      So that I can process events when ready without busy-waiting.
+
+US-3: As a system operator,
+      I want multiple producers to safely post to the same queue,
+      So that events from different sources are handled correctly.
+```
+```
+   PHASE 1          PHASE 2           PHASE 3           PHASE 4
+   Understanding →  Design        →   Implementation →  Iteration
+   ─────────────    ─────────────     ──────────────    ─────────────
+   read sources     write comments    meaningful RED → GREEN       next TC,
+   ask questions    US / AC / TP / TC one TC at a time              gate review
+   no output yet    no code yet       code appears      status updated
+```
+```
+"I'm building a [component]. Here are the API headers.
+Using CaTDD, what should I test and how should I prioritize?"
+```
+```
+"Good. Now inventory the source-backed obligations, draft the discovery ledger,
+and classify the resolved items into CaTDD categories. Keep open questions visible."
+```
+```
+"Implement the selected Typical test case. Follow the meaningful RED→GREEN
+cycle at mockSysRtm; do not treat setup or compilation failures as RED."
+```
+```
+"Now the Edge tests. And add tests for queue full behavior."
+```
+```
+   one turn of the loop
+   ───────────────────
+   design 1 TC  →  RED  →  minimal code  →  GREEN  →  update status
+        │                                                    │
+        └────────────── next TC in priority order ◄──────────┘
+```
+```
+   ┌──────────────────────────────────────────────────────────────┐
+   │  the component is new, requirements are still emerging       │
+   │  you are the only developer on it                            │
+   │  you need to explore before committing to structure          │
+   │  scope is small:  <5 User Stories,  <20 test cases           │
+   │  you want fast iteration with no lifecycle overhead          │
+   └──────────────────────────────────────────────────────────────┘
+```
+```
+   ┌──────────────────────────────────────────────────────────────┐
+   │  requirements stabilized and need traceability               │
+   │  teammates are involved                                      │
+   │  work must pause and resume across days                      │
+   │  scope is large:  5+ User Stories,  20+ test cases           │
+   │  you want reproducible /TEST_* and /SPEC_* sequences           │
+   │  stakeholders need progress visibility                       │
+   └──────────────────────────────────────────────────────────────┘
+```
+```
+   VibeCoding:   Explore → Brainstorm → Draft → Discuss
+                                            │
+                              inflection point
+                                            │
+   SpecCoding:   Classify → Design Skeletons → Review → Implement
+                                                       → Commit → Close
+```
+```
+   ┌────────────────────────────────────────────────────────────────┐
+   │  1  master method prompt   CaTDD_methodPrompt.md               │
+   │     priority framework, categories, US/AC/TP/TC format,       │
+   │     status tracking, quality gates                             │
+   ├────────────────────────────────────────────────────────────────┤
+   │  2  category prompt        CaTDD_methodPrompt4Cat-*.md         │
+   │     only when the work sits inside one specific category       │
+   ├────────────────────────────────────────────────────────────────┤
+   │  3  API interfaces         headers, spec docs, protocol defs   │
+   │     the component under test                                   │
+   ├────────────────────────────────────────────────────────────────┤
+   │  4  existing test files    so the LLM follows your conventions │
+   │     and does not duplicate what already exists                 │
+   └────────────────────────────────────────────────────────────────┘
+```

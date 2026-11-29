@@ -90,6 +90,9 @@ SPEC commands drive work through a traceable SpecCoding lifecycle. They operate 
 
 - `SPEC_initProjectContext` — create the first project context file
 - `SPEC_analyzeIssue` — turn an issue into a traceable user story
+- `SPEC_importProductRequire` — preserve a PRD/BRD/SRS/RFP source without creating stories
+- `SPEC_analyzeProductRequire` — create or evolve the living PRD through `decompose`, `next_wave`, or `reconcile_delta`
+- `SPEC_analyzeFeature` — materialize one selected PRD capability as a traceable user story
 - `SPEC_takeArchDesign` — produce the high-level architecture design
 - `SPEC_designTests` — route reviewed story/design inputs into CaTDD test design
 - `SPEC_commitPreStoryWorks` — commit intake and analysis before opening a story
@@ -482,7 +485,7 @@ P0/P1 stable coverage (completed)
          ├─ TEST_designRobustSkeleton
          ├─ TEST_designCompatibilitySkeleton
          ├─ TEST_designConfigurationSkeleton
-         ├─ TEST_designSecuritySkeleton
+         ├─ CaTDD_methodPrompt4Cat-Security.md (direct)
          └─ Diagnosis  (method prompt; no dedicated TEST command)
                         │
                         ▼
@@ -1210,7 +1213,7 @@ Follow the target command's `Subagent Recommendation` and the team's delegation 
 
 ## From Commands to Automation
 
-Slash commands are the bridge between VibeCoding's conversational flexibility and repeatable SpecCoding. When a developer invokes `/TEST_implTestCase`, a compatible CodeAgent reads the portable contract and applies the CaTDD method. `/SPEC_analyzeIssue` reads the raw input, creates a traceable story, and archives the source with its Chat History. The command layer is usable independently of the still-incremental `specCodeAgentCLI` design target.
+Slash commands are the bridge between VibeCoding's conversational flexibility and repeatable SpecCoding. When a developer invokes `/TEST_implTestCase`, a compatible CodeAgent reads the portable contract and applies the CaTDD method. `/SPEC_analyzeIssue` reads the raw input, creates a traceable story, and archives the source with its Chat History.
 
 The next chapter, **applyClassicSWE**, connects these repeatable workflows to the enduring TDD, BDD, and DDD practices they build on.
 

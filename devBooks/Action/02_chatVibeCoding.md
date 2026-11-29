@@ -674,6 +674,7 @@ The bridge between VibeCoding (this chapter) and SpecCoding (chapter 03) is the 
 
 ```
    1  preserve    link the discovery ledger and qualified US/AC/TP/TC design
+                  record the Mutual Intent Contract with /SPEC_clearStoryIntent
    2  initialize  /SPEC_initProjectContext      shared project context
    3  import      /SPEC_importFeature           traceable story artifacts
                   /SPEC_importIssue

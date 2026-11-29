@@ -390,6 +390,11 @@ Spec Kit and OpenSpec are valuable specification workflows. They organize projec
 
 **OpenSpec** gives you fluid change management: propose → apply → verify → archive. CaTDD adds a user-story lifecycle and verification design/evidence model; it does not imply OpenSpec cannot run or verify tests.
 
+CaTDD occupies the post-LLM, AI-native, and Agentic software-engineering
+landscape by keeping specifications executable as source-backed verification
+evidence. A model or coding agent can accelerate implementation, but the
+specification-to-evidence chain remains explicit and reviewable.
+
 ### One bug, three tools
 
 Here is the same defect seen through each tool. QA reports: *"IOC_post returns success on a destroyed handle."*

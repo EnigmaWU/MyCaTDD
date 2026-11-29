@@ -181,8 +181,7 @@ MyCaTDD separates method semantics, portable commands, agent execution, and reus
 ├─────────────────────────────────────────────────────┤
 │ [3] codeAgents      — agent execution layer          │
 │     utCodeAgentCLI has a runnable implementation    │
-│     specCodeAgentCLI is a design target, not a      │
-│     finished production CLI                        │
+│     execution adapters follow method/command rules  │
 ├─────────────────────────────────────────────────────┤
 │ [4] agentSkills     — how it is packaged to go      │
 │     Comment-alive TDD skill, SpecCoding skill       │
@@ -238,31 +237,31 @@ The layer contains:
 
 ### Layer 3: codeAgents — The Execution Layer
 
-`codeAgents/` contains agent-focused CLI layers at different maturity levels. `utCodeAgentCLI` has a runnable implementation; `specCodeAgentCLI` documents an intended layer contract and is not yet a complete production CLI.
+`codeAgents/` contains the agent execution layer. This edition documents only
+execution capabilities that are implemented and usable now. Each execution
+adapter consumes the method and command contracts without redefining them.
 
 ```
   developer goal
         │
         ▼
-  ┌───────────────────┐      ┌────────────────────────┐
-  │ utCodeAgentCLI    │      │ specCodeAgentCLI       │
-  │ unit testing      │      │ specification          │
-  ├───────────────────┤      ├────────────────────────┤
-  │ plans from method │      │ runs module-level      │
-  │ constraints       │      │ SpecCoding flow        │
-  │ invokes TEST_*      │      │ invokes SPEC_*         │
-  │ collects traces   │      │ reuses utCodeAgentCLI  │
-  │ reflects and      │      │ keeps traceability     │
-  │ feeds back        │      │ from intent to checks  │
-  └───────────────────┘      └────────────────────────┘
-        └───────────────┬───────────────┘
-                        ▼
-              spec  →  unit tests  →  results
+  ┌───────────────────┐
+  │ utCodeAgentCLI    │
+  │ unit testing      │
+  ├───────────────────┤
+  │ plans from method │
+  │ constraints       │
+  │ invokes TEST_*    │
+  │ collects traces   │
+  │ reflects and      │
+  │ feeds back        │
+  └───────────────────┘
+          │
+          ▼
+   tests  →  results
 ```
 
 - **`utCodeAgentCLI`** is a runnable agent CLI for CaTDD-oriented test design and implementation. Its behavior must follow the current method and command contracts, including source-backed discovery, project-wide traceability, category classification, and explicit test-scope evidence.
-
-- **`specCodeAgentCLI`** is a documented design target for module-level SpecCoding orchestration. Px-SpecFlow itself is operational as portable slash-command content; the CLI layer is not yet a complete runnable implementation.
 
 ### Layer 4: agentSkills — The Packaging Layer
 
@@ -1073,3 +1072,6 @@ rg -n --hidden --glob '!.git/**' -F 'US-261029.070001' .
 ```
 
 Expected: the registry, AC declarations, authoritative TP rows, and TC references are discoverable by the same alias. Search a qualified AC or TC ID to find its linked TPs. Distinguish declarations from examples and preserve legacy mappings; a grep hit proves a reference, not verification, and an empty search is not a complete uniqueness check.
+
+Use `SPEC_designTests` after the requirement and design gates pass to route the
+qualified acceptance criteria into the appropriate CaTDD test-design flow.
