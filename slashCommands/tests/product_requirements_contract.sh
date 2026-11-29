@@ -11,12 +11,15 @@ set -eu
 # @[StoryIdAlias]: US-261118.221254
 # @[RefinementStory]: US-catddMaintainer-improveProductRequirementAnalysisQuality
 # @[RefinementStoryIdAlias]: US-261128.162112
+# @[TerminologyStory]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[TerminologyStoryIdAlias]: US-261129.212225
 # @[SourceSPEC]: ../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md
 # @[RefinementSourceSPEC]: ../../.catdd/spec/doneUS/20261128-refine-product-require-analysis-quality-UserStory.md
+# @[TerminologySourceSPEC]: ../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md
 # @[SourceUT]: README_ProductRequirementsDetailDesign.md
 # @[VerifyDesign]: README_DetailVerifyDesign.md
 # @[Template]: P0 functional comment skeleton; the POSIX shell target has no language-specific CaTDD implementation template
-# @[Status]: mockSysRtm ➖ N/A (no injected runtime) | realSysRtm 🟢 GREEN/PASSED (64 TCs: 45 baseline + 19 refinement)
+# @[Status]: mockSysRtm 🟢 GREEN/PASSED (64 existing TCs) + 30 reviewed FEAT/EXP skeleton TCs | realSysRtm ➖ N/A (no external runtime)
 #
 # OVERVIEW:
 #   This skeleton proves that the implemented slash-command and method-prompt
@@ -26,7 +29,7 @@ set -eu
 #
 # DISCOVERY SCOPE:
 #   SUT=slashCommands+methodPrompts source contracts
-#   feature=product_requirements
+#   feature=product_requirements + FEAT/EXP terminology
 #   level=UnitTesting
 #   scope=realSysRtm
 #   discovery_ledger=slashCommands/tests/README_DetailVerifyDesign.md
@@ -40,23 +43,31 @@ set -eu
 #             CaTDD_methodPrompt-testStructure.md, and all four P0 category prompts
 #   promotion=P1/P2 not promoted; the accepted design contains no active
 #             state/concurrency or quality-threshold obligation in this scope
-#   review=TEST_reviewFuncTestsSkeleton
+#   review=TEST_reviewFuncTestsSkeleton for baseline, refinement, and FEAT/EXP P0 sets
 #
 # DESIGN GATE SUMMARY:
 #   baseline_active_tcs=45
 #   refinement_green_tcs=19
-#   refinement_skeleton_tcs=0
+#   terminology_skeleton_tcs=30
 #   historical_superseded_tcs=10
 #   refinement_routing=Typical 11 | Edge 4 | Misuse 2 | Fault 2
 #   baseline_routing=Typical 26 | Edge 4 | Misuse 8 | Fault 7
-#   cardinality=PASS: each refinement TC covers one TP and one owning AC
+#   cardinality=PASS: each FEAT/EXP TC covers one TP and one owning AC
 #   discovery_status=PASS for the reviewed source scope
-#   skeleton_review=PASS; ready_for_implementation=yes for reviewed test implementation
+#   skeleton_review=PASS for FEAT/EXP; ready_for_implementation=yes
 #
 # IMPLEMENTATION STATE:
 #   All 45 baseline TCs have executable four-phase bodies and pass against the
 #   implemented Product Requirements source contracts.
 #   TC-059..077 have four-phase implementations that pass the source contracts.
+#   TC-089..118 exist as comment-only FEAT/EXP skeletons.
+#
+# SKELETON REVIEW:
+#   verdict=PASS
+#   cardinality=30 unique TPs / 30 unique TCs / 30 trace rows
+#   categories=Typical, Edge, Misuse, Fault
+#   design_source=README_DetailVerifyDesign.md
+#   executable_bodies=none at review time
 #
 # IMPLEMENTATION HANDOFF:
 #   All test slices target the same POSIX shell file, so implementation must be
@@ -151,6 +162,14 @@ set -eu
 #   Required validation before product-code work:
 #     TEST_reviewFuncTestsSkeleton -> SPEC_implTests (valid RED) ->
 #     SPEC_reviewImplTests -> SPEC_implProductCodes
+#
+#   tc_slice FEAT-T01: TC-089..093 -> AC-Typical-01 / TP-086..090
+#   tc_slice FEAT-T02: TC-094..097 -> AC-Typical-02 / TP-091..094
+#   tc_slice FEAT-T03: TC-098..102 -> AC-Typical-03 / TP-095..099
+#   tc_slice FEAT-T04 [P]: TC-103..105 -> AC-Typical-04 / TP-100..102
+#   tc_slice FEAT-E01: TC-106..110 -> AC-Edge-01 / TP-103..107
+#   tc_slice FEAT-M01: TC-111..114 -> AC-Misuse-01 / TP-108..111
+#   tc_slice FEAT-F01: TC-115..118 -> AC-Fault-01 / TP-112..115
 #=================================================================================================
 
 #=================================================================================================
@@ -2796,6 +2815,480 @@ tc_077_verify_source_contract_by_required_surface_drift_expect_specific_failure_
     rm -rf "$temp_root"
     trap - EXIT HUP INT TERM
 }
+
+#=================================================================================================
+# FEAT/EXP Contract / P0 Functional / ValidFunc / Typical
+#=================================================================================================
+# @[SUT]: slashCommands Product Requirements contracts + methodPrompts semantics
+# @[TestLevel]: UnitTesting
+# @[TestScope]: mockSysRtm
+# @[Class]: P0 Functional / ValidFunc
+# @[Category]: Typical
+# @[Priority]: P0
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01, US-261129.212225-AC-Typical-02, US-261129.212225-AC-Typical-03, US-261129.212225-AC-Typical-04
+# @[TP]: US-261129.212225-TP-086..096, US-261129.212225-TP-099..102
+# @[TC]: US-261129.212225-TC-089..099, US-261129.212225-TC-102..105
+# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md
+# @[SourceUT]: README_ProductRequirementsDetailDesign.md#feat-exp-and-5w1h-data-contract
+# @[SourceVerify]: README_DetailVerifyDesign.md#test-point-discovery-ledger
+# @[Template]: POSIX shell contract-test fallback; no CaTDD_designAndImplTemplate.sh exists
+# @[Route]: SPEC_designTests -> TEST_designFuncTestsSkeleton
+#=================================================================================================
+
+# TC-089
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01
+# @[TP]: US-261129.212225-TP-086
+# @[TC]: US-261129.212225-TC-089
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-01 | US-261129.212225-TP-086 | US-261129.212225-TC-089
+# @[Name]: verifyFeatRegistry_byTotalFeature_expectStableFeatureKey
+# @[Purpose]: Prove FEAT is the total-feature identity.
+# @[Brief]: Inspect the method and PRD template for one stable PRD-FEAT record per total feature.
+# @[Expect]: A total product feature MUST use one stable PRD-FEAT-* identity.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-090
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01
+# @[TP]: US-261129.212225-TP-087
+# @[TC]: US-261129.212225-TC-090
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-01 | US-261129.212225-TP-087 | US-261129.212225-TC-090
+# @[Name]: verifyExpOwnership_byChildExpectation_expectSingleFeatureOwner
+# @[Purpose]: Prove each EXP has one owning FEAT.
+# @[Brief]: Inspect the expectation schema and relation rule for one-to-many FEAT ownership.
+# @[Expect]: Each PRD-EXP-* MUST name exactly one owning PRD-FEAT-*; one FEAT MAY own many EXPs.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-091
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01
+# @[TP]: US-261129.212225-TP-088
+# @[TC]: US-261129.212225-TC-091
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-01 | US-261129.212225-TP-088 | US-261129.212225-TC-091
+# @[Name]: verifyExpSchema_by5W1H_expectAllDimensionsExposed
+# @[Purpose]: Prove the EXP schema exposes relevant 5W1H dimensions.
+# @[Brief]: Read the expectation-record fields for WHO, WHEN, WHERE, WHAT, WHY, and product HOW.
+# @[Expect]: The EXP contract MUST expose all six 5W1H dimensions.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-092
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01
+# @[TP]: US-261129.212225-TP-089
+# @[TC]: US-261129.212225-TC-092
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-01 | US-261129.212225-TP-089 | US-261129.212225-TC-092
+# @[Name]: verifyExpDimension_byIrrelevantContext_expectNaRationale
+# @[Purpose]: Prevent silent omission of inapplicable dimensions.
+# @[Brief]: Inspect the N/A rule for EXP fields.
+# @[Expect]: An irrelevant dimension MUST be recorded as N/A with rationale rather than omitted.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-093
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-01
+# @[TP]: US-261129.212225-TP-090
+# @[TC]: US-261129.212225-TC-093
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-01 | US-261129.212225-TP-090 | US-261129.212225-TC-093
+# @[Name]: verifyProductHow_byInternalDesign_expectQuarantine
+# @[Purpose]: Keep implementation HOW out of product expectations.
+# @[Brief]: Inspect the product-HOW rule and candidate-solution quarantine.
+# @[Expect]: Internal design MUST remain a non-binding candidate and MUST NOT populate product HOW.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-094
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-02
+# @[TP]: US-261129.212225-TP-091
+# @[TC]: US-261129.212225-TC-094
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-02 | US-261129.212225-TP-091 | US-261129.212225-TC-094
+# @[Name]: verifyFeatureRecord_byRequiredFields_expectCompleteSchema
+# @[Purpose]: Prove Feature records are complete enough for downstream selection.
+# @[Brief]: Inspect required Feature fields in the detailed design and template.
+# @[Expect]: Feature records MUST include identity, intent, context, evidence, delivery state, and legacy aliases.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-095
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-02
+# @[TP]: US-261129.212225-TP-092
+# @[TC]: US-261129.212225-TC-095
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-02 | US-261129.212225-TP-092 | US-261129.212225-TC-095
+# @[Name]: verifyExpectationRecord_byRequiredFields_expectCompleteSchema
+# @[Purpose]: Prove Expectation records are complete and owned.
+# @[Brief]: Inspect required Expectation fields and ownership in the design/template.
+# @[Expect]: Expectation records MUST include owner, type, 5W1H, source, fit criterion, disposition, and aliases.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-096
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-02
+# @[TP]: US-261129.212225-TP-093
+# @[TC]: US-261129.212225-TC-096
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-02 | US-261129.212225-TP-093 | US-261129.212225-TC-096
+# @[Name]: verifySourceLedger_byRequiredSchema_expectDispositionFields
+# @[Purpose]: Make source conservation structurally testable.
+# @[Brief]: Inspect PRD-TAIL fields and all allowed disposition tokens.
+# @[Expect]: Every source row MUST expose identity, evidence, disposition, required reference, and conservation count fields.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-097
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-02
+# @[TP]: US-261129.212225-TP-094
+# @[TC]: US-261129.212225-TC-097
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-02 | US-261129.212225-TP-094 | US-261129.212225-TC-097
+# @[Name]: verifySourceLedger_byConservation_expectExactTotal
+# @[Purpose]: Preserve the 100% source-obligation invariant.
+# @[Brief]: Inspect exact-total and disposition-specific reference rules.
+# @[Expect]: The source count MUST equal the declared total and every required target/reference MUST resolve.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-098
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03
+# @[TP]: US-261129.212225-TP-095
+# @[TC]: US-261129.212225-TC-098
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-03 | US-261129.212225-TP-095 | US-261129.212225-TC-098
+# @[Name]: verifyAnalyzeFeature_byCurrentFeat_expectOneStory
+# @[Purpose]: Prove FEAT is the story-selection unit.
+# @[Brief]: Inspect SPEC_analyzeFeature input and output contract for one-FEAT/one-story behavior.
+# @[Expect]: One current PRD-FEAT-* input MUST produce exactly one independently testable User Story.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-099
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03
+# @[TP]: US-261129.212225-TP-096
+# @[TC]: US-261129.212225-TC-099
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-03 | US-261129.212225-TP-096 | US-261129.212225-TC-099
+# @[Name]: verifyStoryTrace_bySelectedFeat_expectRelevantExpEvidence
+# @[Purpose]: Bound PRD extraction to the selected feature.
+# @[Brief]: Inspect the handoff trace fields for relevant expectations and evidence.
+# @[Expect]: The story MUST trace only relevant EXPs, fit criteria, invariants, evidence, and verification obligations.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-102
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03
+# @[TP]: US-261129.212225-TP-099
+# @[TC]: US-261129.212225-TC-102
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-03 | US-261129.212225-TP-099 | US-261129.212225-TC-102
+# @[Name]: verifyStoryGeneration_byUnrelatedPrd_expectExcluded
+# @[Purpose]: Prevent unrelated PRD copying.
+# @[Brief]: Inspect the relevance-scoped extraction rule.
+# @[Expect]: PRD content unrelated to the selected FEAT and its EXPs MUST be excluded.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-103
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-04
+# @[TP]: US-261129.212225-TP-100
+# @[TC]: US-261129.212225-TC-103
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-04 | US-261129.212225-TP-100 | US-261129.212225-TC-103
+# @[Name]: verifyAuthorizedSurfaces_byFeatExpContract_expectSynchronized
+# @[Purpose]: Prevent cross-layer terminology drift.
+# @[Brief]: Inspect all authorized command, method, template, flow, guide, and verification surfaces.
+# @[Expect]: Applicable surfaces MUST use the same FEAT/EXP and 5W1H semantics.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-104
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-04
+# @[TP]: US-261129.212225-TP-101
+# @[TC]: US-261129.212225-TC-104
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-04 | US-261129.212225-TP-101 | US-261129.212225-TC-104
+# @[Name]: verifyFlowGuides_byEnglishChineseMirrors_expectParity
+# @[Purpose]: Preserve bilingual lifecycle guidance.
+# @[Brief]: Compare heading shape and FEAT/EXP references in EN/ZH flows and guides.
+# @[Expect]: English and Chinese mirrors MUST have matching structure and lifecycle references.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-105
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-04
+# @[TP]: US-261129.212225-TP-102
+# @[TC]: US-261129.212225-TC-105
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-04 | US-261129.212225-TP-102 | US-261129.212225-TC-105
+# @[Name]: verifyContractInventory_byRequiredSurfaces_expectCompleteAssertions
+# @[Purpose]: Keep the local contract test synchronized with its source inventory.
+# @[Brief]: Inspect the test overview and TC declarations for all required surfaces.
+# @[Expect]: The contract test MUST declare assertions for every required authorized source surface.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+#=================================================================================================
+# FEAT/EXP Contract / P0 Functional / ValidFunc / Edge
+#=================================================================================================
+# @[SUT]: slashCommands Product Requirements contracts + methodPrompts semantics
+# @[TestLevel]: UnitTesting
+# @[TestScope]: mockSysRtm
+# @[Class]: P0 Functional / ValidFunc
+# @[Category]: Edge
+# @[Priority]: P0
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-103..107
+# @[TC]: US-261129.212225-TC-106..110
+# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md
+# @[SourceUT]: README_ProductRequirementsDetailDesign.md#feat-exp-and-5w1h-data-contract
+# @[SourceVerify]: README_DetailVerifyDesign.md#test-point-discovery-ledger
+# @[Template]: POSIX shell contract-test fallback; no CaTDD_designAndImplTemplate.sh exists
+# @[Route]: SPEC_designTests -> TEST_designFuncTestsSkeleton
+#=================================================================================================
+
+# TC-106
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-103
+# @[TC]: US-261129.212225-TC-106
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Edge-01 | US-261129.212225-TP-103 | US-261129.212225-TC-106
+# @[Name]: verifyNonFunctionalObligations_byResolvedSource_expectTypedExp
+# @[Purpose]: Preserve non-functional expectations under the EXP model.
+# @[Brief]: Inspect quality, constraint, architecture-driver, and operational EXP types.
+# @[Expect]: Resolved non-functional obligations MUST become their typed PRD-EXP variants.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-107
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-104
+# @[TC]: US-261129.212225-TC-107
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Edge-01 | US-261129.212225-TP-104 | US-261129.212225-TC-107
+# @[Name]: verifyBoundaryObligations_byResolvedSource_expectTypedExp
+# @[Purpose]: Preserve boundary, exclusion, and interface expectations.
+# @[Brief]: Inspect boundary, exclusion, and interface EXP types.
+# @[Expect]: Resolved boundary obligations MUST become their typed PRD-EXP variants.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-108
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-105
+# @[TC]: US-261129.212225-TC-108
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Edge-01 | US-261129.212225-TP-105 | US-261129.212225-TC-108
+# @[Name]: verifyUnresolvedQuestion_byOpenDecision_expectNoExpPromotion
+# @[Purpose]: Keep unresolved intent separate from approved EXPs.
+# @[Brief]: Inspect the Open Issues and source-ledger OPEN_QUESTION rules.
+# @[Expect]: An unresolved question MUST remain an open decision and MUST NOT become an approved EXP.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-109
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-106
+# @[TC]: US-261129.212225-TC-109
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Edge-01 | US-261129.212225-TP-106 | US-261129.212225-TC-109
+# @[Name]: verifyInternalSolution_byCandidateIdea_expectNoProductHow
+# @[Purpose]: Prevent implementation leakage into product expectations.
+# @[Brief]: Inspect the candidate-solution quarantine and product-HOW rule.
+# @[Expect]: Internal design MUST remain non-binding and MUST NOT populate product HOW.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-110
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Edge-01
+# @[TP]: US-261129.212225-TP-107
+# @[TC]: US-261129.212225-TC-110
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Edge-01 | US-261129.212225-TP-107 | US-261129.212225-TC-110
+# @[Name]: verifyLegacyIdentity_byMigrationReference_expectNormalizedAlias
+# @[Purpose]: Preserve historical identities without canonical drift.
+# @[Brief]: Inspect the revisioned Legacy Identity Mapping schema and rules.
+# @[Expect]: A historical CAP/CL identity MUST appear only through a normalized mapping row with provenance.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+#=================================================================================================
+# FEAT/EXP Contract / P0 Functional / InvalidFunc / Misuse
+#=================================================================================================
+# @[SUT]: slashCommands Product Requirements contracts + methodPrompts semantics
+# @[TestLevel]: UnitTesting
+# @[TestScope]: mockSysRtm
+# @[Class]: P0 Functional / InvalidFunc
+# @[Category]: Misuse
+# @[Priority]: P0
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03, US-261129.212225-AC-Misuse-01
+# @[TP]: US-261129.212225-TP-098, US-261129.212225-TP-108..111
+# @[TC]: US-261129.212225-TC-101, US-261129.212225-TC-111..114
+# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md
+# @[SourceUT]: README_ProductRequirementsDetailDesign.md#feat-exp-and-5w1h-data-contract
+# @[SourceVerify]: README_DetailVerifyDesign.md#test-point-discovery-ledger
+# @[Template]: POSIX shell contract-test fallback; no CaTDD_designAndImplTemplate.sh exists
+# @[Route]: SPEC_designTests -> TEST_designFuncTestsSkeleton
+#=================================================================================================
+
+# TC-101
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03
+# @[TP]: US-261129.212225-TP-098
+# @[TC]: US-261129.212225-TC-101
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-03 | US-261129.212225-TP-098 | US-261129.212225-TC-101
+# @[Name]: verifyAnalyzeFeature_byUnknownFeat_expectNoWrites
+# @[Purpose]: Prevent story creation from an unknown or retired feature.
+# @[Brief]: Inspect the input rejection and no-write rules for SPEC_analyzeFeature.
+# @[Expect]: An unknown or retired FEAT MUST fail before story, ledger, lane, or PRD writes.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-111
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Misuse-01
+# @[TP]: US-261129.212225-TP-108
+# @[TC]: US-261129.212225-TC-111
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Misuse-01 | US-261129.212225-TP-108 | US-261129.212225-TC-111
+# @[Name]: verifyCanonicalModel_byCapOrCl_expectRejection
+# @[Purpose]: Prevent CAP/CL from remaining canonical.
+# @[Brief]: Inspect rejection rules for canonical CAP/CL proposals.
+# @[Expect]: A proposal that presents CAP/CL as canonical MUST be rejected.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-112
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Misuse-01
+# @[TP]: US-261129.212225-TP-109
+# @[TC]: US-261129.212225-TC-112
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Misuse-01 | US-261129.212225-TP-109 | US-261129.212225-TC-112
+# @[Name]: verifyProductKeys_byCompetingReqOrBeh_expectRejection
+# @[Purpose]: Preserve the two-level product identity model.
+# @[Brief]: Inspect rejection rules for PRD-REQ and PRD-BEH product keys.
+# @[Expect]: A competing PRD-REQ-* or PRD-BEH-* product key MUST be rejected.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-113
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Misuse-01
+# @[TP]: US-261129.212225-TP-110
+# @[TC]: US-261129.212225-TC-113
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Misuse-01 | US-261129.212225-TP-110 | US-261129.212225-TC-113
+# @[Name]: verifyUnresolvedQuestion_byExpConversion_expectRejection
+# @[Purpose]: Prevent invented product commitments.
+# @[Brief]: Inspect rejection rules for unresolved-question promotion.
+# @[Expect]: Converting an unresolved question into an approved EXP MUST be rejected.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-114
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Misuse-01
+# @[TP]: US-261129.212225-TP-111
+# @[TC]: US-261129.212225-TC-114
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Misuse-01 | US-261129.212225-TP-111 | US-261129.212225-TC-114
+# @[Name]: verifyStoryUnit_byExpSelection_expectRejection
+# @[Purpose]: Keep one FEAT as the story-selection unit.
+# @[Brief]: Inspect rejection rules for per-EXP story generation.
+# @[Expect]: One story per EXP or EXP-based story selection MUST be rejected.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+#=================================================================================================
+# FEAT/EXP Contract / P0 Functional / InvalidFunc / Fault
+#=================================================================================================
+# @[SUT]: slashCommands Product Requirements contracts + methodPrompts semantics
+# @[TestLevel]: UnitTesting
+# @[TestScope]: mockSysRtm
+# @[Class]: P0 Functional / InvalidFunc
+# @[Category]: Fault
+# @[Priority]: P0
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03, US-261129.212225-AC-Fault-01
+# @[TP]: US-261129.212225-TP-097, US-261129.212225-TP-112..115
+# @[TC]: US-261129.212225-TC-100, US-261129.212225-TC-115..118
+# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261129-normalize-prd-feature-expectation-language-UserStory.md
+# @[SourceUT]: README_ProductRequirementsDetailDesign.md#feat-exp-and-5w1h-data-contract
+# @[SourceVerify]: README_DetailVerifyDesign.md#test-point-discovery-ledger
+# @[Template]: POSIX shell contract-test fallback; no CaTDD_designAndImplTemplate.sh exists
+# @[Route]: SPEC_designTests -> TEST_designFuncTestsSkeleton
+#=================================================================================================
+
+# TC-100
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Typical-03
+# @[TP]: US-261129.212225-TP-097
+# @[TC]: US-261129.212225-TC-100
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Typical-03 | US-261129.212225-TP-097 | US-261129.212225-TC-100
+# @[Name]: verifyAnalyzeFeature_byLivingPrd_expectByteStableInput
+# @[Purpose]: Prevent feature analysis from mutating the living PRD.
+# @[Brief]: Inspect the no-side-effect invariant for SPEC_analyzeFeature.
+# @[Expect]: Feature analysis MUST leave the living PRD byte-for-byte unchanged.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-115
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Fault-01
+# @[TP]: US-261129.212225-TP-112
+# @[TC]: US-261129.212225-TC-115
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Fault-01 | US-261129.212225-TP-112 | US-261129.212225-TC-115
+# @[Name]: verifyRequiredSurface_byMissingContract_expectDiagnostic
+# @[Purpose]: Make missing source surfaces fail observably.
+# @[Brief]: Inspect the diagnostic rule for missing or contradictory FEAT/EXP surfaces.
+# @[Expect]: A missing or contradictory required surface MUST fail and name the surface.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-116
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Fault-01
+# @[TP]: US-261129.212225-TP-113
+# @[TC]: US-261129.212225-TC-116
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Fault-01 | US-261129.212225-TP-113 | US-261129.212225-TC-116
+# @[Name]: verifyConservation_byLostSourceObligation_expectDiagnostic
+# @[Purpose]: Make source loss fail observably.
+# @[Brief]: Inspect the source-row conservation failure rule.
+# @[Expect]: An unaccounted source obligation or broken total MUST fail and name the source row.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-117
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Fault-01
+# @[TP]: US-261129.212225-TP-114
+# @[TC]: US-261129.212225-TC-117
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Fault-01 | US-261129.212225-TP-114 | US-261129.212225-TC-117
+# @[Name]: verifyLegacyAlias_byCollisionOrRewrite_expectFailurePreservation
+# @[Purpose]: Prevent loss or corruption of historical identities.
+# @[Brief]: Inspect alias collision and no-silent-rewrite failure rules.
+# @[Expect]: Alias collision or silent rewrite MUST fail and preserve the prior mapping.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
+
+# TC-118
+# @[US]: US-catddMaintainer-normalizePrdFeatureExpectationLanguage
+# @[StoryIdAlias]: US-261129.212225
+# @[AC]: US-261129.212225-AC-Fault-01
+# @[TP]: US-261129.212225-TP-115
+# @[TC]: US-261129.212225-TC-118
+# @[Trace]: US-261129.212225 | US-261129.212225-AC-Fault-01 | US-261129.212225-TP-115 | US-261129.212225-TC-118
+# @[Name]: verifyContractCheck_byFailure_expectCompletionBlocked
+# @[Purpose]: Prevent failed contract verification from reporting success.
+# @[Brief]: Inspect the failed-contract completion-blocking rule.
+# @[Expect]: A failed required contract assertion MUST block completion.
+# @[Status]: mockSysRtm ⚪ SKELETON | realSysRtm ➖ N/A
 
 #=================================================================================================
 # SELECTED TEST EXECUTION
