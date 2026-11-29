@@ -18,7 +18,7 @@ Persist team-shared artifacts such as `.catdd/metaspec/projectContext.md`, `.cat
 | [SPEC_importProductRequire](SPEC_importProductRequire.md) | Import a PRD, BRD, SRS, RFP, or product brief into pending Product Requirements intake without analysis. |
 | [SPEC_analyzeIssue](SPEC_analyzeIssue.md) | Analyze pending issue input, archive raw input, and generate a repair-oriented user story. |
 | [SPEC_analyzeFeature](SPEC_analyzeFeature.md) | Analyze pending feature input, archive raw input, and generate a value-oriented user story. |
-| [SPEC_analyzeProductRequire](SPEC_analyzeProductRequire.md) | Decompose, advance waves, or reconcile revisions in the living Product Requirements root. |
+| [SPEC_analyzeProductRequire](SPEC_analyzeProductRequire.md) | Decompose, advance waves, or reconcile revisions with Quality Gateway, elicitation checkpoints, invariants, tail conservation, and product/interface separation. |
 | [SPEC_analyzeAbortedUserStory](SPEC_analyzeAbortedUserStory.md) | Re-analyze aborted story evidence into a later todo story. |
 | [SPEC_whatsNextTask](SPEC_whatsNextTask.md) | Recommend the next SpecCoding task from current lifecycle state. |
 | [SPEC_whatsWrong](SPEC_whatsWrong.md) | Switch a `manualMode` session from SpecCoding into VibeCoding when the Flow cannot name what is wrong, then reconcile findings back into the Flow. |

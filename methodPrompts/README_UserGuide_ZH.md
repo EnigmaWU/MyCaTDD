@@ -134,6 +134,11 @@ CaTDD 首先面向 **Embedded Linux（嵌入式 Linux）**，其次是 **Microse
 方案提示。命令通过 `decompose`、`next_wave` 与 `reconcile_delta` 演进 PRD，
 但不直接创建用户故事。选定的 PRD 特性随后交给 `SPEC_analyzeFeature`。
 
+分析契约使用五个闭式引导模块、六轴隐藏假设扫描、十项质量网关、稳定的
+`PRD-DEC-*` 检查点、功能与不变量索引、原子尾规则守恒，以及分离的产品义务
+与候选接口记录。`DontCare` 必须委托给显式项目上下文默认值；`DontKnow`
+在决策负责人解决前保持为阻塞的 Pink Question。
+
 ## Usage Example
 
 在包含 `methodPrompts/` 的目标项目中运行：

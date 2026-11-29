@@ -8,6 +8,7 @@ This file is the project-level ledger for SpecCoding user story lifecycle state 
 
 | Story ID | StoryIdAlias | CreatedAt (UTC+08:00) | Authoritative Story / AC Source | Source IDs / Revision | Parent / Supersession |
 | --- | --- | --- | --- | --- | --- |
+| `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `US-261128.162112` | `2026-11-28T16:21:12+08:00` | `.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md` | `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md` | Successor refinement to the closed living-PRD command story; does not reopen it |
 | `US-specDeveloper-supportProductRequirementsInSpecFlow` | `US-261118.221254` | `2026-11-18T22:12:54+08:00` | `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md` | `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md` | Living PRD root (`README_ProductRequirements.md` + configurable path) and selected `PRD-CAP-*` to `SPEC_analyzeFeature` story handoff |
 | `US-vscodeDeveloper-manageCatddAndViewStatusInVscode` | `US-261115.105903` | `2026-11-15T10:59:03+08:00` | `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md` | `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md` (`plugExtentions/VSCode:v0.1`) | Initial `v0.1` walking skeleton for `plugExtentions/VSCode/` |
 | `US-specDeveloper-defineSpecCodeAgentCliUsageContract` | `US-261111.220010` | `2026-11-11T22:00:10+08:00` | `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md` | `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md` | Supersedes deprecated `utCodeAgentCLI` CLI contract direction |
@@ -23,6 +24,7 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 
 | Story ID | Title | State | Source | Trace Link |
 | --- | --- | --- | --- | --- |
+| `US-catddMaintainer-improveProductRequirementAnalysisQuality` (`US-261128.162112`) | Strengthen `SPEC_analyzeProductRequire` with Volere, HiddenLens, invariant/tail/interface quality gates | `DOING` | `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md` | `.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md` |
 | `US-vscodeDeveloper-manageCatddAndViewStatusInVscode` (`US-261115.105903`) | CaTDD VS Code Extension `v0.1` walking skeleton (`install/update/diagnose` + `SPEC/TEST/HARNESS` status) | `TODO` | `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md` | `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md` |
 
 ### SUSPENDED Stories
@@ -48,7 +50,12 @@ None for `specCodeAgentCLI` or `plugExtentions/VSCode`. Legacy `utCodeAgentCLI` 
 ## Active Story
 
 ```text
-None
+US-catddMaintainer-improveProductRequirementAnalysisQuality
+Alias: US-261128.162112
+Path: .catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md
+State: DOING
+Execution mode: manualMode
+Branch: pending developer decision
 ```
 
 ## CaTDD-AC Ledger
@@ -92,21 +99,32 @@ None
 | `US-261118.221254-AC-Fault-01` | `US-specDeveloper-supportProductRequirementsInSpecFlow` | `CEX-03`, `RULE-03`, `RULE-04` | Analyzed PRD leaves open blocking `Pink Questions`, unresolved Fit-Criterion `Conflicts`, missing Non-Event/CRUD coverage, or `<100%` clause-disposition conservation | Historical contract evaluated generated Wave-1 stories | Superseded behavior: ProductRequire analysis wrote affected stories as Blocked; retained for identity/history only | Superseded by `AC-Fault-03` | `superseded` | Replaced 2026-11-28; current requirement is `AC-Fault-03` |
 | `US-261118.221254-AC-Fault-02` | `US-specDeveloper-supportProductRequirementsInSpecFlow` | `CEX-04`, `RULE-05`, `RULE-09` | Multiple populated metaspec workspaces exist, `next_wave`/`reconcile_delta` is called when the resolved PRD root is absent, a configured `custom_prd_dir` / `custom_prd_file` is invalid, or a binary `.pdf`/`.docx` source has not been converted/is unreadable | Workspace & input precondition checks run | `MUST` stop cleanly with zero partial file mutations, route multi-workspace drift to `HARNESS_migrateMetaspec`, route missing PRD root to `decompose` (or `ASK`), reject invalid configured roots, and instruct conversion to Markdown before import | Single resolved workspace, valid configured paths, existing root for update operations, and readable Markdown inputs proceed | `done` | `slashCommands/tests/product_requirements_contract.sh`; commit `f40a7df` |
 | `US-261118.221254-AC-Fault-03` | `US-specDeveloper-supportProductRequirementsInSpecFlow` | `CEX-05`, `RULE-03`, `RULE-04`, `RULE-10` | PRD has blocking questions, conflicting fit criteria, incomplete clause disposition, or a selected feature is blocked | ProductRequire analysis or PRD-backed `SPEC_analyzeFeature` evaluates the affected PRD state | `SPEC_analyzeProductRequire` `MUST` preserve issues in the living PRD and create no `todoUS`; `SPEC_analyzeFeature` `MUST NOT` mark an affected story Ready; unresolved intent or <100% clause conservation `MUST` stop and ask | A complete PRD feature with no blocking questions may produce a Ready story through `SPEC_analyzeFeature` | `done` | `slashCommands/tests/product_requirements_contract.sh`; commit `f40a7df` |
+| `US-261128.162112-AC-Typical-01` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-01`, `RULE-01`, `RULE-02` | A Horse or Elephant source with stakeholder, event, data, and fit-criterion evidence | PRD analysis performs boundary discovery and requirement qualification | `MUST` record PAM/stakeholder boundaries, evaluate all five probe families with evidence or not-applicable rationale, apply the ten Quality Gateway checks, and record Originator, Sat/Dissat, and Conflicts | Failed checks, missing negative stakeholders, or unevaluated probe families MUST NOT be treated as complete | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Typical-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-02`, `RULE-04`, `RULE-05`, `RULE-06` | A multi-capability seed or draft in BRAINSTORM mode | The analyzer performs requirement elicitation | `MUST` execute five modules, rank 3-5 options, record DontCare/DontKnow semantics, write a frozen checkpoint after each completed module with its decisions and downstream impact, support explicit reopening, and sweep six hidden-assumption axes | Open-ended prompts, unmapped defaults, omitted checkpoint evidence, or untracked assumptions MUST NOT count as valid elicitation | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Typical-03` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-03`, `RULE-07`, `RULE-08` | A source spanning features and containing lower-level tail statements | The analyzer decomposes the source into the living PRD | `MUST` build the Functionality/Invariant Index and atomically conserve 100% of tail-rule obligations | Summarizing tail rules into untraceable groups or losing one from the total MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Typical-04` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-04`, `EX-10`, `RULE-09`, `RULE-12` | Selected mechanisms must be portable across CaTDD projects | The story is implemented | `MUST` synchronize command, method, template, and local contract test inside `slashCommands/**` and `methodPrompts/**` while separating product and interface obligations | Command-only updates, contradictory semantics, or deferred-surface edits MUST NOT be accepted | `todo` | `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Edge-01` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-05`, `RULE-01`, `RULE-03` | A single-slice, moderate, or cross-capability product input | The analyzer selects Rabbit, Horse, or Elephant formality | `MUST` justify profile and break out under-sized Rabbit slices to issue/feature analysis | Forcing full ceremony onto a Rabbit or treating an Elephant as a Rabbit MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Edge-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-06`, `RULE-04`, `RULE-05` | An unresolved elicitation node reaches a developer decision point | Developer selects DontCare, DontKnow, or reopens a frozen preference | `MUST` cite a project default, create a blocking Pink Question, or record an explicit reopening decision with the affected downstream modules | Inventing defaults, treating DontKnow as approval, or silently overwriting freeze MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Edge-03` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-07`, `RULE-07`, `RULE-10` | One current PRD capability is selected from a larger living PRD | The selected functionality is handed to downstream story analysis | `MUST` extract only relevant clauses, invariants, evidence spans, and applicable Unit/Sys/User obligations | Copying the full PRD or dropping an applicable verification surface MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Misuse-01` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-08`, `RULE-09` | Source or caller supplies exact endpoint, CLI, signature, protocol, or exception detail as a product requirement | PRD analysis classifies the obligation | `MUST` preserve observable product intent and route exact interface detail as a non-binding architecture/detail-design candidate | Inventing interface details or accepting candidate contracts as PRD acceptance MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Misuse-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `EX-09`, `RULE-06`, `RULE-11` | A Misuse or Failure candidate is proposed | Candidate is checked against product evidence, project context, and architecture boundaries | `MUST` require grounded evidence and the correct SUT owner or route/exclude the candidate | Attaching an ungrounded or wrong-SUT candidate to the selected feature MUST NOT occur | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Fault-01` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `CEX-01`, `RULE-02`, `RULE-04`, `RULE-06`, `RULE-08` | A quality check, tail disposition, hidden-assumption owner, or Pink Question remains unresolved | The analyzer evaluates PRD completeness | `MUST` preserve every gap and MUST NOT claim complete analysis or ready functionality | A fully dispositioned PRD with no blocking question may complete normally | `todo` | Planned source contract in `slashCommands/tests/product_requirements_contract.sh` |
+| `US-261128.162112-AC-Fault-02` | `US-catddMaintainer-improveProductRequirementAnalysisQuality` | `CEX-05`, `RULE-12` | Required command, method, template, or contract-test surfaces drift or reach a prohibited path | The local source contract executes | `MUST` fail observably, name the missing or contradictory requirement, and block story closure | A synchronized, in-scope source set may pass | `todo` | `slashCommands/tests/product_requirements_contract.sh` |
 
-Current AC total: 15 active (`Typical` 8, `Edge` 2, `Misuse` 3,
-`Fault` 2) and 4 superseded (`Typical-02`, `Typical-03`,
-`Typical-04`, `Fault-01`). Verification traces naming files under
-`scripts/` are read-only evidence references; this story does not authorize
-modifying those files. Executable source-contract UnitTesting is authorized only
-through `slashCommands/tests/product_requirements_contract.sh`; SysTesting and
+New story AC total: 11 active (`Typical` 4, `Edge` 3, `Misuse` 2,
+`Fault` 2). The closed predecessor retains 15 active ACs and 4 superseded
+identities. Verification traces naming files under `scripts/` are read-only
+evidence references; stories do not authorize modifying those files. Executable
+source-contract UnitTesting is authorized only through
+`slashCommands/tests/product_requirements_contract.sh`; SysTesting and
 product-runtime behavior remain deferred.
 
 ## Lifecycle Links
 
 - Pending inbox: `.catdd/spec/pendingNews/`
-- Analyzed archive: `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`, `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md`, `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md`
+- Analyzed archive: `.catdd/spec/analyzedNews/20261128-refine-product-require-analysis-quality-Issue.md`, `.catdd/spec/analyzedNews/20261118-prd-specflow-support-Feature.md`, `.catdd/spec/analyzedNews/20261115-plugExtentions-VSCode-v0.1-Feature.md`, `.catdd/spec/analyzedNews/20261111-design-specCodeAgentCLI-usage-contract-Feature.md`
 - Todo queue: `.catdd/spec/todoUS/20261115-plugExtentions-VSCode-v0.1-UserStory.md`
-- Active story: none
+- Active story: `.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md`
 - Closed story: `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory.md`
 - Closed tasks: `.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md`, `.catdd/spec/doneUS/20261111-design-specCodeAgentCLI-usage-contract-UserStory-Tasks.md`
 - Aborted archive: `.catdd/spec/abortUS/20260830-utCodeAgentCLI-partial-closure-reconciliation-UserStory.md`

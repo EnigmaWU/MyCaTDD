@@ -1,14 +1,20 @@
 # Px-SpecFlow Product Requirements Detail Design
 
-This is the source-level detailed design for
-`US-specDeveloper-supportProductRequirementsInSpecFlow` (`US-261118.221254`).
-It is intentionally located under `slashCommands/tests/` because this story is
-restricted to source changes under `slashCommands/` and `methodPrompts/`.
+This is the source-level detailed design for the Product Requirements command
+contract. It currently extends
+`US-specDeveloper-supportProductRequirementsInSpecFlow`
+(`US-261118.221254`) with the PRD-analysis quality refinements in
+`US-catddMaintainer-improveProductRequirementAnalysisQuality`
+(`US-261128.162112`). It is intentionally located under `slashCommands/tests/`
+because both stories are restricted to source changes under `slashCommands/`
+and `methodPrompts/`.
 
 ## Story Context
 
-- Completed requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
-- Completed task plan: [PRD-Feature Story Tasks](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md)
+- Active refinement story: [PRD Quality Refinement Story](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md)
+- Active refinement tasks: [PRD Quality Refinement Tasks](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory-Tasks.md)
+- Completed baseline requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
+- Completed baseline task plan: [PRD-Feature Story Tasks](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory-Tasks.md)
 - Authoritative verification design: [Product Requirements Verification Design](README_DetailVerifyDesign.md)
 - SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
 - Test level and scope: `UnitTesting` / `realSysRtm`
@@ -26,6 +32,16 @@ The implementation MUST let a CodeAgent:
    `todoUS` story through `SPEC_analyzeFeature`;
 4. preserve the difference between living `youWantR`, temporal `metaspec`, and
    the project-wide story ledger.
+5. qualify PRD intent through the Volere-derived boundary model and ten-test
+   requirements Quality Gateway;
+6. execute the five closed-form elicitation modules with three-to-five ranked
+   choices, explicit `DontCare`/`DontKnow` semantics, and frozen checkpoints;
+7. sweep the six HiddenLens axes and route every assumption or Pink Question to
+   an explicit owning surface;
+8. maintain a Functionality and Invariant Index plus a 100%-conserved atomic
+   tail-rule ledger;
+9. separate product `youWantR` obligations from non-binding candidate interface
+   contracts and preserve relevance-scoped downstream verification surfaces.
 
 ## Artifact Ownership
 
@@ -65,11 +81,11 @@ PRD is the macro `youWantR` source, not a second story registry.
 | --- | --- |
 | Inputs | `pending_product_require` or the resolved living PRD root; `prd_operation`; optional `target_wave`; `analysis_mode`; `projectContext_file`; `execution_mode` |
 | Preconditions | Resolved workspace; valid configured PRD root; existing PRD root for `next_wave` and `reconcile_delta`; `execution_mode: manualMode` |
-| `decompose` output | Living PRD, analyzed input archive with chat history, stable feature/clause IDs, wave DAG, Waiting Room, open issues, and solution quarantine |
+| `decompose` output | Living PRD, analyzed input archive with chat history, stable feature/clause IDs, Volere boundaries and Quality Gateway results, five-module decisions and checkpoints, six-axis assumptions, Functionality/Invariant Index, 100%-conserved tail-rule ledger, wave DAG, Waiting Room, open issues, product/interface obligation split, and solution quarantine |
 | `next_wave` output | Updated PRD wave state only |
 | `reconcile_delta` output | `UNCHANGED` / `ADDED` / `MODIFIED` / `RETIRED` ledger plus updated PRD and analyzed revision |
 | Side effects | Never create or register `todoUS` stories |
-| Failure | Missing PRD for an update operation, invalid custom path, workspace drift, unresolved blocking question, or clause conservation below 100%: stop and preserve existing evidence |
+| Failure | Missing PRD for an update operation, invalid custom path, workspace drift, unresolved blocking question, failed Quality Gateway item without an approved disposition, unowned hidden assumption, or tail-rule conservation below 100%: stop and preserve existing evidence |
 | Next | `SPEC_analyzeFeature` when the developer explicitly selects a `PRD-CAP-*` ID |
 
 ### `SPEC_analyzeFeature`
@@ -94,6 +110,49 @@ PRD is the macro `youWantR` source, not a second story registry.
 - Companion commands MUST consume PRD trace and MUST NOT redefine Product
   Requirements semantics.
 
+## Refined PRD Analysis Contract
+
+The command uses this ordered quality pipeline after formality selection:
+
+1. **Boundary and stakeholder qualification** — record PAM goals, a stakeholder
+   map including negative stakeholders and adjacent systems, and
+   `Business Event -> BUC -> Brown Cow essence -> PUC` boundaries.
+2. **Five-module elicitation** — execute Objectives and Actors; Capabilities and
+   Boundaries; Rules and Data; Hidden NFRs; and Slicing and MVP Scope.
+3. **Hidden Assumption Sweep** — inspect Performance, Security, Scalability,
+   Usability, Reliability, and Domain, then route each finding to an owner.
+   Compatibility and operability remain supplemental checks where applicable;
+   they MUST NOT replace or reduce the six mandatory axes.
+4. **Volere Quality Gateway** — evaluate every candidate requirement against
+   within scope, relevant, complete, meaningful, testable fit criterion,
+   consistent terminology, viable, requirement-versus-solution, no gold
+   plating, and no unapproved creep.
+5. **Index and conservation** — build the Functionality and Invariant Index,
+   extract atomic tail rules, and prove 100% disposition conservation.
+6. **Obligation ownership** — keep observable product obligations in the PRD
+   and route exact API, CLI, signature, protocol, and exception contracts to
+   architecture/detail-design candidates.
+
+### Method-Owned Terminology
+
+The method layer MUST define and use these canonical terms consistently:
+
+| Term | Required meaning |
+| --- | --- |
+| `PAM` | Persona/actor-to-goal model with an observable success measure |
+| `Business Event` / `Non-Event` | A trigger the product must serve or an absent/refused event the product must preserve |
+| `BUC` | Business Use Case at the business-work boundary |
+| `Brown Cow essence` | Essence of the business outcome that remains true independently of a chosen product implementation |
+| `PUC` | Product Use Case at the product boundary |
+| `Originator` | Source role, stakeholder, or artifact that supplied the clause |
+| `Sat/Dissat` | Fit criterion identifying satisfaction and dissatisfaction states |
+| `Pink Question` | Blocking question for a `DontKnow` selection or unresolved conflict |
+| `DontCare` | Delegation to an explicit `projectContext.md` default with provenance |
+| `DontKnow` | Unresolved decision that blocks affected PRD completion |
+
+The command, template, and guides MUST reference this method-owned meaning
+rather than create local synonyms.
+
 ## Data and Invariants
 
 | Element | Owner | Invariant |
@@ -102,9 +161,35 @@ PRD is the macro `youWantR` source, not a second story registry.
 | Living PRD root | Living `youWantR` | `custom_prd_file` wins; otherwise custom directory root; otherwise project-root default |
 | `PRD-CAP-*` | Living PRD | Stable feature identity; unknown/retired IDs cannot create stories |
 | `PRD-CL-*` | Living PRD | Every source clause has one explicit disposition |
+| Quality Gateway results | Living PRD | Every candidate requirement has all ten results; an unresolved failure blocks completion |
+| Elicitation checkpoints | Living PRD (authoritative); analyzed `## Chat History` (audit) | After each module, the living PRD records a frozen `PRD-DEC-*` checkpoint with the accepted preferences, default provenance, Pink Questions, status, and affected downstream modules; Chat History records the dialogue and references the checkpoint ID |
+| Hidden assumptions | Living PRD or owned design/context surface | Every six-axis assumption has one owner, disposition, and next action |
+| Functionality and Invariant Index | Living PRD | Functionality/invariant IDs, intent, domain terms, and source evidence spans remain stable |
+| Tail-rule ledger | Living PRD | Atomic source obligations have dispositions and total exactly 100% |
+| Product/interface split | Living PRD plus downstream design | Product outcomes remain in `youWantR`; exact interface contracts are non-binding candidates |
+| Verification-surface handoff | Living PRD to story/design | Selected-feature extraction preserves only relevant Unit, CLI/API Sys, and workflow User obligations |
 | `raw PRD archive` | `<metaspec_root>/analyzedNews/` | Preserve raw input plus mandatory `## Chat History` |
 | `Story ID` / `StoryIdAlias` / `CreatedAt` | `README_UserStories.md` | Preserve identity across revisions and lifecycle moves |
 | Local test | `slashCommands/tests/` | No network, runtime execution, source mutation, or out-of-scope writes |
+
+### Elicitation Checkpoint Record
+
+The living PRD owns the current checkpoint state. Its progressive-disclosure
+tables MUST include a stable checkpoint identifier and these fields:
+
+| Field | Required meaning |
+| --- | --- |
+| `Checkpoint ID` | Stable `PRD-DEC-*` identifier used by later modules and archive history |
+| `Module` | One of the five named elicitation modules |
+| `Decision / Option` | Accepted ranked option or explicit `DontCare`/`DontKnow` outcome |
+| `Provenance` | Source evidence or exact `projectContext.md` default used by `DontCare` |
+| `Pink Question` | Blocking question and owner for `DontKnow`; `none` when resolved |
+| `Downstream Modules` | Later modules whose decisions depend on this checkpoint |
+| `Status` | `FROZEN` or `REOPENED` |
+| `Reopen Reference` | Explicit later developer decision and affected checkpoints when status is `REOPENED` |
+
+The analyzed `## Chat History` is an audit narrative, not a competing state
+authority. It MUST cite the same `PRD-DEC-*` identifiers used by the living PRD.
 
 ## Behavior and Failure Design
 
@@ -127,22 +212,54 @@ PRD is the macro `youWantR` source, not a second story registry.
 | Unknown or retired feature ID is supplied | Reject before any story write | Misuse |
 | Workspace, root readability, or configured-root precondition fails | Stop with zero partial writes | Fault |
 | Blocking PRD questions or incomplete clause ledger exist | Preserve gaps and ask; block completion below 100 percent conservation | Fault |
+| Horse/Elephant source lacks one of the five probe dispositions | Record evidence or explicit `not applicable` rationale for each probe family | Typical |
+| Candidate requirement fails a Quality Gateway check | Preserve the failed check and block completion unless an approved exception is recorded | Fault |
+| Unresolved elicitation node has fewer than three options | Do not accept the prompt as valid closed-form elicitation; the Typical scenario violates the 3-5 option contract | Typical |
+| `DontCare` lacks a project default or `DontKnow` lacks an owner | Keep the node blocking and visible | Edge |
+| Frozen module preference is reopened | Record the explicit new decision and affected downstream modules | Edge |
+| HiddenLens axis has no finding | Record an explicit no-finding disposition for that axis | Typical |
+| Tail-rule ledger total is below 100 percent | Preserve missing obligations and block completion | Fault |
+| Shared requirement identity is combined with source-backed interface detail | Keep the product outcome and quarantine interface detail as a non-binding candidate | Misuse |
+| Misuse/Failure candidate is ungrounded or owned by another SUT | Exclude or route it to the correct owner; do not attach it to the selected feature | Misuse |
+| Selected feature has unrelated PRD content nearby | Exclude unrelated clauses unless an invariant or evidence span proves relevance | Edge |
+| Source contract lacks a required mechanism or reaches an excluded path | Fail with a diagnostic naming the missing/contradictory obligation | Fault |
 
 ## Implementation Sequence
 
-1. Add method-layer Product Requirements semantics and trace rules.
-2. Add the living-PRD template and its usage example.
-3. Add the two Product Requirements commands.
-4. Extend `SPEC_analyzeFeature` for `prd_feature_id`.
-5. Update only the affected Px-SpecFlow flow, command catalog, guides, and
-   companion-command references.
-6. Add and execute the local source-contract test in RED/GREEN order.
+1. Extend method-layer Product Requirements semantics with the canonical terms,
+   quality gates, ownership split, and trace rules.
+2. Extend the living-PRD template with the required quality, checkpoint,
+   assumption-routing, index, tail-rule, and obligation-ownership tables.
+3. Make `SPEC_analyzeProductRequire` execute the ordered refinement pipeline and
+   preserve existing `decompose` / `next_wave` / `reconcile_delta` behavior.
+4. Update the command catalog and EN/ZH usage guidance to describe the same
+   observable behavior.
+5. Reconcile the local source-contract test skeleton and implementation for the
+   19 new TPs in RED/GREEN order.
+6. Re-run the predecessor contract and repository validation to prove that the
+   refinement is additive and does not regress the baseline workflow.
 
 ## Verification Handoff
 
 [Product Requirements Verification Design](README_DetailVerifyDesign.md)
 owns the authoritative TP definitions, AC ownership, planned covering TC IDs,
 category routing, and discovery-gate evidence.
+
+## Requirement Refinement Trace
+
+| Active AC | Design resolution | Planned TPs |
+| --- | --- | --- |
+| `US-261128.162112-AC-Typical-01` | Volere boundaries, five probe dispositions, ten Quality Gateway checks, and clause provenance | `TP-056..058` |
+| `US-261128.162112-AC-Typical-02` | Five modules, ranked options, `DontCare`/`DontKnow`, checkpoint freeze, and six-axis routing | `TP-059..062` |
+| `US-261128.162112-AC-Typical-03` | Functionality/Invariant Index and 100%-conserved tail-rule ledger | `TP-063..064` |
+| `US-261128.162112-AC-Typical-04` | Exact command/method/template/guide/test synchronization and scope boundary | `TP-065..066` |
+| `US-261128.162112-AC-Edge-01` | Rabbit/Horse/Elephant selection and breakout routing | `TP-067` |
+| `US-261128.162112-AC-Edge-02` | Preference provenance and explicit reopening with downstream impact | `TP-068` |
+| `US-261128.162112-AC-Edge-03` | Relevance-scoped story extraction and Unit/Sys/User obligation handoff | `TP-069..070` |
+| `US-261128.162112-AC-Misuse-01` | Premature interface contract quarantine and no invention | `TP-071` |
+| `US-261128.162112-AC-Misuse-02` | Grounded Misuse/Failure ownership and SUT routing | `TP-072` |
+| `US-261128.162112-AC-Fault-01` | Incomplete gates, missing dispositions, and owner gaps block completion | `TP-073` |
+| `US-261128.162112-AC-Fault-02` | Source-contract drift produces an explicit failing diagnostic | `TP-074` |
 
 ## Review Feedback Resolution
 
@@ -161,6 +278,11 @@ category routing, and discovery-gate evidence.
 | `SKEL-REV-09` | Retire aggregate TP-004 and add TP-041..042 for `next_wave` brownfield behavior and atomic `reconcile_delta` classification/identity preservation |
 | `SKEL-REV-10` | Add TP-039..040 for blocker preservation and unrelated-content exclusion; identify TC-024 for trace correction so TP-036 remains covered only by TC-039 |
 | `SKEL-REV-11` | Retire TP-009, TP-010, and TP-024; add TP-048..055 for exact option-tree behavior, non-binding quarantine, non-PRD coexistence, mode boundaries, unreadable PRD roots, and below-100-percent conservation blocking |
+| `REQ-ADV-01` | Added method-owned terminology definitions for PAM, Business Event/Non-Event, BUC, Brown Cow essence, PUC, Originator, Sat/Dissat, Pink Question, `DontCare`, and `DontKnow`; command/template/guides MUST reference those meanings |
+| `DD-REF-REV-01` | Made the living PRD the authoritative `PRD-DEC-*` checkpoint store and the analyzed Chat History an audit reference |
+| `DD-REF-REV-02` | Added one-primary-verification-unit ownership for every TP and separated supporting/inspected surfaces |
+| `DD-REF-REV-03` | Reclassified the fewer-than-three-options scenario as `Typical`, matching `AC-Typical-02` and `TP-059` |
+| `DD-REF-REV-04` | Recorded the six HiddenLens axes as mandatory and compatibility/operability as supplemental checks where applicable |
 
 Affected skeleton reconciliation completed by `SPEC_designTests`:
 

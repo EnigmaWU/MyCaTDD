@@ -53,10 +53,19 @@ Product Requirements follows a source-first, wave-gated lifecycle:
 2. `SPEC_analyzeProductRequire` creates or evolves the living PRD through
    `decompose`, `next_wave`, or `reconcile_delta`.
 3. The living PRD preserves stable `PRD-CAP-*` and `PRD-CL-*` identities,
-   fit-criterion dispositions, waves, open issues, and quarantined `HOW` hints.
+   fit-criterion dispositions, Quality Gateway results, five-module `PRD-DEC-*`
+   checkpoints, the Functionality and Invariant Index, 100% tail-rule
+   conservation, waves, open issues, and quarantined `HOW` hints.
 4. PRD operations MUST NOT create user stories directly.
 5. `SPEC_analyzeFeature` consumes an explicitly selected `PRD-CAP-*` feature and
-   creates one traceable story.
+   creates one traceable story containing only relevant clauses, invariants,
+   domain terms, evidence spans, and applicable Unit, Sys, or User verification
+   obligations.
+
+Every candidate requirement passes the ten-test Quality Gateway. `DontCare`
+must cite a `projectContext.md` default; `DontKnow` must remain a blocking Pink
+Question. Product obligations stay separate from non-binding candidate
+interface contracts.
 
 Wave 1 is the current delivery focus. Later waves remain in the Waiting Room
 until an explicit `next_wave` operation. A delta revision preserves accepted

@@ -135,6 +135,13 @@ criteria, waves, open issues, and non-binding solution hints. Commands evolve
 the PRD through `decompose`, `next_wave`, and `reconcile_delta`; they do not
 create stories. A selected PRD feature is handed to `SPEC_analyzeFeature`.
 
+The analysis contract uses five closed-form elicitation modules, a six-axis
+Hidden Assumption Sweep, the ten-test Quality Gateway, stable `PRD-DEC-*`
+checkpoints, a Functionality and Invariant Index, atomic tail-rule conservation,
+and separate Product Obligation versus Candidate Interface records. `DontCare`
+delegates to an explicit project-context default; `DontKnow` remains a blocking
+Pink Question until its decision owner resolves it.
+
 ## Usage Example
 
 Run these commands from a target project that contains `methodPrompts/`:

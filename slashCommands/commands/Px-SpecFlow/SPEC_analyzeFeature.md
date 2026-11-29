@@ -89,8 +89,14 @@ Expected result:
 - A value-focused, independently testable user story slice with user value, priority, acceptance scenarios, edge cases, scope, non-goals, risks, assumptions, and initial acceptance questions.
 - Source trace from the user story back to the archived raw input artifact, and forward trace (`generated_todo_story`, `project_story_ledger`) in the archived raw feature.
 - For a PRD-backed source, link the selected `PRD-CAP-*`, relevant `PRD-CL-*`,
-  fit criteria, and living PRD revision. The `From` trace MUST include PRD-CAP,
-  PRD-CL, and fit-criterion IDs and MUST NOT copy unrelated PRD content.
+  fit criteria, `invariant`, `domain terms`, and `evidence span` from the living
+  PRD revision. Preserve only `relevant clauses` and `relevant invariants`.
+  Analysis MUST NOT copy `unrelated` PRD content into the generated story.
+- For the selected feature, carry applicable `UnitTesting`, CLI/API
+  `SysTesting`, and artifact/`workflow` `UserTesting` obligations into the
+  story and its verification handoff. The product requirements contract also
+  names the selected feature's UnitTesting, SysTesting, and UserTesting
+  obligations by relevance.
 - Preserve selected-feature blocking questions in the generated story. A story
   with unresolved blocking questions MUST NOT be marked Ready.
 - Feature analysis MUST leave the living PRD root unchanged and MUST NOT move or
@@ -173,10 +179,12 @@ When `prd_feature_id` is supplied:
    PRD-CAP identifier. Stop before todoUS, `README_UserStories.md`, or lifecycle
    lane writes.
 3. Resolve the selected feature, its relevant PRD-CL clauses, and fit criteria.
-4. Preserve blocking questions from the selected feature.
-5. Create exactly one independently testable user story and register it in
+4. Resolve relevant invariants, domain terms, evidence spans, and verification
+   obligations without copying unrelated PRD content.
+5. Preserve blocking questions from the selected feature.
+6. Create exactly one independently testable user story and register it in
    README_UserStories.md.
-6. Leave the living PRD unchanged.
+7. Leave the living PRD unchanged.
 
 A StoryIdAlias collision MUST stop before mutation. A technical plumbing item,
 such as creating a table or DTO without an observable user or caller outcome,

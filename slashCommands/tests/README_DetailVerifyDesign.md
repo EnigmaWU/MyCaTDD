@@ -2,9 +2,11 @@
 
 ## Story and Design Inputs
 
-- Story: `US-specDeveloper-supportProductRequirementsInSpecFlow`
-- StoryIdAlias: `US-261118.221254`
-- Completed requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
+- Active story: `US-catddMaintainer-improveProductRequirementAnalysisQuality`
+- StoryIdAlias: `US-261128.162112`
+- Active requirements: [PRD Quality Refinement Story](../../.catdd/spec/doingUS/20261128-refine-product-require-analysis-quality-UserStory.md)
+- Retained baseline: `US-specDeveloper-supportProductRequirementsInSpecFlow` (`US-261118.221254`)
+- Completed baseline requirements: [PRD-Feature Story](../../.catdd/spec/doneUS/20261118-prd-specflow-support-UserStory.md)
 - Detail design: [Product Requirements Detail Design](README_ProductRequirementsDetailDesign.md)
 - SUT: `slashCommands` command contracts plus `methodPrompts` Product Requirements semantics
 - Test level: `UnitTesting`
@@ -24,6 +26,10 @@
 | Feature ID takes precedence and preserves trace | `US-261118.221254-AC-Typical-06`, `US-261118.221254-AC-Misuse-03` | Prevents artifact loss and untraceable stories | Command-text assertions |
 | Product exclusions and local test boundary hold | `US-261118.221254-AC-Typical-09`, `US-261118.221254-AC-Typical-10`, `US-261118.221254-AC-Typical-11` | Keeps scope and verification inside approved directories | Repository-path and command-text assertions |
 | P0 edge/misuse/fault branches are explicit | `US-261118.221254-AC-Edge-01`, `US-261118.221254-AC-Edge-02`, `US-261118.221254-AC-Misuse-01`, `US-261118.221254-AC-Misuse-02`, `US-261118.221254-AC-Misuse-03`, `US-261118.221254-AC-Fault-02`, `US-261118.221254-AC-Fault-03` | Prevents omission of invalid inputs and failure behavior | Command-text assertions |
+| Volere completeness and Quality Gateway are executable requirements | `US-261128.162112-AC-Typical-01`, `US-261128.162112-AC-Fault-01` | Prevents only happy-path stakeholder/event coverage and silent quality failures | Boundary, probe-disposition, ten-check, provenance, and blocked-completion assertions |
+| Elicitation and hidden assumptions are stateful and traceable | `US-261128.162112-AC-Typical-02`, `US-261128.162112-AC-Edge-02` | Prevents open-ended prompting, invented defaults, lost preferences, and unowned assumptions | Module-order, ranked-option, freeze/reopen, and owner-routing assertions |
+| Functionality, tail rules, and interface ownership remain separate | `US-261128.162112-AC-Typical-03`, `US-261128.162112-AC-Typical-04`, `US-261128.162112-AC-Misuse-01` | Prevents tail-rule loss and premature API/CLI/signature contracts in the PRD | Index, conservation-total, candidate-contract, and forbidden-embedding assertions |
+| Downstream extraction and adversarial candidates are scoped | `US-261128.162112-AC-Edge-03`, `US-261128.162112-AC-Misuse-02`, `US-261128.162112-AC-Fault-02` | Prevents unrelated PRD copying, missing verification obligations, wrong-SUT candidates, and silent source drift | Relevance, test-level, SUT-grounding, and observable diagnostic assertions |
 
 ## Behavior Inventory
 
@@ -39,15 +45,19 @@
 | `US-261118.221254-AC-Edge-01` / `US-261118.221254-AC-Edge-02` / `RULE-02`, `RULE-03`, `RULE-07`, `RULE-08` | Route proportionate inputs and quarantine premature implementation hints | Rabbit/Horse/Elephant; structured US; PRD/non-PRD repository | None |
 | `US-261118.221254-AC-Misuse-01` / `US-261118.221254-AC-Misuse-02` / `US-261118.221254-AC-Misuse-03` / `RULE-01`, `RULE-05`, `RULE-07`, `RULE-08`, `RULE-09`, `RULE-11` | Reject invalid source, identity, path, mode, and feature-ID conditions | Abort input; autonomous requirements; collision/path escape; unknown/retired ID | None |
 | `US-261118.221254-AC-Fault-02` / `US-261118.221254-AC-Fault-03` / `RULE-03`, `RULE-04`, `RULE-05`, `RULE-09`, `RULE-10` | Stop safely on workspace, PRD-root, input, and completeness failures | Workspace drift; missing/invalid root; binary input; blocking questions; incomplete conservation | None |
+| `US-261128.162112-AC-Typical-01` / `RULE-01`, `RULE-02` | Qualify boundary completeness, all five probe families, ten Quality Gateway checks, and clause provenance | Event/Non-Event; CRUD; custodial; migration; new problem; applicable/not applicable | None |
+| `US-261128.162112-AC-Typical-02` / `US-261128.162112-AC-Edge-02` / `RULE-04`, `RULE-05`, `RULE-06` | Execute the module tree and preserve preference/assumption state | Five modules; ranked choices; `DontCare`; `DontKnow`; freeze/reopen; six hidden axes | None |
+| `US-261128.162112-AC-Typical-03` / `US-261128.162112-AC-Typical-04` / `US-261128.162112-AC-Edge-03` / `RULE-07`, `RULE-08`, `RULE-09`, `RULE-10`, `RULE-12` | Preserve functionality/invariant identity, tail conservation, interface ownership, source synchronization, and relevant downstream obligations | Index/tail; product/interface; exact file surfaces; Unit/Sys/User slicing | None |
+| `US-261128.162112-AC-Edge-01` / `US-261128.162112-AC-Misuse-01` / `US-261128.162112-AC-Misuse-02` / `US-261128.162112-AC-Fault-01` / `US-261128.162112-AC-Fault-02` / `RULE-01`, `RULE-03`, `RULE-06`, `RULE-09`, `RULE-11`, `RULE-12` | Route proportional input, quarantine invalid HOW detail, validate SUT ownership, and preserve bounded failures | Rabbit/Horse/Elephant; exact interface detail; grounded/ungrounded misuse; incomplete gates; contract drift | None |
 
 ## Test-Level Assignment and Routing
 
 | TP range | Category | `TestLevel` | `TestScope` | Peer reality | Owning design | Promotion reference |
 | --- | --- | --- | --- | --- | --- | --- |
-| `TP-001`, `TP-005`, `TP-007..008`, `TP-016..022`, `TP-033..047` | Typical | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
-| `TP-048..051` | Edge | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
-| `TP-013`, `TP-023`, `TP-025..028`, `TP-052..053` | Misuse | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
-| `TP-015`, `TP-029..032`, `TP-054..055` | Fault | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-001`, `TP-005`, `TP-007..008`, `TP-016..022`, `TP-033..047`, `TP-056..066` | Typical | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-048..051`, `TP-067..070` | Edge | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-013`, `TP-023`, `TP-025..028`, `TP-052..053`, `TP-071..072` | Misuse | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
+| `TP-015`, `TP-029..032`, `TP-054..055`, `TP-073..074` | Fault | `UnitTesting` | `realSysRtm` | Real local repository files | This document | N/A |
 
 All TPs use `UnitTesting` with `realSysRtm`. The SUT is the local Markdown
 source contract; the test does not execute product runtime behavior.
@@ -56,10 +66,10 @@ source contract; the test does not execute product runtime behavior.
 
 | CaTDD method axis | Agile quadrant axis | Verification meaning | Required Now | Evidence |
 | --- | --- | --- | --- | --- |
-| Typical | Q1/Q2 Support | Required artifacts, intake metadata, evolution, and handoff contracts exist | Yes | TC-001, TC-008, TC-010..011, TC-019..025, TC-036..050 |
-| Edge | Q1/Q2/Q3 | Proportionality, option-tree elicitation, and solution quarantine are explicit | Yes | TC-051..054 |
-| Misuse | Q1/Q3 | Invalid caller, orientation, identity, and ID paths are explicit | Yes | TC-016, TC-026, TC-028..031, TC-055..056 |
-| Fault | Q1/Q4 | Workspace, readability, and PRD-completeness failures are explicit | Yes | TC-018, TC-032..035, TC-057..058 |
+| Typical | Q1/Q2 Support | Baseline lifecycle plus Volere qualification, elicitation, index/tail conservation, and obligation separation are explicit | Yes | TC-001, TC-008, TC-010..011, TC-019..025, TC-036..050, TC-059..069 |
+| Edge | Q1/Q2/Q3 | Proportionality, checkpoint reopening, hidden-assumption routing, and relevance-scoped extraction are explicit | Yes | TC-051..054, TC-070..073 |
+| Misuse | Q1/Q3 | Invalid caller, orientation, identity, interface-contract leakage, and wrong-SUT candidates are explicit | Yes | TC-016, TC-026, TC-028..031, TC-055..056, TC-074..075 |
+| Fault | Q1/Q4 | Workspace, readability, incomplete quality/conservation, and contract-drift failures are explicit | Yes | TC-018, TC-032..035, TC-057..058, TC-076..077 |
 
 ## Test-Point Discovery Ledger
 
@@ -120,27 +130,74 @@ source contract; the test does not execute product runtime behavior.
 | `US-261118.221254-TP-053` | `US-261118.221254-AC-Misuse-01` | `US-261118.221254-TC-056` | `CEX-01`, `RULE-07` | `analysis_mode: AUTONOMOUS` is explicit opt-in only and MUST NOT switch the story lifecycle to `autonomousMode` | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-056` |
 | `US-261118.221254-TP-054` | `US-261118.221254-AC-Fault-02` | `US-261118.221254-TC-057` | `CEX-04`, `RULE-09` | An existing but unreadable resolved living PRD root stops without partial writes or lane moves | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-057` |
 | `US-261118.221254-TP-055` | `US-261118.221254-AC-Fault-03` | `US-261118.221254-TC-058` | `CEX-05`, `RULE-03`, `RULE-04` | Clause conservation below 100 percent blocks completion and asks the developer instead of inventing content | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-058` |
+| `US-261128.162112-TP-056` | `US-261128.162112-AC-Typical-01` | `US-261128.162112-TC-059` | `EX-01`, `RULE-01` | PAM goals, negative stakeholders, adjacent systems, and Event/Non-Event/BUC/Brown Cow/PUC boundaries are recorded with source evidence | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-059` |
+| `US-261128.162112-TP-057` | `US-261128.162112-AC-Typical-01` | `US-261128.162112-TC-060` | `EX-01`, `RULE-01` | All five probe families record evidence-backed results or explicit `not applicable` rationale | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-060` |
+| `US-261128.162112-TP-058` | `US-261128.162112-AC-Typical-01` | `US-261128.162112-TC-061` | `EX-01`, `RULE-02` | All ten Quality Gateway checks plus `Originator`, `Sat/Dissat`, and `Conflicts` are recorded, with failures preserved | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-061` |
+| `US-261128.162112-TP-059` | `US-261128.162112-AC-Typical-02` | `US-261128.162112-TC-062` | `EX-02`, `RULE-04` | Five named modules execute in order and each unresolved node presents three-to-five ranked closed-form options with consequences | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-062` |
+| `US-261128.162112-TP-060` | `US-261128.162112-AC-Typical-02` | `US-261128.162112-TC-063` | `EX-06`, `RULE-04` | `DontCare` records a project default and provenance, while `DontKnow` creates a blocking Pink Question with an owner | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-063` |
+| `US-261128.162112-TP-061` | `US-261128.162112-AC-Typical-02` | `US-261128.162112-TC-064` | `EX-02`, `RULE-05` | A checkpoint after each completed module freezes accepted preferences, default provenance, blockers, and downstream impact before later consumption | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-064` |
+| `US-261128.162112-TP-062` | `US-261128.162112-AC-Typical-02` | `US-261128.162112-TC-065` | `RULE-06` | The six named hidden-assumption axes are mandatory, compatibility/operability remain supplemental, and every finding has an owner plus destination surface | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-065` |
+| `US-261128.162112-TP-063` | `US-261128.162112-AC-Typical-03` | `US-261128.162112-TC-066` | `EX-03`, `RULE-07` | Functionality and Invariant Index rows contain stable IDs, intent, source evidence spans, domain terms, and workflow/state invariants | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-066` |
+| `US-261128.162112-TP-064` | `US-261128.162112-AC-Typical-03` | `US-261128.162112-TC-067` | `EX-03`, `RULE-08` | Tail rules are atomic and traceable, and their dispositions conserve exactly 100% of source obligations | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-067` |
+| `US-261128.162112-TP-065` | `US-261128.162112-AC-Typical-04` | `US-261128.162112-TC-068` | `EX-04`, `EX-10`, `RULE-12` | Command, method, template, catalog, EN/ZH guides, and local test name the same selected mechanisms within the approved source paths | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-068` |
+| `US-261128.162112-TP-066` | `US-261128.162112-AC-Typical-04` | `US-261128.162112-TC-069` | `RULE-09` | Product `youWantR` obligations remain separate from non-binding candidate interface contracts | Typical | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-069` |
+| `US-261128.162112-TP-067` | `US-261128.162112-AC-Edge-01` | `US-261128.162112-TC-070` | `EX-05`, `RULE-03` | Formality selection is evidence-based, Rabbit inputs break out to issue/feature analysis, and Horse/Elephant paths apply proportional depth | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-070` |
+| `US-261128.162112-TP-068` | `US-261128.162112-AC-Edge-02` | `US-261128.162112-TC-071` | `EX-06`, `RULE-05` | Reopening a frozen preference records a new developer decision and every affected downstream module | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-071` |
+| `US-261128.162112-TP-069` | `US-261128.162112-AC-Edge-03` | `US-261128.162112-TC-072` | `EX-07`, `RULE-07`, `RULE-10` | A selected feature extracts only relevant clauses, invariants, domain terms, and evidence spans | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-072` |
+| `US-261128.162112-TP-070` | `US-261128.162112-AC-Edge-03` | `US-261128.162112-TC-073` | `EX-07`, `RULE-10` | Relevant UnitTesting, CLI/API SysTesting, and workflow UserTesting obligations survive the selected-feature handoff | Edge | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-073` |
+| `US-261128.162112-TP-071` | `US-261128.162112-AC-Misuse-01` | `US-261128.162112-TC-074` | `EX-08`, `CEX-02`, `RULE-09` | Exact interface detail is quarantined as non-binding, missing detail is not invented, and observable product outcomes remain valid | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-074` |
+| `US-261128.162112-TP-072` | `US-261128.162112-AC-Misuse-02` | `US-261128.162112-TC-075` | `EX-09`, `CEX-04`, `RULE-06`, `RULE-11` | Misuse/Failure candidates require product evidence and correct SUT ownership, or are excluded/routed explicitly | Misuse | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-075` |
+| `US-261128.162112-TP-073` | `US-261128.162112-AC-Fault-01` | `US-261128.162112-TC-076` | `CEX-01`, `RULE-02`, `RULE-04`, `RULE-06`, `RULE-08` | Unresolved Quality Gateway checks, tail dispositions, assumptions, or Pink Questions remain visible and prevent completion | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-076` |
+| `US-261128.162112-TP-074` | `US-261128.162112-AC-Fault-02` | `US-261128.162112-TC-077` | `CEX-05`, `RULE-12` | Missing/contradictory required surfaces or prohibited paths produce a specific failing contract diagnostic | Fault | `UnitTesting` | `realSysRtm` | DESIGNED | `product_requirements_contract.sh#TC-077` |
 
 ### Discovery Gate Report
 
 ```text
-Disposition counts: DESIGNED 45 / QUESTION 0 / EXCLUDED 10 / REFERRED 0 / GAP 0
+Current refinement disposition counts: DESIGNED 19 / QUESTION 0 / EXCLUDED 0 / REFERRED 0 / GAP 0
+Retained predecessor counts: DESIGNED 45 / QUESTION 0 / EXCLUDED 10 / REFERRED 0 / GAP 0
 Verification design routing: detail design only (UnitTesting)
 discovery_status: PASS
+test_design_status: TC-059..077 implemented
+skeleton_review_status: PASS
 ready_for_implementation: yes
 Residual risk: source-text assertions prove contract presence, not LLM execution
-Review evidence: SKEL-REV-07..14 resolved; function skeleton, RED/GREEN tests, product code, and post-code test alignment reviewed
-Next action: GREEN source-contract evidence complete; close the story after review and commit gates
+Review evidence: requirement review PASS; `REQ-REV-01..05` resolved; detail-design review `DD-REF-REV-01..04` addressed
+Next action: product-code review, then post-product-code `SPEC_reviewImplTests`
 ```
 
 ## Submodule Verification Strategy
 
-| Unit | SUT boundary | Fixture | Oracle | Owned TPs |
+| Unit | SUT boundary | Fixture | Oracle | Primary TPs |
 | --- | --- | --- | --- | --- |
-| Method contract | `methodPrompts/` source files | Repository files | Required semantic ownership and handoff statements | TP-007, TP-043 |
-| Command contracts | `slashCommands/commands/Px-SpecFlow/` | Repository files | Required interface, precedence, failure, and output statements | TP-001, TP-005, TP-007..008, TP-013, TP-015..023, TP-025..043, TP-046..055 |
-| Template | `slashCommands/templates/README_ProductRequirementsTemplate.md` | Repository file | Required requirements-engineering sections and `## Usage Example` | TP-044..045 |
-| Local test contract | `slashCommands/tests/product_requirements_contract.sh` | Its own source plus repository files | Allowed path, no-network, non-mutating self-check | TP-008 |
+| Method contract | `methodPrompts/` source files | Repository files | Canonical terminology, semantic ownership, formality, obligation ownership, and SUT routing | TP-007, TP-056, TP-058, TP-066..067, TP-071..072 |
+| Command contracts | `slashCommands/commands/Px-SpecFlow/` | Repository files | Analysis procedure, probe execution, elicitation state, hidden-sweep routing, relevance scoping, and completion guards | TP-001, TP-005, TP-013, TP-015..023, TP-025..042, TP-046..055, TP-057, TP-059..062, TP-068..070, TP-073 |
+| Template | `slashCommands/templates/README_ProductRequirementsTemplate.md` | Repository file | Required PRD tables, decision checkpoints, index/tail ledgers, and Usage Example | TP-044..045, TP-063..064 |
+| Cross-artifact synchronization | Command, method, template, catalog, and EN/ZH guides together | Repository files | Identical selected-mechanism vocabulary and exact required-source coverage | TP-043, TP-065 |
+| Local test contract | `slashCommands/tests/product_requirements_contract.sh` | Its own source plus repository files | Allowed path, no-network, non-mutating self-check, and observable drift diagnostics | TP-008, TP-074 |
+
+Supporting surfaces do not claim ownership. For the refinement TPs:
+
+| TP | Primary unit | Supporting surfaces |
+| --- | --- | --- |
+| `TP-056` | Method contract | Command and template |
+| `TP-057` | Command contracts | Template and contract test |
+| `TP-058` | Method contract | Command, template, and guides |
+| `TP-059` | Command contracts | Method, template, and guides |
+| `TP-060` | Command contracts | Method, template, and `projectContext.md` |
+| `TP-061` | Command contracts | Template and analyzed Chat History |
+| `TP-062` | Command contracts | Method and template |
+| `TP-063` | Template | Command and method |
+| `TP-064` | Template | Command, method, and contract test |
+| `TP-065` | Cross-artifact synchronization | All listed source and guide surfaces |
+| `TP-066` | Method contract | Command and template |
+| `TP-067` | Method contract | Command and guides |
+| `TP-068` | Command contracts | Template and analyzed Chat History |
+| `TP-069` | Command contracts | Template and method |
+| `TP-070` | Command contracts | Method and downstream story/design surfaces |
+| `TP-071` | Method contract | Command and template |
+| `TP-072` | Method contract | Command and `projectContext.md` |
+| `TP-073` | Command contracts | Template and contract test |
+| `TP-074` | Local test contract | All required source surfaces inspected by the test |
 
 ## Test Approach Design
 
@@ -156,8 +213,9 @@ Next action: GREEN source-contract evidence complete; close the story after revi
 
 | Verification Area | AC Scope | Evidence Owner | Evidence Location | Status |
 | --- | --- | --- | --- | --- |
-| Source contract | 15 active ACs / 45 active TPs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: 45 passed, 0 failed; 10 historical TC declarations retained |
-| Review | story/ledger/design consistency | SpecCoding reviews | `.catdd/spec/doingUS/` | Detail design, function skeleton, test implementation, product code, and post-code test alignment passed |
+| Source contract | 11 current-story ACs / 19 TPs / 19 TCs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: all 19 refinement TCs pass; full suite 64/64 |
+| Baseline contract | 15 predecessor ACs / 45 active TPs | Local contract test | `slashCommands/tests/product_requirements_contract.sh` | GREEN: 45 passed, 0 failed; retained without regression |
+| Review | story/ledger/design/TC consistency | SpecCoding reviews | `.catdd/spec/doingUS/` | Requirement, detail, skeleton, product-code, and post-code test reviews all `PASS` |
 
 ## Risks and Deferred Coverage
 
@@ -166,6 +224,7 @@ Next action: GREEN source-contract evidence complete; close the story after revi
 | LLM execution behavior | Prompt source may be interpreted differently by a CodeAgent | Future SysTesting story | Runtime transcript or fixture-driven execution |
 | Installer and adapter propagation | Explicitly outside this story | Future installation story | Generated adapters and install tests |
 | Product project-root PRD files | Target-project runtime artifacts, not source-repository implementation | Future target-project use | Target-project integration evidence |
+| Source-text quality checks can overfit marker presence | The local contract cannot fully judge semantic PRD quality | Detail-design review and future runtime evidence | Atomic TP oracles plus explicit residual-risk disclosure |
 
 ## Open Questions
 

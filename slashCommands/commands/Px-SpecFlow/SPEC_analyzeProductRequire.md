@@ -39,14 +39,146 @@ story lifecycle to `autonomousMode`.
 
 ## Proportionality
 
-- Route a single-slice Rabbit input to `SPEC_analyzeFeature` or
-  `SPEC_analyzeIssue`.
+- Record a `justification` for every profile choice from source scope,
+  `uncertainty`, and `downstream impact`.
+- Rabbit inputs MUST use the breakout route: a single-slice feature goes to
+  `SPEC_analyzeFeature`; a defect or support slice goes to `SPEC_analyzeIssue`.
+  Rabbit MUST NOT receive full Product Requirements ceremony.
+- Horse inputs MUST use `proportional` Product Requirements analysis.
+- Elephant inputs MUST use the `complete` quality pipeline below.
 - Route already-formalized `US-*` input to `SPEC_importUserStory`.
-- Do not force Elephant ceremony onto a Rabbit slice.
 - For multi-capability seed or draft input in BRAINSTORM mode, use a five-module
   recursive option tree with `3-5` ranked choices per module.
-- `DontCare` delegates to an explicit `projectContext.md` default.
-- `DontKnow` records a blocking Pink Question.
+- Every unresolved node MUST present `three-to-five` ranked `closed-form`
+  options with `consequences`. A node with `fewer than three` options is not
+  valid closed-form elicitation.
+- `DontCare` delegates to an exact `projectContext.md` `default` and records its
+  `provenance`.
+- `DontKnow` creates a `blocking Pink Question` with an explicit `decision
+  owner`.
+
+## Refined Analysis Pipeline
+
+For Horse or Elephant analysis, execute these steps in order.
+
+### 1. Stakeholders and Volere Boundaries
+
+Record PAM goals, a stakeholder map that includes `negative stakeholders` and
+`adjacent systems`, and the
+`Event / Non-Event -> BUC -> Brown Cow essence -> PUC` boundary. Every boundary
+stage MUST retain its `source evidence`.
+
+After boundary discovery, evaluate these five probe families:
+
+| Probe Family | Required Result |
+| --- | --- |
+| Non-Event | Evidence-backed absence/refusal behavior or `not applicable` with rationale |
+| Event-CRUD | Create/read/update/delete disposition or `not applicable` with rationale |
+| custodial process | Custodial behavior disposition or `not applicable` with rationale |
+| migration | Migration behavior disposition or `not applicable` with rationale |
+| new-problem | New-problem behavior disposition or `not applicable` with rationale |
+
+Each probe MUST record either a source-backed result or an explicit `not
+applicable` disposition with source/domain `rationale`.
+
+### 2. Five Elicitation Modules
+
+Use these exact modules in order:
+
+1. `Objectives and Actors`
+2. `Capabilities and Boundaries`
+3. `Rules and Data`
+4. `Hidden NFRs`
+5. `Slicing and MVP Scope`
+
+After each completed module, write a `PRD-DEC` checkpoint in the living PRD.
+The checkpoint MUST have a stable `Checkpoint ID`, the accepted decision,
+`Provenance`, Pink Question and decision owner, `Downstream Modules`, status
+`FROZEN` or `REOPENED`, and a `Reopen Reference` when applicable. The living PRD
+is the authoritative checkpoint record; analyzed `Chat History` is an `audit`
+narrative that cites the same `PRD-DEC` identifier.
+
+Reopening a frozen preference requires an explicit `developer decision`, the
+`prior checkpoint`, and the affected `downstream modules`. Frozen state MUST NOT
+change by silent mutation.
+
+### 3. Hidden Assumption Sweep
+
+Inspect all six mandatory axes:
+
+- `Performance`
+- `Security`
+- `Scalability`
+- `Usability`
+- `Reliability`
+- `Domain`
+
+Every finding MUST have an `owner` and a destination surface such as
+architecture, detail design, `project-context`, or an Open Issue. Every axis
+MUST record either a finding or an explicit `no finding` disposition.
+`compatibility` and `operability` remain `supplemental` checks where relevant;
+they MUST NOT replace or reduce the six mandatory axes.
+
+### 4. Ten-Test Quality Gateway
+
+Every candidate product requirement MUST be evaluated by all ten checks:
+
+| Check | Required Question |
+| --- | --- |
+| within scope | Does the requirement belong to the selected product scope? |
+| relevant | Does it serve a stakeholder or boundary goal? |
+| complete | Is the complete obligation stated? |
+| meaningful | Is the requirement consequential to product behavior? |
+| testable fit criterion | Is Sat/Dissat observable? |
+| consistent terminology | Does it use the canonical domain language? |
+| viable | Can the requirement be satisfied within accepted constraints? |
+| requirement-versus-solution | Is it product intent rather than premature HOW? |
+| no gold plating | Does it avoid unsupported extras? |
+| no unapproved creep | Does it avoid unapproved scope expansion? |
+
+Each affected clause MUST record `Originator`, `Sat/Dissat`, and explicit
+`Conflicts`. A `failed` check remains visible and blocks completion unless the
+developer records an approved disposition.
+
+An unresolved `Quality Gateway` failure, a `missing disposition`, an unowned
+`hidden assumption`, or an open `Pink Question` MUST remain visible and MUST NOT
+let the living PRD be marked `complete` or a feature be marked `ready`.
+
+### 5. Functionality, Invariant, and Tail-Rule Index
+
+Create a `Functionality and Invariant Index` with stable functionality and
+invariant IDs, intent, `evidence span`, `domain terms`, and cross-story
+workflow/state invariants.
+
+Extract each lower-level source obligation into the `tail-rule` ledger as an
+`atomic` item with source evidence, disposition, and target. Tail-rule
+dispositions MUST conserve exactly `100%` of source obligations through
+`conservation`. If conservation is `below 100%`, completion `MUST NOT` occur:
+preserve the gap and ASK the developer.
+
+### 6. Product Obligation and Interface Separation
+
+Keep observable `product obligation` outcomes in `youWantR`. Preserve a
+source-backed `observable product` requirement even when it has `without` a
+committed `interface contract`.
+
+Exact endpoint, API, CLI, signature, protocol, and exception details are
+candidate interface information only. They are `non-binding` and MUST be routed
+to `architecture/detail design`; analysis MUST NOT `invent` missing detail or
+place it in product `acceptance`.
+
+### 7. Adversarial and Verification Handoff
+
+For every Misuse or Failure candidate, require `product evidence` and verify its
+`SUT` against `projectContext.md` and the current `architecture boundary`.
+Explicitly `exclude` or `route` ungrounded and wrong-SUT candidates. A
+`legitimate`, source-backed adversarial candidate MUST NOT be `discard`ed merely
+for being adversarial.
+
+The selected-feature handoff MUST preserve relevant clauses and invariants,
+domain terms, and evidence spans. It MUST identify applicable `UnitTesting`,
+CLI/API `SysTesting`, and artifact/workflow `UserTesting` obligations for the
+`selected feature` without copying unrelated PRD content.
 
 ## Living PRD Root
 
@@ -70,11 +202,18 @@ MUST be rejected before mutation.
 from `README_ProductRequirementsTemplate.md` and include:
 
 - PAM goals;
+- negative stakeholders and adjacent systems;
 - Event / Non-Event -> BUC -> Brown Cow essence -> PUC boundaries;
+- the five probe dispositions;
 - glossary, data dictionary, and Event-CRUD checks;
+- the ten-test Quality Gateway results, Originator, Sat/Dissat, and Conflicts;
+- five-module decisions and PRD-DEC checkpoints;
 - the atomic clause and fit-criterion ledger;
+- the Functionality and Invariant Index and atomic tail-rule ledger;
 - cross-story workflow invariants;
-- the six-axis Hidden NFR Sweep;
+- the six-axis Hidden NFR Sweep with owner and destination;
+- Product Obligation and Candidate Interface separation;
+- selected-feature UnitTesting, SysTesting, and UserTesting obligations;
 - the requirement Dependency DAG and Waiting Room;
 - Open Issues;
 - Candidate Solution Ideas and Brownfield Touchpoints.

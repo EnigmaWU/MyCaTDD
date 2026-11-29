@@ -145,10 +145,45 @@ preserves product intent above the Brown Cow line while quarantining premature
 - Story handoff is explicit: a selected `PRD-CAP-*` feature is passed to
   `SPEC_analyzeFeature`, which creates one traceable story.
 - `StoryIdAlias` and `CreatedAt` remain stable across revision reconciliation.
+- The Volere Quality Gateway evaluates every candidate against within scope,
+  relevant, complete, meaningful, testable fit criterion, consistent
+  terminology, viable, requirement-versus-solution, no gold plating, and no
+  unapproved creep.
+- Five-module elicitation covers Objectives and Actors, Capabilities and
+  Boundaries, Rules and Data, Hidden NFRs, and Slicing and MVP Scope.
+  Unresolved nodes use three-to-five ranked closed-form options. `DontCare`
+  delegates to an exact `projectContext.md` default; `DontKnow` creates a
+  blocking Pink Question.
+- `PRD-DEC-*` checkpoints freeze decisions after each completed module. The
+  living PRD is authoritative; analyzed Chat History is audit evidence.
+- The Functionality and Invariant Index preserves stable functionality,
+  invariant, source-evidence, and domain-term links. Every atomic tail-rule
+  disposition MUST conserve 100% of source obligations.
+- Product obligations remain observable `youWantR` outcomes. Candidate
+  interface contracts describe possible API, CLI, signature, protocol, or
+  exception details and remain non-binding until architecture/detail design.
+
+A candidate interface is design input only. It MUST NOT replace the observable
+product obligation or become Product Requirements acceptance evidence.
 
 This semantic contract is owned by the method layer. Slash commands define
 procedure, inputs, outputs, and conflict guards, and reference this contract
 rather than defining a competing Product Requirements model.
+
+### Canonical Product Requirements Terms
+
+| Term | Meaning |
+| --- | --- |
+| `PAM` | Persona/actor-to-goal model with an observable success measure |
+| `Business Event` / `Non-Event` | Event the product serves, or an absent/refused event that must remain absent |
+| `BUC` | Business Use Case at the business-work boundary |
+| `Brown Cow essence` | Business outcome that remains true independently of implementation |
+| `PUC` | Product Use Case at the product boundary |
+| `Originator` | Source stakeholder or artifact that supplied a clause |
+| `Sat/Dissat` | Observable satisfaction/dissatisfaction fit criterion |
+| `Pink Question` | Blocking unresolved decision |
+| `DontCare` | Delegation to an explicit `projectContext.md` default |
+| `DontKnow` | Unresolved decision that blocks affected completion |
 
 ## Workflow Summary
 

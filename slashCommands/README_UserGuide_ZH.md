@@ -96,7 +96,11 @@ slashCommands/
 
 ### 基于 PRD 的功能工作
 
-对于多能力 PRD，使用 `SPEC_importProductRequire` 捕获原始来源，再用 `SPEC_analyzeProductRequire` 创建或演进常驻 PRD 根文档。默认位置是项目根目录的 `README_ProductRequirements.md`；`projectContext.md` 可配置 `custom_prd_file`（优先）或 `custom_prd_dir`，后者以其中的 `README_ProductRequirements.md` 为根文件，并可链接支持文件与子目录以渐进式披露。PRD 分析只更新该常驻文档，不创建 `todoUS` 用户故事。`SPEC_analyzeFeature` 继续支持由 `SPEC_importFeature` 导入的独立功能 `pending_feature`，也支持通过 `prd_feature_id` 选择 PRD 功能；两者同时提供时以 `prd_feature_id` 为准，未选中的 pending 文件保持不变。未知或已退役的 PRD ID 会在写入前被拒绝。`next_wave` 与 `reconcile_delta` 只更新 PRD 状态。之后由 `SPEC_makePlan` 判定该故事的工作导向与下一道生命周期关卡。
+对于多能力 PRD，使用 `SPEC_importProductRequire` 捕获原始来源，再用 `SPEC_analyzeProductRequire` 创建或演进常驻 PRD 根文档。默认位置是项目根目录的 `README_ProductRequirements.md`；`projectContext.md` 可配置 `custom_prd_file`（优先）或 `custom_prd_dir`，后者以其中的 `README_ProductRequirements.md` 为根文件，并可链接支持文件与子目录以渐进式披露。
+
+执行 Horse 或 Elephant 分析时，应使用五个闭式引导模块：目标与参与者、能力与边界、规则与数据、隐藏 NFR、切片与 MVP 范围。`DontCare` 必须委托给已记录在 `projectContext.md` 的默认值；`DontKnow` 必须创建阻塞的 Pink Question。常驻 PRD 还必须记录十项需求质量网关检查、证据跨度、功能与不变量索引、100% 尾规则守恒、六轴隐藏假设扫描，并将产品义务与非绑定的候选接口契约分开。PRD 分析只更新该常驻文档，不创建 `todoUS` 用户故事。
+
+`SPEC_analyzeFeature` 继续支持由 `SPEC_importFeature` 导入的独立功能 `pending_feature`，也支持通过 `prd_feature_id` 选择 PRD 功能；两者同时提供时以 `prd_feature_id` 为准，未选中的 pending 文件保持不变。未知或已退役的 PRD ID 会在写入前被拒绝。`next_wave` 与 `reconcile_delta` 只更新 PRD 状态。之后由 `SPEC_makePlan` 判定该故事的工作导向与下一道生命周期关卡。
 
 ## Usage Example
 
