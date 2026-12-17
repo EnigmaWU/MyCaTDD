@@ -7,7 +7,7 @@ analysis_depth: detailed
 generated_todo_story:
   - .catdd/spec/todoUS/20261206-refine-arch-template-view-package-UserStory.md
 project_story_ledger: README_UserStories.md
-related_active_story: .catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md
+related_closed_story: .catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md
 related_pending_issues:
   - .catdd/spec/pendingNews/20261206-define-behavior-documentation-temporal-interaction-contract-Issue.md
   - .catdd/spec/pendingNews/20261206-define-view-refinement-descriptive-completeness-Issue.md

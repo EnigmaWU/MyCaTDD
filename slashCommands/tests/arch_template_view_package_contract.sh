@@ -10,7 +10,7 @@ set -eu
 # @[Story]: US-catddMaintainer-refineArchTemplateViewPackage
 # @[StoryIdAlias]: US-261206.214402
 # @[CreatedAt]: 2026-12-06T21:44:02+08:00
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED (28/28 P0 TCs passing after SPEC_implProductCodes) | realSysRtm ➖ N/A (source-only contract; no external runtime)
 #
@@ -181,7 +181,7 @@ set -eu
 # @[Purpose]: Prove README_ArchDesignTemplate.md removes hardcoded C4 Level 1/2/3 headings in favor of view-set-neutral View Packet slots.
 # @[Brief]: Inspect ## Architecture Views in slashCommands/templates/README_ArchDesignTemplate.md for neutral View Packet headings and absence of hardcoded C4 Level headings.
 # @[Expect]: ## Architecture Views MUST define neutral ### View Packet slots and MUST NOT hardcode ### C4 Level 1, ### C4 Level 2, or ### C4 Level 3 headings.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -220,7 +220,7 @@ tc_01_verify_arch_template_by_outer_view_headings_expect_neutral_view_packets() 
 # @[Purpose]: Prove README_ArchDesignTemplate.md captures stakeholder-driven view selection with depth and excluded-view rationale before diagramming.
 # @[Brief]: Inspect ### Stakeholder-Concern-View Candidate Matrix under ## View-Set Selection and Packaging in README_ArchDesignTemplate.md.
 # @[Expect]: The matrix MUST record target stakeholders, concerns, depth enum (none, overview, moderate, detailed), packaging mode (inline / linked-file), and excluded-view rationale (N/A because ...).
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -259,7 +259,7 @@ tc_02_verify_arch_template_by_candidate_matrix_expect_depth_and_exclusion_ration
 # @[Purpose]: Prove README_ArchDesignTemplate.md compares all five candidate view sets by pros, cons, and applicable scope with C4 as recommended starter.
 # @[Brief]: Inspect ### Candidate View-Set Comparison in README_ArchDesignTemplate.md for columns and all five view sets.
 # @[Expect]: The table MUST include Pros, Cons, and Applicable Scope for C4 (recommended starter for ordinary software-centric systems), Views & Beyond (Module / C&C / Allocation), Rozanski & Woods Viewpoints, Kruchten 4+1, and Embedded / Digital-Media Pipeline-Hardware-RTOS.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -298,7 +298,7 @@ tc_03_verify_arch_template_by_view_set_comparison_expect_five_view_sets_with_c4_
 # @[Purpose]: Prove every selected view packet in README_ArchDesignTemplate.md carries the 8 mandatory Views-and-Beyond elements.
 # @[Brief]: Inspect the View Packet template under ## Architecture Views in README_ArchDesignTemplate.md.
 # @[Expect]: Each View Packet MUST define Purpose & Intended Readers, Primary Presentation, Notation Key, Element and Relationship Catalog, Context, Interface and Behavior Links, Variability Guide, and Rationale.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -337,7 +337,7 @@ tc_04_verify_arch_template_by_view_packet_schema_expect_eight_mandatory_elements
 # @[Purpose]: Prove README_ArchDesignTemplate.md defaults to inline view packets and cleanly separates advisory MAY split heuristics from mandatory MUST post-split invariants.
 # @[Brief]: Inspect ### Packaging and Placeholder Discipline in README_ArchDesignTemplate.md.
 # @[Expect]: Packaging MUST default to inline, state advisory MAY complexity split heuristics (>4 moderate/detailed views, roughly 500 lines, or multi-team ownership), and mandate MUST post-split invariants (README_ArchDesign.md master index + 8-element linked view packets).
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -376,7 +376,7 @@ tc_05_verify_arch_template_by_packaging_discipline_expect_inline_default_and_spl
 # @[Purpose]: Prove architecture view packets link to authoritative DetailDesign/StateDesign/VerifyDesign docs rather than duplicating interface or behavior detail.
 # @[Brief]: Inspect Interface and Behavior Links and Authoritative Linking Rule in README_ArchDesignTemplate.md.
 # @[Expect]: The template MUST require linking interface and behavior detail to authoritative README_DetailDesign.md, README_StateDesign.md, README_ErrorDesign.md, README_DetailVerifyDesign.md, or README_ArchVerifyDesign.md surfaces instead of duplicating them.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-02
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -416,7 +416,7 @@ tc_06_verify_arch_template_by_interface_behavior_links_expect_authoritative_doc_
 # @[Purpose]: Prove README_ArchDesignTemplate.md forbids silent blank cells and bare TBD markers.
 # @[Brief]: Inspect Placeholder Discipline and View Packet guidance in README_ArchDesignTemplate.md.
 # @[Expect]: Omitted sections MUST use N/A because <reason> and unknown architecture facts MUST use TBD by <owner/date or milestone>; blank cells and bare TBD MUST be forbidden.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-03
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -455,7 +455,7 @@ tc_07_verify_arch_template_by_placeholder_discipline_expect_explicit_na_and_tbd_
 # @[Purpose]: Prove README_ArchDesignTemplate.md maps canonical elements explicitly across module, runtime, deployment, and other selected views.
 # @[Brief]: Inspect ## Cross-View Element Correspondence in README_ArchDesignTemplate.md.
 # @[Expect]: The template MUST define ### Unified Cross-View Correspondence Table mapping Canonical Concept / Module, Quantum (Q-ID), Module / Static View Element, Runtime / C&C Element, Deployment / Install Unit, and Other Selected View Element.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-03
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-03
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -491,7 +491,7 @@ tc_08_verify_arch_template_by_cross_view_correspondence_expect_unified_element_t
 # @[Purpose]: Prove README_Template.md provides the compact Tier-1 file-level SPEC reader/question index without duplicating view-packet internals.
 # @[Brief]: Inspect ## SPEC Docs and ## Maintenance Rule in slashCommands/templates/README_Template.md.
 # @[Expect]: ## SPEC Docs MUST include Primary Readers & Questions Answered, ## Maintenance Rule MUST preserve WHAT/WHY focus, and README_Template.md MUST NOT duplicate Notation Key or Element and Relationship Catalog view-packet details.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#2-readme_templatemd-tier-1-index-contract
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -531,7 +531,7 @@ tc_09_verify_overview_template_by_spec_docs_index_expect_file_level_readers_and_
 # @[Purpose]: Prove README_ArchDesignTemplate.md owns the detailed Tier-2 Architecture Documentation Roadmap.
 # @[Brief]: Inspect ## Architecture Documentation Roadmap in README_ArchDesignTemplate.md.
 # @[Expect]: The roadmap table MUST map Reader / Role, Questions Answered, Primary View Packet(s), and Related SPEC Docs with starter stakeholder rows.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -567,7 +567,7 @@ tc_10_verify_arch_template_by_documentation_roadmap_expect_role_question_view_ro
 # @[Purpose]: Prove SPEC_takeArchDesign.md aligns authoring steps and outputs with the refined view-set, view-packet, placeholder, correspondence, and roadmap contracts.
 # @[Brief]: Inspect slashCommands/commands/Px-SpecFlow/SPEC_takeArchDesign.md for view-set selection, 8-element view packets, placeholders, correspondence, roadmap, and preserved skill wiring.
 # @[Expect]: SPEC_takeArchDesign.md MUST enforce stakeholder-driven view selection, view packets, N/A because / TBD by discipline, DetailDesign linking, unified correspondence, and roadmap while preserving define-bounded-contexts and define-ubiquitous-language.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -606,7 +606,7 @@ tc_11_verify_take_arch_design_by_template_alignment_expect_view_selection_and_pa
 # @[Purpose]: Prove SPEC_updateArchDesign.md keeps view-set rationale, inline/linked view packets, placeholders, correspondence, DetailDesign links, and roadmap synchronized during revisions.
 # @[Brief]: Inspect slashCommands/commands/Px-SpecFlow/SPEC_updateArchDesign.md ReACT steps, Output Contract, and Conflict Guard.
 # @[Expect]: SPEC_updateArchDesign.md MUST update affected view-set selection rationale, inline/linked view packets, N/A because / TBD by markers, unified/pairwise correspondence, non-duplicated DetailDesign links, and roadmap sync while preserving mandatory SPEC_reviewArchDesign re-gating.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -645,7 +645,7 @@ tc_12_verify_update_arch_design_by_template_alignment_expect_packet_corresponden
 # @[Purpose]: Prove SPEC_reviewArchDesign.md enforces the new view-package gates while preserving existing CaTDD architecture review invariants.
 # @[Brief]: Inspect slashCommands/commands/Px-SpecFlow/SPEC_reviewArchDesign.md Builtin Skill Gates, Output Contract, and Review Checklist.
 # @[Expect]: SPEC_reviewArchDesign.md MUST enforce View-Set Selection, View-Packet & Packaging, Placeholder Discipline, Cross-View Correspondence, and Roadmap gates while preserving define-ubiquitous-language, Cross-Artifact Semantic-Delta Matrix (VIOLATED), and SPEC_updateMadePlan Trajectory handoff.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -681,7 +681,7 @@ tc_13_verify_review_arch_design_by_template_alignment_expect_gates_and_semantic_
 # @[Purpose]: Prove all legacy CaTDD headings remain in README_ArchDesignTemplate.md and scripts/test_readme_templates.sh adds checks for the new sections without removing prior assertions.
 # @[Brief]: Inspect README_ArchDesignTemplate.md and scripts/test_readme_templates.sh for preserved legacy headings/tokens and new additive assertions.
 # @[Expect]: Legacy sections (Core System Concepts & Bounded Contexts, Architecture Characteristic Derivation, Architecture Quanta, Gated CaTDD Lenses / Categories, Architecture Fitness Functions, Verification Route, Embedded software, digital video/audio, Key Decisions, Usage Example) MUST remain intact and scripts/test_readme_templates.sh MUST also assert the new roadmap, When/Where/Why, view-selection, and correspondence headings.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-05
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#artifact-ownership-and-lightweight-implementation-plan
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -736,7 +736,7 @@ tc_14_verify_template_tests_by_legacy_and_additive_checks_expect_zero_heading_re
 # @[Purpose]: Prove README_ArchDesignTemplate.md includes the developer-confirmed Option A visible ## When, Where, and Why applicability table.
 # @[Brief]: Inspect ## When, Where, and Why in slashCommands/templates/README_ArchDesignTemplate.md.
 # @[Expect]: ## When, Where, and Why MUST state When (boundary-changing stories, excluding local detail fixes and verification_only), Where (project/module root README_ArchDesign.md + linked split files as SPEC, never .catdd/metaspec/), and Why (iWhyD architecture rationale distinct from README.md, README_UbiLang.md, README_DetailDesign.md, and README_*VerifyDesign.md).
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -775,7 +775,7 @@ tc_26_verify_arch_template_by_when_where_why_table_expect_visible_applicability_
 # @[Purpose]: Prove README_Template.md includes the developer-confirmed Option A visible 3-bullet When / Where / Why applicability header.
 # @[Brief]: Inspect the top applicability bullets in slashCommands/templates/README_Template.md.
 # @[Expect]: README_Template.md MUST state When (SPEC_takeDetailDesign when overview/ownership/SPEC index changes), Where (project/module root README.md as committed SPEC, never .catdd/metaspec/), and Why (WHAT/WHY positioning + compact file-level SPEC router distinct from README_UserGuide.md and README_ArchDesign.md).
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Typical-04
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#2-readme_templatemd-tier-1-index-contract
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -830,7 +830,7 @@ tc_27_verify_overview_template_by_when_where_why_header_expect_visible_applicabi
 # @[Purpose]: Prove SPEC_takeArchDesign and SPEC_reviewArchDesign explicitly accept justified non-C4 view sets.
 # @[Brief]: Inspect SPEC_takeArchDesign.md and SPEC_reviewArchDesign.md for non-C4 acceptance rules.
 # @[Expect]: Both commands MUST accept justified non-C4 view sets (Views & Beyond, Rozanski & Woods, Kruchten 4+1, Embedded/Digital-Media) when stakeholder/concern mapping, depth, and excluded-view rationale hold.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -868,7 +868,7 @@ tc_15_verify_arch_commands_by_justified_non_c4_view_set_expect_acceptance() {
 # @[Purpose]: Prove all three SPEC_*ArchDesign commands support split linked-file view packets when README_ArchDesign.md remains the master index.
 # @[Brief]: Inspect SPEC_takeArchDesign.md, SPEC_updateArchDesign.md, and SPEC_reviewArchDesign.md for linked-file split support.
 # @[Expect]: All three commands MUST support linked-file split view packets when README_ArchDesign.md retains master-index links, correspondence, and roadmap and each linked file satisfies the 8-element packet schema.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -912,7 +912,7 @@ tc_16_verify_arch_commands_by_linked_file_view_packets_expect_master_index_accep
 # @[Brief]: Inspect Conflict Guard in SPEC_takeArchDesign.md and SPEC_reviewArchDesign.md for verification_only, product, and C4 compatibility wording.
 # @[Expect]: Both commands MUST retain architecture_scope, verification_only, product, and C4, scoping verification_only strictly to README_ArchVerifyDesign.md without requiring product C4 or view packets.
 # @[Notes]: Per DD-ADV-02, base verification_only tokens already exist prior to edits and will remain GREEN after edits.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-02
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED (pre-existing regression per DD-ADV-02) | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -950,7 +950,7 @@ tc_17_verify_arch_commands_by_verification_only_scope_expect_no_product_views_an
 # @[Purpose]: Prove complex architectures MAY supplement the unified correspondence table with explicit pairwise correspondence tables.
 # @[Brief]: Inspect README_ArchDesignTemplate.md and SPEC_reviewArchDesign.md for optional pairwise correspondence table guidance.
 # @[Expect]: Both artifacts MUST explicitly allow optional supplementary pairwise correspondence tables beneath the unified cross-view correspondence table for complex many-to-many mappings.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-02
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Edge-02
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#1-readme_archdesigntemplatemd-section-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1006,7 +1006,7 @@ tc_18_verify_arch_contracts_by_complex_many_to_many_mapping_expect_optional_pair
 # @[Purpose]: Prove SPEC_reviewArchDesign.md rejects C4 defaulting without stakeholder/concern selection or missing depth/exclusion rationale.
 # @[Brief]: Inspect the View-Set Selection & Neutrality Gate in SPEC_reviewArchDesign.md.
 # @[Expect]: SPEC_reviewArchDesign.md MUST return REVISE (rework_route = SPEC_updateArchDesign) when C4 is mandated without stakeholder/concern selection or when depth/excluded-view rationale is omitted.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1040,7 +1040,7 @@ tc_19_verify_review_arch_design_by_unjustified_c4_or_missing_depth_expect_revise
 # @[Purpose]: Prove SPEC_reviewArchDesign.md rejects view packets missing a Notation Key or Element and Relationship Catalog.
 # @[Brief]: Inspect the View-Packet & Packaging Gate in SPEC_reviewArchDesign.md.
 # @[Expect]: SPEC_reviewArchDesign.md MUST return REVISE (rework_route = SPEC_updateArchDesign) when any selected view packet omits its Notation Key or Element and Relationship Catalog.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1074,7 +1074,7 @@ tc_20_verify_review_arch_design_by_missing_notation_key_or_catalog_expect_revise
 # @[Purpose]: Prove SPEC_reviewArchDesign.md rejects silent blank cells and unowned bare TBD placeholders.
 # @[Brief]: Inspect the Placeholder Discipline Gate in SPEC_reviewArchDesign.md.
 # @[Expect]: SPEC_reviewArchDesign.md MUST return REVISE (rework_route = SPEC_updateArchDesign) when omitted sections are left blank instead of N/A because ... or unknown facts lack TBD by <owner/date or milestone>.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1108,7 +1108,7 @@ tc_21_verify_review_arch_design_by_silent_blank_or_bare_tbd_expect_revise_route(
 # @[Purpose]: Prove SPEC_reviewArchDesign.md rejects architecture view packets that duplicate DetailDesign/StateDesign/VerifyDesign interface or behavior contracts instead of linking.
 # @[Brief]: Inspect the Non-Duplication Gate in SPEC_reviewArchDesign.md.
 # @[Expect]: SPEC_reviewArchDesign.md MUST return REVISE (rework_route = SPEC_updateArchDesign) when view packets duplicate authoritative README_DetailDesign.md / README_StateDesign.md / README_DetailVerifyDesign.md specs instead of linking.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Misuse-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#3-synchronized-spec_archdesign-command-contracts
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1161,7 +1161,7 @@ tc_22_verify_review_arch_design_by_duplicated_detail_design_specs_expect_revise_
 # @[Purpose]: Prove injecting template/command drift into an isolated mktemp -d fixture causes observable non-zero failure naming the drifted surface.
 # @[Brief]: Copy templates and commands into mktemp -d, inject hardcoded ### C4 Level 1 or drop a mandatory heading, run contract check against temp copy, and clean up.
 # @[Expect]: Contract checker MUST exit non-zero and print an observable diagnostic naming the drifted file and missing/conflicting contract, leaving the live repo untouched.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#state-and-data
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1233,7 +1233,7 @@ tc_23_verify_contract_checker_by_mutated_template_or_command_drift_expect_non_ze
 # @[Brief]: Copy scripts/test_readme_templates.sh and required slashCommands files into mktemp -d, remove ## Architecture Quanta from copied README_ArchDesignTemplate.md, execute copied test script, and clean up.
 # @[Expect]: Copied scripts/test_readme_templates.sh MUST exit non-zero and emit a diagnostic naming README_ArchDesignTemplate.md and Architecture Quanta.
 # @[Notes]: Per DD-ADV-02, existing scripts/test_readme_templates.sh already catches this mutation before product edits.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailVerifyDesign.md#test-point-discovery-ledger
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED (pre-existing regression per DD-ADV-02) | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1289,7 +1289,7 @@ tc_24_verify_readme_template_test_by_deleted_preserved_heading_expect_non_zero_d
 # @[Brief]: Inspect arch_template_view_package_contract.sh for set -eu, mockSysRtm, @[SUT], zero network commands, and confirm methodPrompts/** has zero C4 hardcoding.
 # @[Expect]: Test MUST declare set -eu, mockSysRtm, @[SUT], invoke zero network commands (curl/wget), avoid modifying tracked repo files, and confirm methodPrompts/** remains untouched with zero C4 hardcoding.
 # @[Notes]: Per DD-ADV-02, this self-contract & methodPrompts isolation check may report pre-existing GREEN before product edits.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailDesign.md#constraints-carried-from-architecture
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED (pre-existing regression per DD-ADV-02) | realSysRtm ➖ N/A (source-only contract; no external runtime)
 
@@ -1346,7 +1346,7 @@ tc_25_verify_contract_test_by_self_contract_and_scope_check_expect_offline_read_
 # @[Brief]: Execute scripts/test_readme_templates.sh, scripts/test_documentation_contract.sh, scripts/test_slashcommands_complete.sh, scripts/check_readme_mirror.sh, and slashCommands/tests/product_requirements_contract.sh against the live repo root.
 # @[Expect]: All five repository validation scripts MUST exit 0; any non-zero exit MUST fail TC-28 observably and block completion.
 # @[Notes]: Per DD-ADV-02, the unmodified baseline repo already passes these 5 scripts prior to edits and MUST continue passing after product implementation.
-# @[SourceSPEC]: ../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
+# @[SourceSPEC]: ../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md#US-261206.214402-AC-Fault-01
 # @[SourceUT]: README_ArchTemplateViewPackageDetailVerifyDesign.md#test-point-discovery-ledger
 # @[Status]: mockSysRtm 🟢 GREEN/PASSED (pre-existing regression per DD-ADV-02) | realSysRtm ➖ N/A (source-only contract; no external runtime)
 

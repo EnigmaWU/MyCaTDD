@@ -8,13 +8,13 @@ Apply the CaTDD method source of truth directly: `methodPrompts/CaTDD_methodProm
 
 - Story: `US-catddMaintainer-refineArchTemplateViewPackage` — Refine Architecture Template and Commands with View-Set Selection, View Packets, and Documentation Roadmaps
 - StoryIdAlias: `US-261206.214402` (`CreatedAt: 2026-12-06T21:44:02+08:00`; resolved through [MyCaTDD User Stories](../../README_UserStories.md))
-- Active story artifact: [Active Architecture Template Story](../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md)
-- Paired task plan: [Active Architecture Template Tasks](../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md)
+- Closed story artifact: [Closed Architecture Template Story](../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md)
+- Paired task plan: [Closed Architecture Template Tasks](../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md)
 - Detail design: [Architecture Template Detail Design](README_ArchTemplateViewPackageDetailDesign.md)
 - Architecture-level verification design: `N/A` (source-only story; no `SysTesting` or `UserTesting` TPs in scope)
 - SUT, target verification level, and runtime scope: `SUT: slashCommands architecture templates & SPEC_*ArchDesign commands` / `UnitTesting` / `mockSysRtm` (`realSysRtm` is `N/A` because the SUT consists of portable Markdown templates and slash-command specification artifacts with no external runtime peer)
 - Target test file and companion readme: `slashCommands/tests/arch_template_view_package_contract.sh` and `slashCommands/tests/arch_template_view_package_contract_readme.md` (plus additive heading assertions in `scripts/test_readme_templates.sh`)
-- Dynamic trace artifact: Story TASKs (`doingUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md`) and test-file living status comments
+- Dynamic trace artifact: Story TASKs (`doneUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md`) and test-file living status comments
 
 ## Verification Constraints and Goals
 
@@ -156,9 +156,9 @@ Every TP has exactly one primary unit; supporting surfaces never claim competing
 
 | Verification Area | US / CaTDD-AC Scope | Evidence Owner | Evidence Location | Status Meaning |
 | --- | --- | --- | --- | --- |
-| Story P0 source-contract suite | `US-261206.214402-AC-Typical-01..05`, `Edge-01..02`, `Misuse-01`, `Fault-01` (`TP-01..28`) | Local contract test | `slashCommands/tests/arch_template_view_package_contract.sh` + `arch_template_view_package_contract_readme.md` | `designed` (28 comment-only skeletons; awaiting `TEST_reviewFuncTestsSkeleton`) |
-| Repository template & doc contract suite | Backward compatibility & mirror/link hygiene (`AC-Typical-05`, `AC-Edge-02`, `AC-Fault-01`) | Repository scripts | `scripts/test_readme_templates.sh`, `scripts/test_documentation_contract.sh`, `scripts/test_slashcommands_complete.sh`, `scripts/check_readme_mirror.sh`, `slashCommands/tests/product_requirements_contract.sh` | `planned` (must stay 100% GREEN) |
-| Lifecycle gate evidence | All 9 ACs & Stage 2 EPIC sufficiency | Story task plan | `.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md` | `in progress` (`implementation-oriented`) |
+| Story P0 source-contract suite | `US-261206.214402-AC-Typical-01..05`, `Edge-01..02`, `Misuse-01`, `Fault-01` (`TP-01..28`) | Local contract test | `slashCommands/tests/arch_template_view_package_contract.sh` + `arch_template_view_package_contract_readme.md` | `verified` (`28/28 GREEN`, `69/69` keypoints, commit `2ca2d5f`) |
+| Repository template & doc contract suite | Backward compatibility & mirror/link hygiene (`AC-Typical-05`, `AC-Edge-02`, `AC-Fault-01`) | Repository scripts | `scripts/test_readme_templates.sh`, `scripts/test_documentation_contract.sh`, `scripts/test_slashcommands_complete.sh`, `scripts/check_readme_mirror.sh`, `slashCommands/tests/product_requirements_contract.sh` | `verified` (all 6 repo validators `PASS`) |
+| Lifecycle gate evidence | All 9 ACs & Stage 2 EPIC sufficiency | Story task plan | `.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md` | `done` (closed on 2026-12-17; commit `2ca2d5f`) |
 
 ## Risks and Deferred Coverage
 

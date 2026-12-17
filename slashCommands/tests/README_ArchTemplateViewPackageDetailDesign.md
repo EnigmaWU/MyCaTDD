@@ -8,8 +8,8 @@ It is located under `slashCommands/tests/` following the repository's source-onl
 
 - Story: `US-catddMaintainer-refineArchTemplateViewPackage` — Refine Architecture Template and Commands with View-Set Selection, View Packets, and Documentation Roadmaps
 - StoryIdAlias: `US-261206.214402` (`CreatedAt: 2026-12-06T21:44:02+08:00`)
-- Active story artifact: [Active Architecture Template Story](../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md)
-- Paired task plan: [Active Architecture Template Tasks](../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md)
+- Closed story artifact: [Closed Architecture Template Story](../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md)
+- Paired task plan: [Closed Architecture Template Tasks](../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md)
 - Archived source issue & BRAINSTORM dialogue: [Archived Architecture Template Issue](../../.catdd/spec/analyzedNews/20261206-refine-arch-template-view-package-Issue.md)
 - Project story ledger: [MyCaTDD User Stories](../../README_UserStories.md)
 - Project ubiquitous language: [CaTDD Ubiquitous Language](../../README_UbiLang.md)
@@ -38,7 +38,7 @@ It is located under `slashCommands/tests/` following the repository's source-onl
 
 ## CaTDD-AC Traceability
 
-Authoritative CaTDD-AC definitions live in [Active Architecture Template Story](../../.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md) and are registered in [MyCaTDD User Stories](../../README_UserStories.md). All 9 ACs have complete `From / Given / When / Then / Counter` evidence with zero `AskWhy` blockers.
+Authoritative CaTDD-AC definitions live in [Closed Architecture Template Story](../../.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory.md) and are registered in [MyCaTDD User Stories](../../README_UserStories.md). All 9 ACs have complete `From / Given / When / Then / Counter` evidence with zero `AskWhy` blockers.
 
 | AC ID | Authoritative Source | From Evidence | Counter Reference | Design Impact |
 | --- | --- | --- | --- | --- |

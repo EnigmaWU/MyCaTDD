@@ -9,14 +9,14 @@ Paired with [20261206-refine-arch-template-view-package-UserStory](20261206-refi
 - **ID:** `US-catddMaintainer-refineArchTemplateViewPackage`
 - **StoryIdAlias:** `US-261206.214402`
 - **CreatedAt:** `2026-12-06T21:44:02+08:00`
-- **State:** `doing / OPEN`
+- **State:** `done / CLOSED` (post-close commit & branch merge pending)
 - **Priority:** P1 (`P0 Functional` / `Typical`)
 - **Branch:** `feat/refine-arch-template-view-package`
 - **Execution Mode:** `manualMode`
 - **Source:** `.catdd/spec/analyzedNews/20261206-refine-arch-template-view-package-Issue.md`
 - **Project Story Ledger:** `README_UserStories.md`
 
-Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-261206.214402` / `2026-12-06T21:44:02+08:00`) and all 9 category-qualified CaTDD-AC IDs are preserved from the story registry. Every CaTDD-AC has `From / Given / When / Then / Counter` with source-backed `EX-*`/`CEX-*` and `RULE-*` evidence (zero unresolved `AskWhy` blockers). Authoritative TP definitions and ownership will live in the story's detail verification design document; this task artifact tracks execution, gates, and commit boundaries only.
+Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-261206.214402` / `2026-12-06T21:44:02+08:00`) and all 9 category-qualified CaTDD-AC IDs are preserved from the story registry. Every CaTDD-AC has `From / Given / When / Then / Counter` with source-backed `EX-*`/`CEX-*` and `RULE-*` evidence (zero unresolved `AskWhy` blockers). Authoritative TP definitions and ownership live in `slashCommands/tests/README_ArchTemplateViewPackageDetailVerifyDesign.md`; this task artifact tracks execution, gates, and commit boundaries only.
 
 ---
 
@@ -24,7 +24,7 @@ Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-26
 
 | Prerequisite | Status | Evidence or gap |
 | --- | --- | --- |
-| Lifecycle state | Satisfied | Story moved to `.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory.md` on dedicated branch `feat/refine-arch-template-view-package`; `README_UserStories.md` ledger state is `DOING`; `.catdd/spec/suspendUS/` is empty (no suspended story). |
+| Lifecycle state | Closed (`doneUS`) | Story and paired tasks moved from `.catdd/spec/doingUS/` to `.catdd/spec/doneUS/` on branch `feat/refine-arch-template-view-package` (`commit_ref = 2ca2d5f`); `README_UserStories.md` synced to `DONE` (`9/9` ACs `done`); `.catdd/spec/doingUS/` and `.catdd/spec/suspendUS/` are empty; awaiting `post_close` commit and branch merge. |
 | Intent alignment | Satisfied (Skipped) | All 5 scope and design decisions (`Candidate A`, `1a` + 5 view sets with pros/cons/applicable scope, `2a` inline default + complexity split rule, `3b` two-tier roadmap across `README_Template.md` + `README_ArchDesignTemplate.md`, `4a` unified correspondence + optional pairwise, `methodPrompts/` and sibling `20261206` issues out of scope) were confirmed interactively with the developer in `BRAINSTORM` mode (`analyzedNews` `## Chat History`). |
 | Requirement surfaces | Reviewed `PASS` (advisory) | `SPEC_reviewUserStory` passed on 2026-12-08 with 9/9 AC and `README_UserStories.md` parity, complete `From / Given / When / Then / Counter` evidence, normative vocabulary, and `EPIC E3.4` completion conditions; advisories `REQ-ADV-01..04` handed off to detail design. |
 | Architecture design | Skipped / `N/A` | Confirmed source-only portable template and slash-command contract refinement (no runtime, deployment, state, or module architecture boundary change); skip logged in `## Trajectory` Row 3. |
@@ -36,9 +36,9 @@ Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-26
 
 ## Work Orientation
 
-- **Current Orientation:** `implementation-oriented`
-- **Autonomous Boundary Status:** Requirements, detail design, P0 test skeletons, RED tests, Candidate A product implementation, product-code review, and post-code test review are all locked (`PASS`), so Phase 4 commit/closure is ready (`manualMode` active by default).
-- **Summary:** All 28 P0 Functional test cases (`TC-01..TC-28`) and all 6 repository validation suites are `GREEN` (`SUMMARY: passed=28 failed=0`, `product_requirements_contract.sh` `94/94`, `test_readme_templates.sh` / `test_documentation_contract.sh` / `test_slashcommands_complete.sh` / `check_readme_mirror.sh` / `test_specflow_take_plan.sh` all `PASS`). Both `SPEC_reviewProductCodes` and post-code `SPEC_reviewImplTests` returned `PASS`, routing next to `SPEC_commitStoryWorks` (`pre_close`).
+- **Current Orientation:** `completed` (awaiting `post_close` commit and `feat/refine-arch-template-view-package -> main` merge)
+- **Autonomous Boundary Status:** Story implementation, reviews, pre-close commit (`2ca2d5f`), and `SPEC_closeUserStory` archival (`doingUS -> doneUS`) are complete (`manualMode` active).
+- **Summary:** All 9 P0 ACs (`28/28` TCs, `69/69` `VERIFY_KEYPOINT`s) and all 6 repository validation suites are `GREEN`, pre-close commit `2ca2d5f` landed cleanly, and story/tasks moved to `.catdd/spec/doneUS/` with normalized `doneUS/` trace links and synced `README_UserStories.md`. Remaining checkpoints: `/SPEC_commitStoryWorks` (`post_close`), then `/SPEC_mergeWorks`.
 
 ---
 
@@ -85,6 +85,7 @@ Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-26
 | 6 | 2026-12-08 | `SPEC_designTests` + `TEST_reviewFuncTestsSkeleton` + `SPEC_updateMadePlan` | `review_verdict = PASS` (`severity: advisory`); `cardinality_gate = PASS` (`1 US -> 9 ACs -> 28 unique TPs -> 28 unique TCs -> 28 @[Trace]` rows); `discovery_status = PASS` (`DESIGNED 28 / QUESTION 0 / GAP 0`); `ready_for_implementation = yes`; 28 comment-only skeletons in `slashCommands/tests/arch_template_view_package_contract.sh` + companion `arch_template_view_package_contract_readme.md` (`0` executable bodies, `sh -n` clean, `test_documentation_contract.sh` PASS); advisories `SKEL-ADV-01..03` handed off to `SPEC_implTests`; commit: none (`optional` in `manualMode`) | Checked `[x]` `SPEC_designTests` (slices `T01..T05`, `E01..E02`, `M01`, `F01`) and `[x]` post-skeleton `SPEC_updateMadePlan`; expanded concrete `SPEC_implTests` execution slices (`TC-01..TC-28`) with `DD-ADV-02` & `SKEL-ADV-01..03` guardrails -> `SPEC_implTests` |
 | 7 | 2026-12-17 | `SPEC_implTests` + `SPEC_reviewImplTests` (pre-code) + `SPEC_updateMadePlan` | `review_verdict = PASS` (`severity: advisory`); implemented POSIX shell runner + all 28 four-phase TCs (`TC-01..TC-28`; `PHASE_AUDIT: total_fns=28 violations=0`, `BIDIRECTIONAL_TRACE_PARITY=EXACT_MATCH_28`, `SKEL-ADV-01..03` applied) + updated companion `arch_template_view_package_contract_readme.md` (`test-case-with-readme` PASS, `test_documentation_contract.sh` PASS); Semantic Falsification Gate `PASS` (`SUMMARY: passed=4 failed=24`, `fail_keypoints=24`, `broken_tcs=0`; `TC-17`, `TC-24`, `TC-25`, `TC-28` pre-existing `🟢 GREEN` per `DD-ADV-02`; zero product files touched); advisories `IMPL-ADV-01..02` recorded and `PLAN-HYGIENE-01` splice cleanup applied; commit: none (`optional` in `manualMode`) | Checked `[x]` `SPEC_implTests` (all 5 sub-tasks), `[x]` pre-code `SPEC_reviewImplTests`, and `[x]` pre-code `SPEC_updateMadePlan`; updated Semantic-Delta Matrix (`9/9 KEPT`), repaired `PLAN-HYGIENE-01` splices, and locked Candidate A `SPEC_implProductCodes` plan -> `SPEC_implProductCodes` |
 | 8 | 2026-12-17 | `SPEC_implProductCodes` + `SPEC_reviewProductCodes` + `SPEC_reviewImplTests` (post-code) + `SPEC_updateMadePlan` | Delivered all 6 Candidate A files (`+183/-77` lines, `1` of `3` bounded correction attempts; zero executable test lines altered to reach GREEN); `SPEC_reviewProductCodes = PASS` (`severity: advisory`, `PROD-ADV-01..02`, `HYGIENE_ISSUES=0`, zero out-of-scope edits); post-code `SPEC_reviewImplTests = PASS` (`severity: advisory`; `SUMMARY: passed=28 failed=0`, `69/69` `VERIFY_KEYPOINT`s, `BIDIRECTIONAL_TRACE_PARITY=EXACT_MATCH_28`, `PHASE_AUDIT: total_fns=28 violations=0`, `FFFD=0`, `green_status_lines=29`, `test-case-with-readme` refreshed); all 6 repo validators `PASS` (`test_readme_templates.sh`, `test_documentation_contract.sh`, `test_slashcommands_complete.sh`, `check_readme_mirror.sh`, `test_specflow_take_plan.sh`, `product_requirements_contract.sh` `94/94`); optional `SPEC_refactTests` skipped (`IMPL-ADV-01` deferred); commit: none (`optional` in `manualMode`, rolling into `SPEC_commitStoryWorks`) | Checked `[x]` `SPEC_implProductCodes` (all 5 sub-tasks), `[x]` `SPEC_refactTests` (`Skipped — optional`), `[x]` `SPEC_reviewProductCodes`, `[x]` post-code `SPEC_reviewImplTests`, and `[x]` post-code `SPEC_updateMadePlan`; updated Semantic-Delta Matrix (`9/9 GREEN/PASSED`) -> `SPEC_commitStoryWorks` (`pre_close`) |
+| 9 | 2026-12-17 | `SPEC_commitStoryWorks` (`pre_close`) + `SPEC_closeUserStory` | Committed 14 in-scope story-span files on `feat/refine-arch-template-view-package` (`commit_ref = 2ca2d5f`, pre-commit `[mirror-check] PASSED`); verified all close gates (`EPIC E3.4` completion conditions, `no plan_drift`, `suspendUS` empty, `28/28` GREEN, 6 repo validators `PASS`); moved story and tasks `doingUS -> doneUS`, normalized story-specific links across `analyzedNews`, `README_UserStories.md`, detail/verify design docs, and test `@[SourceSPEC]` comments to `doneUS/`, marked all 9 ACs `done`, classified `projectContext.md` impact as `minor`; `close_commit_required = yes` | Checked `[x]` `SPEC_commitStoryWorks` (`pre_close = 2ca2d5f`) and `[x]` `SPEC_closeUserStory` -> `SPEC_commitStoryWorks` (`post_close`), then `SPEC_mergeWorks` |
 
 ---
 
@@ -146,28 +147,27 @@ Registered identity (`US-catddMaintainer-refineArchTemplateViewPackage` / `US-26
 - [x] **SPEC_updateMadePlan** — Recorded `SPEC_implProductCodes`, `SPEC_reviewProductCodes = PASS`, and post-code `SPEC_reviewImplTests = PASS` in Trajectory row 8, completing Phase 3 and routing to Phase 4 `SPEC_commitStoryWorks` (`pre_close`).
 
 ### Phase 4: Commit, Closure, and Merge
-
-- [ ] **SPEC_commitStoryWorks** (`pre_close`) — Commit the verified story span on `feat/refine-arch-template-view-package` (`commit_ref = pending`; stage strictly `US-catddMaintainer-refineArchTemplateViewPackage` files per `PROD-ADV-02`).
-- [ ] **SPEC_closeUserStory** — Verify truthful checklist/Trajectory (`no plan_drift`), verify `Story Completion Conditions (EPIC E3.4)`, move story and tasks to `.catdd/spec/doneUS/`, and sync `README_UserStories.md`.
-- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes when `close_commit_required = yes`.
+x] **SPEC_commitStoryWorks** (`pre_close`) — Committed verified 14-file story span on `feat/refine-arch-template-view-package` (`commit_ref = 2ca2d5f`; strictly scoped per `PROD-ADV-02`; Trajectory row 9).
+- [x] **SPEC_closeUserStory** — Verified close gates (`no plan_drift`, `EPIC E3.4`, `suspendUS` empty), moved story and tasks to `.catdd/spec/doneUS/`, normalized story-specific links to `doneUS/`, and synced `README_UserStories.md` (`9/9` ACs `done`, `Active Story: None`; Trajectory row 9; `close_commit_required = yes`).
+- [ ] **SPEC_commitStoryWorks** (`post_close`) — Commit close-generated lifecycle/meta changes (`close_commit_required = yes`).
 - [ ] **SPEC_mergeWorks** — Merge `feat/refine-arch-template-view-package` into `main` when integration is ready.
 
 ---
 
 ## Commit Plan
 
-- **Pre-Story Commit (`pre_story_commit`):** `no` (intake/analysis was completed prior to opening without a separate pre-story commit; analyzed archive and ledger updates travel with the story span on `feat/refine-arch-template-view-package`)
-- **Single Story Squash (`single_story_commit`):** `no` (in `manualMode`, keep deterministic Part 2.b step commits optional and close the span via `SPEC_commitStoryWorks`; developer may still request squashing at `pre_close` if desired)
-- **Story-Span Closing Command:** `SPEC_commitStoryWorks` (`pre_close`, then `post_close` if close changes files; `span_end` on partial close, abort, or suspend)
+- **Pre-Story Commit (`pre_story_commit`):** `no` (intake/analysis was completed prior to opening without a separate pre-story commit; analyzed archive and ledger updates traveled with the story span on `feat/refine-arch-template-view-package`)
+- **Single Story Squash (`single_story_commit`):** `no` (in `manualMode`, optional Part 2.b step commits rolled into `pre_close` commit `2ca2d5f`; post-close lifecycle changes will commit via `SPEC_commitStoryWorks` `post_close`)
+- **Story-Span Closing Command:** `SPEC_commitStoryWorks` (`pre_close = 2ca2d5f`; `post_close = pending`)
 
 Requirement-oriented and design-oriented spans, as well as no-op review/planning steps, do not require step commits (`commit_step = no`). Part 2.b deterministic implementation checkpoints remain `optional` in `manualMode`:
 
 | Step Boundary | Policy (`commit_step`) | Gate Condition | Recorded `commit_ref` / Status |
 | --- | --- | --- | --- |
 | `SPEC_reviewUserStory` / `SPEC_takeDetailDesign` / `SPEC_reviewDetailDesign` (requirement & design spans / no-op gates) | `no` | N/A — spans close via `SPEC_commitStoryWorks` or wait for Part 2.b implementation | `skipped` |
-| `SPEC_designTests` | `optional` | `TEST_reviewFuncTestsSkeleton = PASS` | `optional — gate PASS (not taken; deferred to pre_close)` |
-| `SPEC_implTests` | `optional` | Pre-code `SPEC_reviewImplTests = PASS` (valid semantic RED) | `optional — gate PASS (not taken; deferred to pre_close)` |
-| `SPEC_implProductCodes` | `optional` | `SPEC_reviewProductCodes = PASS` + post-code `SPEC_reviewImplTests = PASS` (all checks GREEN) | `optional — gate PASS (rolling directly into pre_close SPEC_commitStoryWorks)` |
+| `SPEC_designTests` | `optional` | `TEST_reviewFuncTestsSkeleton = PASS` | `optional — rolled into pre_close commit 2ca2d5f` |
+| `SPEC_implTests` | `optional` | Pre-code `SPEC_reviewImplTests = PASS` (valid semantic RED) | `optional — rolled into pre_close commit 2ca2d5f` |
+| `SPEC_implProductCodes` | `optional` | `SPEC_reviewProductCodes = PASS` + post-code `SPEC_reviewImplTests = PASS` (all checks GREEN) | `optional — committed in pre_close commit 2ca2d5f` |
 | `SPEC_refactTests` | `optional` | Post-refactor `SPEC_reviewImplTests = PASS` (GREEN) | `optional — skipped (28/28 GREEN; IMPL-ADV-01 deferred)` |
 
 ---
@@ -176,25 +176,24 @@ Requirement-oriented and design-oriented spans, as well as no-op review/planning
 
 | Candidate | Decision | Rationale |
 | --- | --- | --- |
-| `SPEC_commitStoryWorks` (`pre_close`) | **Selected** | All Phase 1–3 gates passed (`SPEC_reviewProductCodes = PASS`, post-code `SPEC_reviewImplTests = PASS`, `28/28 GREEN`, all 6 repo validators `PASS`); commit the verified story span on `feat/refine-arch-template-view-package` before `SPEC_closeUserStory`. |
-| `SPEC_refactTests` | Optional (`manualMode`) | Skipped by default; still available before commit only if the developer wants to apply advisory `IMPL-ADV-01` (H3 narrowing on `TC-02`). |
-| `SPEC_closeUserStory` | Rejected (Missing prerequisite) | Requires `SPEC_commitStoryWorks` (`pre_close`) first so the verified story span is committed before closure. |
-| `SPEC_mergeWorks` | Rejected (Missing prerequisite) | Requires `SPEC_commitStoryWorks` (`pre_close`), `SPEC_closeUserStory`, and `SPEC_commitStoryWorks` (`post_close`) first. |
+| `SPEC_commitStoryWorks` (`post_close`) | **Selected** | `SPEC_closeUserStory` generated lifecycle/meta edits (`doingUS -> doneUS` moves, `doneUS/` link normalization, and `README_UserStories.md` `DONE` sync), so `close_commit_required = yes` must be committed before closure is finalized. |
+| `SPEC_mergeWorks` | Sequenced next | Dedicated branch `feat/refine-arch-template-view-package` must integrate into `main` after `post_close` commit completes. |
+| `SPEC_updateProjectContext` | Optional reminder (`minor`) | Project-context impact is `minor` (lifecycle file movement/link normalization only; no project-wide rule changed). |
 
 ## Rejected Next Steps
 
 | Candidate | Reason rejected now |
 | --- | --- |
-| `SPEC_closeUserStory` | Blocked behind `SPEC_commitStoryWorks` (`pre_close`). |
-| `SPEC_mergeWorks` | Blocked behind pre-close commit, story closure, and post-close commit. |
+| `SPEC_mergeWorks` | Blocked behind committing close-generated lifecycle changes via `SPEC_commitStoryWorks` (`post_close`). |
 
 ## Selected Next Command
 
-### `/SPEC_commitStoryWorks` (`pre_close`)
+### `/SPEC_commitStoryWorks` (`post_close`)
 
-Commit the verified `US-catddMaintainer-refineArchTemplateViewPackage` (`US-261206.214402`) story span on branch `feat/refine-arch-template-view-package` (staging strictly the Candidate A product files, story/task/analyzedNews/ledger artifacts, detail/verify design docs, and contract test + companion readme, while excluding unrelated local working-tree files per `PROD-ADV-02`).
+Commit the close-generated lifecycle and trace-normalization changes on `feat/refine-arch-template-view-package` (`close_commit_required = yes`), then run `/SPEC_mergeWorks` to integrate `feat/refine-arch-template-view-package` into `main`.
 
 ## Blockers and Open Questions
 
-- No blocker prevents `/SPEC_commitStoryWorks` (`pre_close`).
+- No blocker prevents `/SPEC_commitStoryWorks` (`post_close`) followed by `/SPEC_mergeWorks`.
+- Commit scoping hygiene (`PROD-ADV-02`): keep unrelated local files strictly unstaged/uncommitted (`.gitignore`, `workAgents/`, and 6 unrelated `.catdd/spec/pendingNews/2026120*.md` issues
 - Commit scoping hygiene (`PROD-ADV-02`): keep unrelated local files strictly unstaged/uncommitted (`.gitignore`, `workAgents/`, and 6 unrelated `.catdd/spec/pendingNews/2026120*.md` issues including `20261208-add-fitness-for-purpose-architecture-documentation-review-Issue.md` and `20261208-move-tasks-trajectory-to-tail-append-Issue.md`).

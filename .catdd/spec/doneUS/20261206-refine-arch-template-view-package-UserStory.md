@@ -1,6 +1,6 @@
 # Refine Architecture Template and Commands with View-Set Selection, View Packets, and Documentation Roadmaps
 
-> **Story ID:** US-catddMaintainer-refineArchTemplateViewPackage | **State:** doing | **Priority:** P1
+> **Story ID:** US-catddMaintainer-refineArchTemplateViewPackage | **State:** done | **Priority:** P1
 > **StoryIdAlias:** US-261206.214402
 > **CreatedAt:** 2026-12-06T21:44:02+08:00
 > **Source:** `.catdd/spec/analyzedNews/20261206-refine-arch-template-view-package-Issue.md`
@@ -11,11 +11,11 @@
 
 ## Active Work Status
 
-- **Status:** OPEN (`doing`) on 2026-12-08 through `/SPEC_openUserStory`.
+- **Status:** DONE on 2026-12-17 through `/SPEC_closeUserStory` (opened 2026-12-08 via `/SPEC_openUserStory`).
 - **Execution mode:** `manualMode` (default).
 - **Branch strategy:** Dedicated branch `feat/refine-arch-template-view-package` created from `main` per developer decision.
 - **Traceability:** Story ID (`US-catddMaintainer-refineArchTemplateViewPackage`), StoryIdAlias (`US-261206.214402`), CreatedAt (`2026-12-06T21:44:02+08:00`), source archive (`.catdd/spec/analyzedNews/20261206-refine-arch-template-view-package-Issue.md`), and all 9 CaTDD-AC identities preserved from `todoUS/`.
-- **Task plan:** `.catdd/spec/doingUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md` (updated by `/SPEC_updateMadePlan`; orientation `implementation-oriented`, `manualMode` retained).
+- **Task plan:** `.catdd/spec/doneUS/20261206-refine-arch-template-view-package-UserStory-Tasks.md` (updated through closure; orientation `completed`).
 - **Requirement review:** `PASS` on 2026-12-08 (`severity: advisory`; `REQ-ADV-01..04` handed off to detail design).
 - **Design route:** Source-only detail design (`SPEC_takeDetailDesign`); architecture design confirmed `Skipped / N/A`.
 - **Detail design:** Rework Attempt 1 updated `slashCommands/tests/README_ArchTemplateViewPackageDetailDesign.md` and `slashCommands/tests/README_ArchTemplateViewPackageDetailVerifyDesign.md` on 2026-12-08 via `/SPEC_updateDetailDesign` — resolved `DD-REV-01` (Option A visible `When / Where / Why` guidance in both templates + `TP-26..27`), `DD-REV-02` (narrowed `TP-24` to isolated mutated-fixture failure and split live 5-script regression into `TP-28`), and `DD-ADV-01` (advisory split heuristics vs. mandatory post-split invariants); 28 atomic P0 TPs (`TP-01..TP-28`), `0 QUESTION`.
@@ -23,7 +23,11 @@
 - **Test skeletons:** 28 P0 comment-only skeletons (`US-261206.214402-TC-01..TC-28`) designed on 2026-12-08 via `/SPEC_designTests` in `slashCommands/tests/arch_template_view_package_contract.sh` + companion `arch_template_view_package_contract_readme.md`; `discovery_ledger` reconciled (`DESIGNED 28 / GAP 0`); `TEST_reviewFuncTestsSkeleton = PASS` (`severity: advisory`, `ready_for_implementation = yes`, advisories `SKEL-ADV-01..03`).
 - **Test implementation (RED):** All 28 four-phase POSIX shell TCs (`TC-01..TC-28`) implemented via `/SPEC_implTests` with valid semantic RED (`SUMMARY: passed=4 failed=24`, `fail_keypoints=24`, `broken_tcs=0`; `TC-17`, `TC-24`, `TC-25`, `TC-28` pre-existing `🟢 GREEN` per `DD-ADV-02`); pre-code `/SPEC_reviewImplTests` returned `PASS` on 2026-12-17 (`severity: advisory`, `BIDIRECTIONAL_TRACE_PARITY=EXACT_MATCH_28`, `PHASE_AUDIT: total_fns=28 violations=0`, `IMPL-ADV-01..02`).
 - **Product implementation & post-code reviews (GREEN):** Candidate A changes delivered across `README_ArchDesignTemplate.md`, `README_Template.md`, `SPEC_{take,update,review}ArchDesign.md`, and `scripts/test_readme_templates.sh` via `/SPEC_implProductCodes` (`1` of `3` bounded correction attempts; `SUMMARY: passed=28 failed=0`, `69/69` `VERIFY_KEYPOINT`s, all 6 repo validators `PASS`, `HYGIENE_ISSUES=0`, zero out-of-scope edits); `/SPEC_reviewProductCodes` returned `PASS` (`PROD-ADV-01..02`) and post-code `/SPEC_reviewImplTests` returned `PASS` on 2026-12-17 (`test-case-with-readme` refreshed).
-- **Next step:** `SPEC_commitStoryWorks` (`pre_close`).
+- **Pre-close commit:** `2ca2d5f` (`feat/refine-arch-template-view-package`, 14 story-span files).
+- **Closure:** Story and paired tasks moved from `doingUS/` to `doneUS/` on 2026-12-17; story-specific links normalized to `doneUS/`; all 9 P0 ACs marked `done` in `README_UserStories.md`.
+- **Post-close commit:** Pending (`/SPEC_commitStoryWorks` with `commit_checkpoint = post_close`).
+- **Merge:** Pending (`/SPEC_mergeWorks` to integrate `feat/refine-arch-template-view-package` into `main`).
+- **Next step:** `SPEC_commitStoryWorks` (`post_close`), then `SPEC_mergeWorks`.
 
 ---
 
