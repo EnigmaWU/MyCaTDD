@@ -69,11 +69,16 @@ Expected result — two passes:
 	- `document-architectural-decisions` to validate ADR completeness (alternatives, argument, implications, decision state, trace links).
 	- `design-tool-use-sandboxing` to evaluate agentic tool-use safety, execution sandboxes, and human-in-the-loop approval gates.
 	- `analyze-with-tactics-questionnaires` to systematically audit security, availability, and performance questionnaires against architectural evidence.
-- Builtin fallback rule: if one or more relevant skills are unavailable, review with the learned builtin-skill gate set covering: boundary clarity, dependency direction, runtime/deployment clarity, measurable quality scenario coverage, security/trust-boundary completeness, and ADR traceability for architecture-changing decisions.
+- Builtin fallback rule: if one or more relevant skills are unavailable, review with the learned builtin-skill gate set covering: view-set selection & neutrality, 8-element view packets & master-index packaging, non-duplication of authoritative DetailDesign/VerifyDesign specs, placeholder discipline, cross-view element correspondence & documentation roadmap, boundary clarity, dependency direction, runtime/deployment clarity, measurable quality scenario coverage, security/trust-boundary completeness, and ADR traceability for architecture-changing decisions.
 - Completion rule: the review must remain executable and decisive without skill loading. Skills are preferred when present; builtin-skill behavior is mandatory fallback.
 
 ### Builtin Skill Gates (when skills are unavailable)
 
+- View-Set Selection & Neutrality Gate: accept justified non-C4 view sets (Views & Beyond, Rozanski & Woods, Kruchten 4+1, Embedded / Digital-Media Pipeline-Hardware-RTOS) when stakeholder/concern mapping, depth (`none / overview / moderate / detailed`), and excluded-view rationale (`N/A because <reason>`) hold; return `REVISE` (`rework_route = SPEC_updateArchDesign`) if C4 is mandated without stakeholder/concern selection or if depth or excluded-view rationale (`N/A because ...`) is omitted.
+- View-Packet & Packaging Gate: verify every selected view uses an 8-element View Packet (`inline` by default, or `linked-file` packets indexed from `README_ArchDesign.md` as authoritative master index with every linked file conforming to the 8-element schema); return `REVISE` (`rework_route = SPEC_updateArchDesign`) when any selected View Packet omits its `Notation Key`, `Element and Relationship Catalog`, or other required packet elements, or when `linked-file` packets break `README_ArchDesign.md` master-index links.
+- Non-Duplication Gate: verify View Packets link interface and behavior detail to authoritative docs rather than copying them; return `REVISE` (`rework_route = SPEC_updateArchDesign`) when View Packets duplicate authoritative `README_DetailDesign.md`, `README_StateDesign.md`, `README_ErrorDesign.md`, `README_DetailVerifyDesign.md`, or `README_ArchVerifyDesign.md` interface or behavior specifications instead of linking.
+- Placeholder Discipline Gate: return `REVISE` (`rework_route = SPEC_updateArchDesign`) when omitted sections are left blank instead of `N/A because <reason>` or when unknown architecture facts use blank cells or bare `TBD` lacking `TBD by <owner/date or milestone>`.
+- Cross-View Correspondence & Roadmap Gate: require `## Cross-View Element Correspondence` (`Unified Cross-View Correspondence Table`, explicitly permitting optional supplementary pairwise correspondence tables beneath it for complex many-to-many mappings) for multi-view architectures and `## Architecture Documentation Roadmap` aligned with `README.md` `## SPEC Docs`; return `REVISE` (`rework_route = SPEC_updateArchDesign`) if cross-view mappings or reader roadmaps are missing or contradictory.
 - Viewpoint gate: FAIL if stakeholder concerns are not represented in architecture views.
 - Consistency gate: FAIL if major cross-view contradictions are found (module ownership, runtime placement, boundary direction).
 - Quality gate: REVISE if fewer than three measurable quality scenarios are documented.
@@ -86,9 +91,9 @@ Expected result — two passes:
 ## Output Contract
 
 - `review_verdict`: one of `PASS`, `REVISE`, `BLOCKED`, or `ASK`, with optional `severity: blocking | advisory` and a required `rework_route` whenever the verdict is not `PASS`.
-- Evidence for each finding, grounded in the architecture-changing story, project context, architecture document, and mirror document when present.
+- Evidence for each finding, grounded in the architecture-changing story, project context, architecture document, any `linked-file` view-packet files, and mirror document when present.
 - Cross-Artifact Semantic-Delta Matrix (`Story / Guide -> ArchDesign / UbiLang / ArchVerifyDesign`) classifying every in-scope obligation transformation as `KEPT`, `DETAILED`, `REASSIGNED`, `EXCLUDED`, `VIOLATED`, or `UNKNOWN`.
-- Checks for module boundaries, dependency direction, AgentSDK/CaTDD separation, runtime adaptation strategy, trace/audit/control coverage, Mermaid-renderable architecture views, and Px-SpecFlow architecture-oriented surface coverage.
+- Checks for view-set selection & neutrality (C4 starter or justified non-C4), 8-element View Packets & `inline`/`linked-file` master-index packaging, placeholder discipline (`N/A because ...` / `TBD by ...`), non-duplication of authoritative `README_DetailDesign.md` / `README_StateDesign.md` / `README_DetailVerifyDesign.md` specs, `## Cross-View Element Correspondence` (+ optional pairwise tables), `## Architecture Documentation Roadmap` (aligned with `README.md` `## SPEC Docs`), module boundaries, dependency direction, AgentSDK/CaTDD separation, runtime adaptation strategy, trace/audit/control coverage, Mermaid-renderable architecture views, and Px-SpecFlow architecture-oriented surface coverage.
 - Checks that architecture remains module-context centered and explicitly documents systems consuming the module and their integration boundaries.
 - EPIC sufficiency dispositions for the architecture scope (`E2 Singular` architecture facts, `P1 Dependency Control`, `P2 Complete` quality/security constraints, `I2 Consistent` cross-view alignment, `C1 Scope Discipline`) to feed `## EPIC Specification Sufficiency` in `*-UserStory-Tasks.md`.
 - Plan & `## Trajectory` handoff: when the story has a paired `*-UserStory-Tasks.md` artifact, route through `SPEC_updateMadePlan` after this review (`PASS` or `REVISE`) to update `## EPIC Specification Sufficiency`, append the architecture review verdict to `## Trajectory`, mark architecture tasks `[x]` (or record `ARCH-REV-*` rework attempt $k/3$), and refine detail-design tasks.
@@ -114,7 +119,10 @@ Expected result — two passes:
 ## Review Checklist
 
 - Architecture decisions trace to the architecture-changing story or explicitly listed architecture-changing baseline/update stories, and to `projectContext.md`.
-- C4-style architecture views are Mermaid-renderable or explicitly marked not applicable.
+- View selection precedes diagramming (`### Candidate View-Set Comparison` + `### Stakeholder-Concern-View Candidate Matrix` with depth `none / overview / moderate / detailed` and `N/A because <reason>` for excluded views); justified non-C4 view sets are accepted and unjustified C4 hardcoding is rejected.
+- Every selected view is a Mermaid-renderable 8-element View Packet (including `Notation Key`, `Element and Relationship Catalog`, and authoritative links to `README_DetailDesign.md` / `README_StateDesign.md` / `README_DetailVerifyDesign.md` with zero duplication); `linked-file` split packets maintain `README_ArchDesign.md` as authoritative master index.
+- Placeholder discipline holds throughout (`N/A because <reason>` for omissions; `TBD by <owner/date or milestone>` for unknowns; zero blank cells or bare `TBD`).
+- `## Cross-View Element Correspondence` maintains the `Unified Cross-View Correspondence Table` (plus optional supplementary pairwise tables for complex many-to-many mappings) and `## Architecture Documentation Roadmap` routes readers consistently with `README.md` `## SPEC Docs`.
 - Module boundaries are clear enough to drive detail design.
 - Module context and consuming-system context are explicit enough to drive integration-safe detail design.
 - CaTDD method semantics remain delegated to `methodPrompts/` and `slashCommands/`.
@@ -131,9 +139,9 @@ On `REVISE`, route to `SPEC_updateArchDesign` and record structured findings. Th
 ## Conflict Guard
 
 For `architecture_scope: verification_only`, review
-`README_ArchVerifyDesign.md` without requiring product C4 views or a product
-architecture document. The default `product` scope requires the full product
-architecture review.
+`README_ArchVerifyDesign.md` without requiring product C4 views, product view
+packets, or a product architecture document. The default `product` scope
+requires the full product architecture review.
 
 Resolve StoryIdAlias and promoted TP references through the registry and detailed verification-design ledger. Architecture strategy must preserve those identities and must not redefine TP obligations or AC ownership in a second ledger.
 

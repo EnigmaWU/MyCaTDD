@@ -115,4 +115,11 @@ grep -Fq 'define-ubiquitous-language' "$REPO_ROOT/slashCommands/commands/Px-Spec
 grep -Fq 'define-bounded-contexts' "$REPO_ROOT/slashCommands/commands/Px-SpecFlow/SPEC_takeArchDesign.md" || fail "SPEC_takeArchDesign must wire define-bounded-contexts skill"
 grep -Fq 'define-ubiquitous-language' "$REPO_ROOT/slashCommands/commands/Px-SpecFlow/SPEC_reviewArchDesign.md" || fail "SPEC_reviewArchDesign must wire define-ubiquitous-language skill"
 
+grep -Fxq '## When, Where, and Why' "$REPO_ROOT/slashCommands/templates/README_ArchDesignTemplate.md" || fail "README_ArchDesignTemplate.md must include When, Where, and Why"
+grep -Fxq '## Architecture Documentation Roadmap' "$REPO_ROOT/slashCommands/templates/README_ArchDesignTemplate.md" || fail "README_ArchDesignTemplate.md must include Architecture Documentation Roadmap"
+grep -Fxq '## View-Set Selection and Packaging' "$REPO_ROOT/slashCommands/templates/README_ArchDesignTemplate.md" || fail "README_ArchDesignTemplate.md must include View-Set Selection and Packaging"
+grep -Fxq '### Candidate View-Set Comparison' "$REPO_ROOT/slashCommands/templates/README_ArchDesignTemplate.md" || fail "README_ArchDesignTemplate.md must include Candidate View-Set Comparison"
+grep -Fxq '## Cross-View Element Correspondence' "$REPO_ROOT/slashCommands/templates/README_ArchDesignTemplate.md" || fail "README_ArchDesignTemplate.md must include Cross-View Element Correspondence"
+grep -Fq 'Primary Readers & Questions Answered' "$REPO_ROOT/slashCommands/templates/README_Template.md" || fail "README_Template.md must include Primary Readers & Questions Answered column in SPEC Docs"
+
 echo "[readme-template-test] PASSED: every SpecCoding README SPEC doc has a portable template"
