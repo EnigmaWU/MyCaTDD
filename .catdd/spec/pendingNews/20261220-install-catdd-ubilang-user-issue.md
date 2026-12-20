@@ -11,7 +11,8 @@ Imported via `SPEC_importIssue` on 2026-12-20.
 
 Depends on issue B:
 
-- `.catdd/spec/pendingNews/20261220-refine-ubilang-template-from-refdocs-Issue.md`
+- `.catdd/spec/analyzedNews/20261220-refine-ubilang-template-from-refdocs-Issue.md`
+- B status at dependency refresh: analyzed, not yet closed — A remains deferred until B closes.
 
 Issue B refines `README_UbiLangTemplate.md`. A consumes that refined template to update the existing USER-facing CaTDD vocabulary, so A is ordered after B rather than worked in parallel.
 
@@ -79,7 +80,7 @@ This import records the issue and its dependency only. It does not:
 - `methodPrompts/` / installed `.catdd/methodPrompts/`
 - `scripts/installCaTDD.sh`
 - Installed agent instruction surfaces such as `.github/instructions/catdd.instructions.md` and the `AGENTS.md` managed block
-- `.catdd/spec/pendingNews/20261220-refine-ubilang-template-from-refdocs-Issue.md` (dependency B)
+- `.catdd/spec/analyzedNews/20261220-refine-ubilang-template-from-refdocs-Issue.md` (dependency B)
 
 ## Next Recommended Command
 

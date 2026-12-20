@@ -1,3 +1,18 @@
+---
+status: analyzed
+analyzed_by: SPEC_analyzeIssue
+analyzed_on: 2026-12-20
+analysis_mode: BRAINSTORM
+analysis_depth: detailed
+analysis_candidate: B — Full terminology governance
+generated_todo_story:
+  - .catdd/spec/todoUS/20261220-refine-ubilang-template-governance-UserStory.md
+project_story_ledger: README_UserStories.md
+related_story: .catdd/spec/todoUS/20261220-refine-ubilang-template-governance-UserStory.md
+related_pending_issues:
+  - .catdd/spec/pendingNews/20261220-install-catdd-ubilang-user-issue.md
+---
+
 # Issue: refine `README_UbiLangTemplate.md` from `refDocs` candidates
 
 Imported via `SPEC_importIssue` on 2026-12-20.
@@ -94,4 +109,15 @@ This import records the issue only. It does not:
 
 ## Next Recommended Command
 
-`/SPEC_analyzeIssue`
+`/SPEC_openUserStory` after the story is selected for execution; the analysis step is complete.
+
+---
+
+## Chat History
+
+| Turn | Speaker / Prompt | Question or Proposal | Developer Answer / Decision | Impact on Story / Scope |
+| --- | --- | --- | --- | --- |
+| 1 | Developer / `SPEC_importIssue` | Asked whether `refDocs` could help refine `README_UbiLangTemplate.md`. | Confirmed two distinct work items: B refines the template; A later updates the USER vocabulary. | Established the research-informed template-refinement scope. |
+| 2 | Developer / `SPEC_analyzeIssue` | Clarified that B must be imported, analyzed, and closed before A, and that A will use the refined template to update `README_UbiLangUSER.md` for later installation. | B first; A depends on B. | Kept A and `README_UbiLangUSER.md` out of B's scope. |
+| 3 | CodeAgent / Developer | Presented four candidate story shapes for B: compact core refinement, full terminology governance, split story, or minimal editorial update. | Developer replied: `I chose B`. | Selected full terminology governance as one atomic template-governance story; runtime validator, project-instance migration, and localized template file were deferred. |
+| 4 | CodeAgent | Completed the ReACT/ToT analysis, identified source-backed evidence, defined 9 P0 ACs, created the TODO story, and registered `US-catddMaintainer-refineUbiLangTemplateGovernance` / `US-261220.212534`. | Story readiness gate passed with no blocking questions. | Raw issue archived; state advanced to `SPEC_openUserStory` as the next lifecycle command. |
